@@ -13,7 +13,7 @@ export default function Page() {
         {key:"fullName",label:"Name"},
         {key:"jobTitle",label:"Job title"},
         {key:"department",label:"Department"},
-        {key:"status",label:"Status", render:(v)=> <StatusPill value={v||"active"} />},
+        {key:"status",label:"Status", render:(v: unknown)=> <StatusPill value={v||"active"} />},
       ]}
       fields={[
         {key:"employeeCode",label:"Employee ID",placeholder:"e.g. BTL-EMP-001"},

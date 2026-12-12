@@ -13,7 +13,7 @@ export default function Page() {
         {key:"email",label:"Email"},
         {key:"phone",label:"Phone"},
         {key:"preferredRoles",label:"Preferred role"},
-        {key:"status",label:"Status", render:(v)=> <StatusPill value={v||"active"} />},
+        {key:"status",label:"Status", render:(v: unknown)=> <StatusPill value={v||"active"} />},
       ]}
       fields={[
         {key:"fullName",label:"Full name",required:true},

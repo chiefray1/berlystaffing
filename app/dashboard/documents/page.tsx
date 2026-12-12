@@ -13,7 +13,7 @@ export default function Page() {
         {key:"name",label:"Document"},
         {key:"category",label:"Category"},
         {key:"expiresAt",label:"Expiry"},
-        {key:"status",label:"Status", render:(v)=> <StatusPill value={v||"pending_verification"} />},
+        {key:"status",label:"Status", render:(v: unknown)=> <StatusPill value={v||"pending_verification"} />},
       ]}
       fields={[
         {key:"employeeName",label:"Employee / owner name",required:true},

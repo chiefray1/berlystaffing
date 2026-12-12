@@ -8,8 +8,9 @@ import { siteConfig } from "@/lib/site";
 import {
   LayoutDashboard, Briefcase, Users, UserCheck, CalendarClock, Building2, FileText,
   ClipboardList, UserCog, FileStack, Clock3, Star, MapPin, Wallet, BadgeCheck,
-  MessageSquare, CheckSquare, BarChart3, Bell, Settings, Shield, ScrollText, Menu, X, LogOut, ChevronRight
+  MessageSquare, CheckSquare, BarChart3, Bell, Settings, Shield, ScrollText, Menu, X, LogOut, ChevronRight, UserCircle2
 } from "lucide-react";
+import { useDashboardUser } from "./session-provider";
 
 const nav = [
   { label: "Overview", href: "/dashboard", icon: LayoutDashboard },
@@ -36,9 +37,11 @@ const nav = [
   { label: "Audit Logs", href: "/dashboard/audit-logs", icon: ScrollText },
 ];
 
-export function DashboardShell({ children, title, description, actions }: { children: React.ReactNode; title: string; description?: string; actions?: React.ReactNode; }) {
+export function DashboardShell({ children, title, description, actions, user }: { children: React.ReactNode; title: string; description?: string; actions?: React.ReactNode; user?: { email?: string | null; fullName?: string | null; roles?: string[] } | null; }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const ctxUser = useDashboardUser();
+  const u = user ?? ctxUser;
 
   return (
     <div className="min-h-screen bg-[#f5f2ed] text-[#1f2a2a]">
@@ -70,7 +73,20 @@ export function DashboardShell({ children, title, description, actions }: { chil
                 })}
               </ul>
             </nav>
-            <div className="border-t border-[#e8e2da] p-4">
+            <div className="border-t border-[#e8e2da] p-4 space-y-2">
+              {u ? (
+                <div className="rounded-xl bg-[#f3f1ed] px-3 py-3">
+                  <div className="flex items-center gap-2 text-sm font-medium text-[#31403e]"><UserCircle2 className="h-4 w-4" /> <span className="truncate">{u.fullName || u.email || "Signed in"}</span></div>
+                  {u.roles?.length ? <p className="mt-1 text-[11px] text-[#6f7b78] truncate">{u.roles.join(", ")}</p> : null}
+                  <form action="/api/auth/signout" method="post" className="mt-3">
+                    <button className="flex w-full items-center gap-2 rounded-lg px-2 py-2 text-sm text-[#5b6967] hover:bg-[#ebe7e1]"><LogOut className="h-4 w-4" /> Sign out</button>
+                  </form>
+                </div>
+              ) : (
+                <Link href="/login" className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm text-[#5b6967] hover:bg-[#f1eeea]">
+                  <UserCircle2 className="h-4 w-4" /> Sign in
+                </Link>
+              )}
               <Link href="/" className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm text-[#5b6967] hover:bg-[#f1eeea]">
                 <LogOut className="h-4 w-4" /> Back to website
               </Link>

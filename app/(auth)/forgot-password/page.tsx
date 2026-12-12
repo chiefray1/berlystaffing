@@ -1,10 +1,16 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { siteConfig } from "@/lib/site";
+import { forgotPasswordAction } from "../auth-actions";
+import { isSupabaseConfigured } from "@/lib/supabase/admin";
 
 export const metadata = { title: "Reset password" };
 
-export default function Page() {
+export default async function Page({ searchParams }: { searchParams: Promise<{ error?: string; message?: string }> }) {
+  const sp = await searchParams;
+  const configured = isSupabaseConfigured();
   return (
     <div className="flex min-h-screen items-center justify-center bg-[#f6f3ee] px-6 py-16">
       <div className="w-full max-w-md rounded-[24px] border border-[#e6e0d8] bg-white p-8 shadow-sm">
@@ -13,14 +19,23 @@ export default function Page() {
           <span className="font-display text-2xl text-[#243332]">{siteConfig.name}</span>
         </Link>
         <h1 className="mt-8 font-display text-4xl text-[#223332]">Reset password</h1>
-        <p className="mt-3 text-[15px] leading-7 text-[#667472]">Password recovery will be enabled in Stage 4.</p>
-        <div className="mt-8 rounded-2xl bg-[#f7f4ef] p-5 text-sm leading-7 text-[#5f6d6a]">
-          This module is scheduled for <span className="font-semibold text-[#31403e]">Stage 4 — Authentication and user management</span>.
-        </div>
-        <div className="mt-8 flex gap-3">
-          <Button asChild><Link href="/">Back to home</Link></Button>
-          <Button asChild variant="outline"><Link href="/contact">Contact Beryl</Link></Button>
-        </div>
+        <p className="mt-3 text-[15px] leading-7 text-[#667472]">Enter your email and we’ll send a secure password reset link.</p>
+
+        {!configured && <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-7 text-amber-900">Supabase is not configured. Add env vars to enable password reset.</div>}
+        {sp.error && <div className="mt-6 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">{sp.error}</div>}
+        {sp.message && <div className="mt-6 rounded-2xl border border-green-200 bg-green-50 p-4 text-sm text-green-800">{sp.message}</div>}
+
+        <form action={forgotPasswordAction} className="mt-8 space-y-5">
+          <div className="space-y-2">
+            <Label htmlFor="email">Email</Label>
+            <Input id="email" name="email" type="email" required placeholder="you@example.com" />
+          </div>
+          <Button type="submit" className="w-full" disabled={!configured}>Send reset link</Button>
+        </form>
+
+        <p className="mt-6 text-sm text-[#667472]">
+          Remembered it? <Link href="/login" className="font-medium text-[#2f5d57] hover:underline">Back to sign in</Link>
+        </p>
       </div>
     </div>
   );

@@ -43,3 +43,6 @@ next-env.d.ts
 
 # local dev data store (form submissions before Supabase)
 .data/
+
+# local dev logs
+.next-dev.log

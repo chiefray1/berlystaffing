@@ -10,7 +10,7 @@ export default function Page() {
       statusOptions={[{value:"pending",label:"Pending"},{value:"approved",label:"Approved"},{value:"rejected",label:"Rejected"},{value:"cancelled",label:"Cancelled"}]}
       columns={[
         {key:"employeeName",label:"Employee"},{key:"leaveType",label:"Leave type"},{key:"startDate",label:"Start"},{key:"endDate",label:"End"},
-        {key:"status",label:"Status", render:(v)=> <StatusPill value={v||"pending"} />},
+        {key:"status",label:"Status", render:(v: unknown)=> <StatusPill value={v||"pending"} />},
       ]}
       fields={[
         {key:"employeeName",label:"Employee name",required:true},

@@ -10,7 +10,7 @@ export default function Page() {
       statusOptions={[{value:"active_placement",label:"Active"},{value:"completed",label:"Completed"},{value:"cancelled",label:"Cancelled"}]}
       columns={[
         {key:"employeeName",label:"Employee"},{key:"clientName",label:"Client"},{key:"position",label:"Position"},{key:"startDate",label:"Start"},
-        {key:"status",label:"Status", render:(v)=> <StatusPill value={v||"active_placement"} />},
+        {key:"status",label:"Status", render:(v: unknown)=> <StatusPill value={v||"active_placement"} />},
       ]}
       fields={[
         {key:"employeeName",label:"Employee name",required:true},

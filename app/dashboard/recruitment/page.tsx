@@ -10,8 +10,8 @@ export default function Page() {
       statusOptions={[{value:"new_application",label:"New application"},{value:"under_review",label:"Under review"},{value:"shortlisted",label:"Shortlisted"},{value:"interview_scheduled",label:"Interview scheduled"},{value:"selected",label:"Selected"},{value:"hired",label:"Hired"},{value:"rejected",label:"Rejected"}]}
       columns={[
         {key:"reference",label:"Ref"},
-        {key:"full_name",label:"Candidate", render:(v,r)=> v || r.fullName},
-        {key:"position",label:"Position", render:(v,r)=> v || r.position_needed || "—"},
+        {key:"full_name",label:"Candidate", render:(v: unknown,r: Record<string, unknown>)=> String(v || r.fullName || "—")},
+        {key:"position",label:"Position", render:(v: unknown,r: Record<string, unknown>)=> String(v || r.position_needed || "—")},
         {key:"email",label:"Email"},
         {key:"phone",label:"Phone"},
         {key:"status",label:"Status", render:(v: unknown)=> <StatusPill value={String(v||"new_application")} />},

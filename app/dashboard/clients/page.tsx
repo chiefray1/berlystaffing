@@ -13,7 +13,7 @@ export default function Page() {
         {key:"clientType",label:"Type"},
         {key:"phone",label:"Phone"},
         {key:"email",label:"Email"},
-        {key:"status",label:"Status", render:(v)=> <StatusPill value={v||"new_enquiry"} />},
+        {key:"status",label:"Status", render:(v: unknown)=> <StatusPill value={v||"new_enquiry"} />},
       ]}
       fields={[
         {key:"name",label:"Client / organisation name",required:true},
