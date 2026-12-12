@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Beryl Technology Ltd. Platform
 
-## Getting Started
+Recruitment, staffing, and human capital management platform for Beryl Technology Ltd.
 
-First, run the development server:
+## What’s included (current foundation)
+
+- Public website (home, about, services, careers, jobs, contact, legal pages) with Beryl branding/content
+- Working public form APIs with server-side validation and reference IDs:
+  - staffing request (`BSR-*`)
+  - job application (`BJA-*`)
+  - contact enquiry (`BEN-*`)
+- Admin dashboard foundation (overview + module pages for recruitment/HR/client/staffing operations)
+- Local JSON fallback data store (`.data/`, gitignored) for demo/dev when Supabase is not configured
+- Supabase scaffolding (client/server/admin/middleware helpers) and SQL migrations in `database/migrations/`
+
+## Tech stack
+
+- Next.js (App Router) + React + TypeScript
+- Tailwind CSS v4
+- Zod validation
+- Supabase (planned/ready for Auth, Postgres, Storage, RLS)
+
+## Getting started
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Create env file:
+
+```bash
+copy .env.example .env.local
+```
+
+3. Run the app:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Demo mode vs Supabase mode
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Demo/local mode (no Supabase env vars):** public forms and dashboard CRUD use local `.data/*.json` files.
+- **Supabase mode:** set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` in `.env.local`, then apply migrations in `database/migrations/`.
 
-## Learn More
+## Useful scripts
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Notes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `.env*` files are ignored (except `.env.example`).
+- The platform is being implemented in stages; auth/RBAC hardening and full production workflows are in progress.
