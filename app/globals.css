@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fbf8f4;
+  --foreground: #1f2a2a;
+  --muted: #6f7a78;
+  --card: #ffffff;
+  --card-foreground: #1f2a2a;
+  --border: #e7e1d9;
+  --primary: #2f5d57;
+  --primary-foreground: #f8f6f2;
+  --accent: #d9e6e2;
+  --accent-foreground: #1f3d39;
+  --warm: #efe7dc;
+  --ring: #7aa39b;
+  --danger: #b34b4b;
+  --success: #3a7a5f;
+  --radius: 14px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-warm: var(--warm);
+  --color-ring: var(--ring);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-display);
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display), ui-serif, Georgia, serif;
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: #d6e7e2;
+  color: #17312d;
+}
+
+.container-shell {
+  width: min(100% - 2rem, 1180px);
+  margin-inline: auto;
+}
+
+.section-pad {
+  padding-block: 5rem;
+}
+
+.section-kicker {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #5f7470;
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  line-height: 1.08;
+  color: #1f2f2d;
+}
+
+.section-lead {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #5f6c69;
+  max-width: 42rem;
+}
+
+.surface {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 2px rgba(31, 42, 42, 0.03);
+}
+
+.muted-link {
+  color: #526260;
+  transition: color 0.2s ease;
+}
+.muted-link:hover {
+  color: #1f3d39;
+}
+
+@media (max-width: 768px) {
+  .section-pad {
+    padding-block: 3.5rem;
+  }
+}

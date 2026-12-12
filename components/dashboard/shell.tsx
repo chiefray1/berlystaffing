@@ -1,0 +1,106 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
+import { cn } from "@/lib/utils";
+import { siteConfig } from "@/lib/site";
+import {
+  LayoutDashboard, Briefcase, Users, UserCheck, CalendarClock, Building2, FileText,
+  ClipboardList, UserCog, FileStack, Clock3, Star, MapPin, Wallet, BadgeCheck,
+  MessageSquare, CheckSquare, BarChart3, Bell, Settings, Shield, ScrollText, Menu, X, LogOut, ChevronRight
+} from "lucide-react";
+
+const nav = [
+  { label: "Overview", href: "/dashboard", icon: LayoutDashboard },
+  { label: "Recruitment", href: "/dashboard/recruitment", icon: UserCheck },
+  { label: "Job Management", href: "/dashboard/jobs", icon: Briefcase },
+  { label: "Candidates", href: "/dashboard/candidates", icon: Users },
+  { label: "Interviews", href: "/dashboard/interviews", icon: CalendarClock },
+  { label: "Clients", href: "/dashboard/clients", icon: Building2 },
+  { label: "Staffing Requests", href: "/dashboard/staffing-requests", icon: FileText },
+  { label: "Employee Management", href: "/dashboard/employees", icon: UserCog },
+  { label: "Onboarding", href: "/dashboard/onboarding", icon: ClipboardList },
+  { label: "Documents", href: "/dashboard/documents", icon: FileStack },
+  { label: "Attendance & Leave", href: "/dashboard/attendance", icon: Clock3 },
+  { label: "Performance", href: "/dashboard/performance", icon: Star },
+  { label: "Deployments", href: "/dashboard/deployments", icon: MapPin },
+  { label: "Payroll & Compensation", href: "/dashboard/payroll", icon: Wallet },
+  { label: "Contracts", href: "/dashboard/contracts", icon: BadgeCheck },
+  { label: "Communications", href: "/dashboard/communications", icon: MessageSquare },
+  { label: "Tasks & Activities", href: "/dashboard/tasks", icon: CheckSquare },
+  { label: "Reports & Analytics", href: "/dashboard/reports", icon: BarChart3 },
+  { label: "Notifications", href: "/dashboard/notifications", icon: Bell },
+  { label: "User Management", href: "/dashboard/users", icon: Shield },
+  { label: "Settings", href: "/dashboard/settings", icon: Settings },
+  { label: "Audit Logs", href: "/dashboard/audit-logs", icon: ScrollText },
+];
+
+export function DashboardShell({ children, title, description, actions }: { children: React.ReactNode; title: string; description?: string; actions?: React.ReactNode; }) {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div className="min-h-screen bg-[#f5f2ed] text-[#1f2a2a]">
+      <div className="flex min-h-screen">
+        {/* Sidebar */}
+        <aside className={cn("fixed inset-y-0 left-0 z-40 w-[280px] border-r border-[#e3ddd5] bg-[#fbf9f6] transition-transform lg:translate-x-0", open ? "translate-x-0" : "-translate-x-full")}>
+          <div className="flex h-full flex-col">
+            <div className="flex h-[76px] items-center gap-3 border-b border-[#e8e2da] px-5">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#dfeae7] text-[13px] font-bold text-[#2f5d57]">BTL</div>
+              <div className="min-w-0">
+                <div className="truncate font-display text-[1.35rem] leading-none text-[#243332]">{siteConfig.name}</div>
+                <div className="mt-1 text-[10px] font-semibold tracking-[0.16em] text-[#6d7b78] uppercase">Admin Console</div>
+              </div>
+              <button className="ml-auto rounded-lg p-2 text-[#6a7a77] lg:hidden" onClick={() => setOpen(false)} aria-label="Close menu"><X className="h-5 w-5" /></button>
+            </div>
+            <nav className="flex-1 overflow-y-auto px-3 py-4">
+              <ul className="space-y-1">
+                {nav.map((item) => {
+                  const active = item.href === "/dashboard" ? pathname === "/dashboard" : pathname.startsWith(item.href);
+                  const Icon = item.icon;
+                  return (
+                    <li key={item.href}>
+                      <Link href={item.href} onClick={() => setOpen(false)} className={cn("flex items-center gap-3 rounded-xl px-3 py-2.5 text-[14px] transition-colors", active ? "bg-[#e7efed] text-[#23413d] font-medium" : "text-[#5b6967] hover:bg-[#f1eeea] hover:text-[#243332]")}>
+                        <Icon className="h-4 w-4 flex-none" />
+                        <span className="truncate">{item.label}</span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+            <div className="border-t border-[#e8e2da] p-4">
+              <Link href="/" className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm text-[#5b6967] hover:bg-[#f1eeea]">
+                <LogOut className="h-4 w-4" /> Back to website
+              </Link>
+            </div>
+          </div>
+        </aside>
+
+        {open && <button className="fixed inset-0 z-30 bg-black/20 lg:hidden" onClick={() => setOpen(false)} aria-label="Close menu overlay" />}
+
+        {/* Main */}
+        <div className="flex min-w-0 flex-1 flex-col lg:pl-[280px]">
+          <header className="sticky top-0 z-20 flex h-[76px] items-center gap-4 border-b border-[#e3ddd5] bg-[#f5f2ed]/92 px-4 backdrop-blur md:px-8">
+            <button className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#ddd6cd] bg-white text-[#2f3a38] lg:hidden" onClick={() => setOpen(true)} aria-label="Open menu">
+              <Menu className="h-5 w-5" />
+            </button>
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-2 text-xs text-[#7a8683]">
+                <span>Dashboard</span>
+                {pathname !== "/dashboard" && <><ChevronRight className="h-3.5 w-3.5" /><span className="truncate text-[#556564]">{title}</span></>}
+              </div>
+              <h1 className="truncate font-display text-[1.7rem] leading-tight text-[#223332]">{title}</h1>
+            </div>
+            <div className="flex items-center gap-3">{actions}</div>
+          </header>
+          <main className="flex-1 px-4 py-6 md:px-8 md:py-8">
+            {description && <p className="mb-6 max-w-3xl text-[15px] leading-7 text-[#667472]">{description}</p>}
+            {children}
+          </main>
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,98 @@
+import Image from "next/image";
+import Link from "next/link";
+import type { Metadata } from "next";
+import { Button } from "@/components/ui/button";
+import { serviceAreas, siteConfig } from "@/lib/site";
+import { ArrowRight } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Domestic Staffing Services",
+  description: "Explore Beryl staffing opportunities across household support, beauty and wellness, and professional roles for corporate communities.",
+};
+
+export default function ServicesPage() {
+  return (
+    <>
+      <section className="relative overflow-hidden border-b border-[#e8e2da] bg-[#efe9e1]">
+        <div className="absolute inset-0">
+          <Image src="https://beryl-home-and-careers.lovable.app/assets/beryl-corporate-staffing-DaiE8v-s.jpg" alt="Staffing professionals discussing business and creative roles" fill priority className="object-cover object-center" sizes="100vw" />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(251,248,244,0.94)_0%,rgba(251,248,244,0.82)_36%,rgba(251,248,244,0.35)_70%,rgba(251,248,244,0.15)_100%)]" />
+        </div>
+        <div className="container-shell relative flex min-h-[420px] items-center py-16">
+          <div className="max-w-[640px]">
+            <p className="text-sm font-medium text-[#5f7470]">Staffing services</p>
+            <h1 className="mt-5 font-display text-[clamp(2.4rem,5.5vw,4.2rem)] leading-[1.06] tracking-[-0.03em] text-[#223332]">
+              People and places,<br />brought together.
+            </h1>
+            <p className="mt-6 max-w-[560px] text-[17px] leading-8 text-[#5f6d6a]">
+              Beryl Domestic Staffing Services supports homes and corporate communities with people-first staffing opportunities.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-pad bg-[#fbf8f4]">
+        <div className="container-shell">
+          <p className="section-kicker">Areas of focus</p>
+          <h2 className="section-title max-w-[720px]">Staffing support, centered on people.</h2>
+          <p className="section-lead mt-5 max-w-[760px]">
+            {siteConfig.name} is a Human Capital Development Management Company. These areas reflect the roles and communities featured by Beryl.
+          </p>
+
+          <div className="mt-14 space-y-14">
+            {serviceAreas.map((area, idx) => (
+              <div key={area.slug} className={"grid gap-8 lg:grid-cols-2 lg:items-center " + (idx % 2 === 1 ? "lg:[&>*:first-child]:order-2" : "")}>
+                <div className="relative overflow-hidden rounded-[22px] border border-[#e6e0d8]">
+                  <div className="relative aspect-[4/3.2]">
+                    <Image src={area.image} alt={area.title} fill className="object-cover" sizes="(max-width: 1024px) 100vw, 50vw" />
+                  </div>
+                </div>
+                <div>
+                  <p className="text-[12px] font-semibold tracking-[0.14em] text-[#70817d] uppercase">
+                    {area.slug === "household-staffing" ? "For homes" : area.slug === "beauty-wellness-staffing" ? "Beauty & wellness" : "For organisations"}
+                  </p>
+                  <h3 className="mt-3 font-display text-[2.2rem] leading-[1.15] text-[#223332]">
+                    {area.slug === "household-staffing" ? "Household support and supervision" : area.slug === "beauty-wellness-staffing" ? "Beauty and wellness professionals" : "Corporate and creative roles"}
+                  </h3>
+                  <p className="mt-4 text-[16px] leading-8 text-[#667472]">
+                    {area.slug === "household-staffing"
+                      ? "Explore domestic staffing opportunities such as personal assistant and house supervisor roles. Contact Beryl to discuss the support your home is looking for."
+                      : area.slug === "beauty-wellness-staffing"
+                      ? "Beryl’s listed opportunities include spa and salon coordinators, lash and brow technicians, and seasoned braiders."
+                      : "Beryl supports staffing for corporate communities, with professional opportunities including digital marketing and videography."}
+                  </p>
+                  <ul className="mt-5 grid gap-2 text-[15px] text-[#5f6d6a] sm:grid-cols-2">
+                    {area.roles.map((r) => <li key={r} className="flex gap-2"><span className="mt-[9px] h-1.5 w-1.5 flex-none rounded-full bg-[#7aa39b]" />{r}</li>)}
+                  </ul>
+                  <div className="mt-7 flex flex-wrap gap-4">
+                    <Button asChild>
+                      <Link href={area.slug === "beauty-wellness-staffing" ? "/careers" : "/jobs#client-request"}>
+                        {area.slug === "beauty-wellness-staffing" ? "View beauty roles" : area.slug === "household-staffing" ? "Ask about home staffing" : "Ask about corporate staffing"}
+                      </Link>
+                    </Button>
+                    <Link href={`/services/${area.slug}`} className="inline-flex items-center gap-2 self-center text-[15px] font-medium text-[#2f5d57] hover:text-[#23413d]">
+                      Learn more <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-[#e8e2da] bg-[#f4efea]">
+        <div className="container-shell flex flex-col items-start justify-between gap-8 py-16 lg:flex-row lg:items-center">
+          <div>
+            <h2 className="font-display text-[clamp(2rem,4vw,3rem)] leading-tight text-[#223332]">Looking for your next opportunity?</h2>
+            <p className="mt-3 text-[17px] leading-8 text-[#5f6d6a]">See current openings across the Beryl team.</p>
+          </div>
+          <div className="flex flex-wrap gap-4">
+            <Button asChild size="lg"><Link href="/careers">Explore careers</Link></Button>
+            <Button asChild variant="outline" size="lg" className="bg-transparent"><Link href="/contact">Contact Beryl</Link></Button>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
