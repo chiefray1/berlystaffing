@@ -1,5 +1,7 @@
 import { appendRecord, readCollection } from "./local-store";
 import { isSupabaseAdminConfigured } from "@/lib/supabase/admin";
+import { getOrgId } from "./store";
+import { camelRow } from "./schema";
 
 type AuditInput = {
   action: string;
@@ -13,6 +15,7 @@ type AuditInput = {
 export async function logAudit(input: AuditInput) {
   const record = {
     id: crypto.randomUUID(),
+    organizationId: null,
     action: input.action,
     entityType: input.entityType,
     entityId: input.entityId || null,
@@ -26,7 +29,9 @@ export async function logAudit(input: AuditInput) {
     try {
       const { createAdminClient } = await import("@/lib/supabase/admin");
       const admin = createAdminClient();
+      const orgId = await getOrgId(admin);
       await admin.from("audit_logs").insert({
+        organization_id: orgId,
         action: record.action,
         entity_type: record.entityType,
         entity_id: record.entityId,
@@ -47,12 +52,17 @@ export async function listAuditLogs() {
     try {
       const { createAdminClient } = await import("@/lib/supabase/admin");
       const admin = createAdminClient();
-      const { data } = await admin.from("audit_logs").select("*").order("created_at", { ascending: false }).limit(200);
-      if (data) return data as Record<string, unknown>[];
+      const orgId = await getOrgId(admin);
+      let query = admin.from("audit_logs").select("*").order("created_at", { ascending: false }).limit(200);
+      if (orgId) query = query.eq("organization_id", orgId);
+      const { data, error } = await query;
+      if (!error && data) return data.map((r) => camelRow(r as Record<string, unknown>));
     } catch {
       // fallback
     }
   }
   const items = await readCollection("audit_logs");
-  return items.sort((a, b) => String(b.createdAt || b.created_at || "").localeCompare(String(a.createdAt || a.created_at || ""))).slice(0, 200);
+  return items
+    .sort((a, b) => String(b.createdAt || b.created_at || "").localeCompare(String(a.createdAt || a.created_at || "")))
+    .slice(0, 200);
 }

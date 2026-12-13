@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { AdminCollectionPage, StatusPill } from "@/components/dashboard/admin-collection-page";
 export default function Page() {
   return (
@@ -9,7 +10,7 @@ export default function Page() {
       defaultValues={{ status: "new_application" }}
       statusOptions={[{value:"new_application",label:"New application"},{value:"under_review",label:"Under review"},{value:"shortlisted",label:"Shortlisted"},{value:"interview_scheduled",label:"Interview scheduled"},{value:"selected",label:"Selected"},{value:"hired",label:"Hired"},{value:"rejected",label:"Rejected"}]}
       columns={[
-        {key:"reference",label:"Ref"},
+        {key:"reference",label:"Ref", render:(v: unknown, r: Record<string, unknown>)=> <Link href={`/dashboard/recruitment/${String(r.id)}`} className="font-medium text-[#2f5d57] hover:underline">{String(v || "Open")}</Link>},
         {key:"full_name",label:"Candidate", render:(v: unknown,r: Record<string, unknown>)=> String(v || r.fullName || "—")},
         {key:"position",label:"Position", render:(v: unknown,r: Record<string, unknown>)=> String(v || r.position_needed || "—")},
         {key:"email",label:"Email"},

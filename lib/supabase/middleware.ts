@@ -1,6 +1,8 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
+const STAFF_ROLES = ["super_admin", "admin", "recruitment_manager", "hr_manager", "recruitment_officer"];
+
 export async function updateSession(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request });
 
@@ -32,18 +34,52 @@ export async function updateSession(request: NextRequest) {
   const isProtected = protectedPrefixes.some((p) => path === p || path.startsWith(p + "/"));
 
   if (isProtected && !user) {
-    const url = request.nextUrl.clone();
-    url.pathname = "/login";
-    url.searchParams.set("next", path);
-    return NextResponse.redirect(url);
+    const redirectUrl = request.nextUrl.clone();
+    redirectUrl.pathname = "/login";
+    redirectUrl.search = "";
+    redirectUrl.searchParams.set("next", path);
+    return NextResponse.redirect(redirectUrl);
   }
 
-  // If logged in and visiting auth pages, send to dashboard
+  if (user && isProtected) {
+    let roles: string[] = [];
+    try {
+      const { data } = await supabase.from("user_roles").select("role").eq("user_id", user.id);
+      roles = (data ?? []).map((r: { role: string }) => r.role);
+    } catch {
+      roles = [];
+    }
+
+    const isStaff = roles.some((r) => STAFF_ROLES.includes(r));
+    const isClient = roles.includes("client");
+    const isEmployee = roles.includes("employee");
+
+    const redirectTo = (target: string) => {
+      const next = request.nextUrl.clone();
+      next.pathname = target;
+      next.search = "";
+      return NextResponse.redirect(next);
+    };
+
+    if (path === "/dashboard" || path.startsWith("/dashboard/")) {
+      if (!isStaff) return redirectTo(isClient ? "/client-portal" : isEmployee ? "/employee-portal" : "/");
+    }
+
+    if (path === "/client-portal" && !isClient && !isStaff) {
+      return redirectTo(isEmployee ? "/employee-portal" : "/");
+    }
+
+    if (path === "/employee-portal" && !isEmployee && !isStaff) {
+      return redirectTo(isClient ? "/client-portal" : "/");
+    }
+  }
+
+  // If logged in and visiting auth pages, send to the right home
   const authPaths = ["/login", "/register"];
   if (user && authPaths.some((p) => path === p)) {
-    const next = request.nextUrl.searchParams.get("next") || "/dashboard";
+    const next = request.nextUrl.searchParams.get("next");
     const dest = request.nextUrl.clone();
-    dest.pathname = next;
+    dest.pathname = next && next.startsWith("/") ? next : "/dashboard";
     dest.search = "";
     return NextResponse.redirect(dest);
   }

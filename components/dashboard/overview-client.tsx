@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { DashboardShell } from "./shell";
 import { StatusPill } from "./admin-collection-page";
-import { Users, FileText, Briefcase, UserCheck, Building2, CalendarClock, TrendingUp, Clock3, AlertCircle, ArrowRight } from "lucide-react";
+import { Users, FileText, Briefcase, UserCheck, Building2, CalendarClock, TrendingUp, Clock3, AlertCircle, ArrowRight, Wallet } from "lucide-react";
 
 type RecordItem = Record<string, unknown>;
 type Stats = {
@@ -89,6 +89,49 @@ export function OverviewClient() {
             <StatCard label="Total clients" value={t.clients ?? 0} icon={Building2} href="/dashboard/clients" hint="Households & organisations" />
             <StatCard label="Active deployments" value={t.deployments ?? 0} icon={TrendingUp} href="/dashboard/deployments" hint="Current placements" />
             <StatCard label="Overdue tasks" value={t.tasksOverdue ?? 0} icon={AlertCircle} href="/dashboard/tasks" hint="Needs attention" />
+          </div>
+
+          <div className="rounded-2xl border border-[#e6e0d8] bg-white p-5">
+            <div className="mb-4 flex items-center justify-between gap-3">
+              <div>
+                <h2 className="text-lg font-semibold text-[#243332]">Needs attention</h2>
+                <p className="mt-1 text-sm text-[#6a7a77]">Operational items that may need action this week.</p>
+              </div>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+              <Link href="/dashboard/documents" className="rounded-xl border border-[#eee8e0] p-4 transition hover:border-[#cfdad6]">
+                <div className="flex items-center justify-between gap-3">
+                  <p className="text-sm text-[#6a7a77]">Documents expiring</p>
+                  <FileText className="h-4 w-4 text-amber-700" />
+                </div>
+                <p className="mt-1 font-display text-2xl text-[#223332]">{t.documentsExpiring ?? 0}</p>
+                <p className="text-xs text-[#8a9693]">{t.documentsExpired ?? 0} already expired</p>
+              </Link>
+              <Link href="/dashboard/payroll" className="rounded-xl border border-[#eee8e0] p-4 transition hover:border-[#cfdad6]">
+                <div className="flex items-center justify-between gap-3">
+                  <p className="text-sm text-[#6a7a77]">Payroll awaiting approval</p>
+                  <Wallet className="h-4 w-4 text-[#2f5d57]" />
+                </div>
+                <p className="mt-1 font-display text-2xl text-[#223332]">{t.payrollDraft ?? 0}</p>
+                <p className="text-xs text-[#8a9693]">{t.payrollApproved ?? 0} approved, not paid</p>
+              </Link>
+              <Link href="/dashboard/attendance" className="rounded-xl border border-[#eee8e0] p-4 transition hover:border-[#cfdad6]">
+                <div className="flex items-center justify-between gap-3">
+                  <p className="text-sm text-[#6a7a77]">Leave requests pending</p>
+                  <Clock3 className="h-4 w-4 text-[#2f5d57]" />
+                </div>
+                <p className="mt-1 font-display text-2xl text-[#223332]">{t.leavePending ?? 0}</p>
+                <p className="text-xs text-[#8a9693]">Awaiting HR decision</p>
+              </Link>
+              <Link href="/dashboard/notifications" className="rounded-xl border border-[#eee8e0] p-4 transition hover:border-[#cfdad6]">
+                <div className="flex items-center justify-between gap-3">
+                  <p className="text-sm text-[#6a7a77]">Unread notifications</p>
+                  <AlertCircle className="h-4 w-4 text-[#a05b4f]" />
+                </div>
+                <p className="mt-1 font-display text-2xl text-[#223332]">{t.notificationsUnread ?? 0}</p>
+                <p className="text-xs text-[#8a9693]">Across staffing and recruitment</p>
+              </Link>
+            </div>
           </div>
 
           <div className="grid gap-6 xl:grid-cols-2">

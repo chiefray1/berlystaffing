@@ -8,6 +8,12 @@ import { Textarea } from "@/components/ui/textarea";
 import { Save, Loader2 } from "lucide-react";
 
 type Settings = Record<string, string>;
+type Integrations = {
+  email: boolean;
+  whatsapp: boolean;
+  ai: boolean;
+  pdf: boolean;
+};
 
 const defaults: Settings = {
   companyName: "Beryl Technology Ltd.",
@@ -33,6 +39,7 @@ export default function Page() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [integrations, setIntegrations] = useState<Integrations | null>(null);
 
   useEffect(() => { (async () => {
     try {
@@ -40,6 +47,21 @@ export default function Page() {
       const data = await res.json();
       if (data?.settings) setSettings({ ...defaults, ...data.settings });
     } finally { setLoading(false); }
+    try {
+      const [comms, ai, pdf] = await Promise.all([
+        fetch("/api/admin/communications/send", { cache: "no-store" }).then((r) => r.json()),
+        fetch("/api/admin/ai/draft", { cache: "no-store" }).then((r) => r.json()),
+        fetch("/api/admin/pdf", { cache: "no-store" }).then((r) => r.json()),
+      ]);
+      setIntegrations({
+        email: Boolean(comms?.email?.configured),
+        whatsapp: Boolean(comms?.whatsapp?.configured),
+        ai: Boolean(ai?.configured),
+        pdf: Boolean(pdf?.configured),
+      });
+    } catch {
+      setIntegrations({ email: false, whatsapp: false, ai: false, pdf: false });
+    }
   })(); }, []);
 
   async function save(e: React.FormEvent) {
@@ -108,6 +130,28 @@ export default function Page() {
               <Field label="AI provider"><Input value={settings.aiProvider} onChange={e=>set("aiProvider", e.target.value)} placeholder="e.g. openai, anthropic" /></Field>
               <Field label="AI model"><Input value={settings.aiModel} onChange={e=>set("aiModel", e.target.value)} placeholder="Configured via env/setting" /></Field>
             </div>
+          </Section>
+
+          <Section title="Provider status" subtitle="Live configuration check from the server. Secrets stay in environment variables.">
+            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+              {[
+                { label: "Email (Resend)", ready: integrations?.email, hint: "RESEND_API_KEY / EMAIL_FROM" },
+                { label: "WhatsApp Cloud API", ready: integrations?.whatsapp, hint: "WHATSAPP_ACCESS_TOKEN / WHATSAPP_PHONE_NUMBER_ID" },
+                { label: "AI drafting", ready: integrations?.ai, hint: "AI_API_KEY / AI_MODEL" },
+                { label: "PDF rendering", ready: integrations?.pdf, hint: "PDFSHIFT_API_KEY or PDF_API_URL" },
+              ].map((item) => (
+                <div key={item.label} className="rounded-xl border border-[#eee8e0] p-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-sm font-medium text-[#31403e]">{item.label}</p>
+                    <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${item.ready ? "bg-green-50 text-green-700" : "bg-amber-50 text-amber-800"}`}>
+                      {integrations == null ? "checking" : item.ready ? "ready" : "not configured"}
+                    </span>
+                  </div>
+                  <p className="mt-2 break-words text-[11px] leading-5 text-[#8a9693]">{item.hint}</p>
+                </div>
+              ))}
+            </div>
+            <p className="mt-4 text-xs leading-6 text-[#7a8683]">Payslips, contracts, and reports can always be printed or saved as PDF from the browser, even when server-side PDF rendering is not configured.</p>
           </Section>
 
           <div className="flex items-center gap-4">

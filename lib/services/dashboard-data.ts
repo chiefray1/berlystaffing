@@ -3,7 +3,7 @@ import { listRecords } from "./store";
 export type AnyRecord = Record<string, unknown>;
 
 export async function getDashboardStats() {
-  const [apps, candidates, requests, employees, clients, interviews, tasks, enquiries, placements] = await Promise.all([
+  const [apps, candidates, requests, employees, clients, interviews, tasks, enquiries, placements, documents, payroll, leave, contracts, notifications] = await Promise.all([
     listRecords("job_applications"),
     listRecords("candidates"),
     listRecords("staffing_requests"),
@@ -13,11 +13,33 @@ export async function getDashboardStats() {
     listRecords("tasks"),
     listRecords("contact_enquiries"),
     listRecords("placements"),
+    listRecords("employee_documents"),
+    listRecords("payroll_records"),
+    listRecords("leave_requests"),
+    listRecords("employee_contracts"),
+    listRecords("notifications"),
   ]);
 
   const byStatus = (items: AnyRecord[], status: string) => items.filter((i) => String(i.status || "") === status).length;
   const activeEmployees = employees.filter((e) => ["active", "confirmed", "probation", "onboarding"].includes(String(e.status || "")));
   const now = new Date();
+  const in30Days = new Date(now.getTime() + 30 * 86_400_000);
+
+  const expiring = (items: AnyRecord[], key: string) => {
+    let soon = 0, expired = 0;
+    for (const item of items) {
+      const raw = item[key] ?? item.expires_at;
+      if (!raw) continue;
+      const date = new Date(String(raw));
+      if (Number.isNaN(date.getTime())) continue;
+      if (date < now) expired += 1;
+      else if (date <= in30Days) soon += 1;
+    }
+    return { soon, expired };
+  };
+
+  const docs = expiring(documents, "expiresAt");
+  const contractDates = expiring(contracts, "endDate");
 
   return {
     totals: {
@@ -36,6 +58,14 @@ export async function getDashboardStats() {
       deployments: listCount(placements, (p: AnyRecord) => ["active_placement", "deployment"].includes(String(p.status || ""))),
       enquiries: enquiries.length,
       tasksOverdue: tasks.filter((t) => String(t.status || "") !== "completed" && t.dueDate && new Date(String(t.dueDate)) < now).length,
+      documents: documents.length,
+      documentsExpiring: docs.soon,
+      documentsExpired: docs.expired,
+      contractsExpiring: contractDates.soon,
+      payrollDraft: byStatus(payroll, "draft"),
+      payrollApproved: byStatus(payroll, "approved"),
+      leavePending: byStatus(leave, "pending"),
+      notificationsUnread: notifications.filter((n) => String(n.status || "") !== "read").length,
     },
     recentApplications: apps.slice(-8).reverse(),
     recentRequests: requests.slice(-6).reverse(),

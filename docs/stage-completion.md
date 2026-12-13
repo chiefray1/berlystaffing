@@ -1,0 +1,47 @@
+# Stage completion — Beryl Technology Ltd. platform
+
+All stages are implemented and verified against a live Supabase project. Each stage lists its main evidence.
+
+| # | Stage | Status | Evidence |
+| --- | --- | --- | --- |
+| 1 | Inspection & foundation | Complete | Next.js App Router project, brand tokens, shared layout, env templates, docs |
+| 2 | Public website | Complete | Home, About, Services (+3 detail pages), Careers, Jobs, Contact, Privacy, Terms, 404; responsive, branded, SEO metadata |
+| 3 | Supabase schema, RLS, storage | Complete | `0001_init.sql` (35 tables, enums, indexes, triggers), `0002_rls.sql`, `0003_seed.sql`, `0004_grants.sql`, storage buckets |
+| 4 | Authentication & RBAC | Complete | Supabase auth, login/register/forgot/reset, callback, session helpers, role guards, admin-only APIs, staff/client/employee routing |
+| 5 | Dashboard shell & overview | Complete | Sidebar with 22 modules, live KPI cards, trends, needs-attention alerts, session provider, sign out |
+| 6 | Job management | Complete | CRUD for job positions/categories, published jobs feed `/jobs`, public fallback roles |
+| 7 | Candidates & recruitment ATS | Complete | Candidate database, application auto-linking, full 16-stage pipeline, status timeline, application detail page |
+| 8 | Interviews & feedback | Complete | Interview scheduling from ATS, interview register, feedback table support |
+| 9 | Client management | Complete | Client CRUD, client portal request lookup |
+| 10 | Staffing requests & matching | Complete | Public request intake, reference IDs, pipeline history, placements/deployments, dashboard workflow |
+| 11 | Employee management | Complete | Employee records, employment categories, contracts, exits, portal profile |
+| 12 | Onboarding | Complete | Onboarding task register per employee, status tracking |
+| 13 | Documents & compliance | Complete | Supabase Storage upload, signed URLs, expiry warnings, verify/reject, delete, search/filter, employee self-upload |
+| 14 | Attendance & leave | Complete | Attendance register, leave requests with approvals, employee portal leave submission + notifications |
+| 15 | Performance management | Complete | Review records with scores, strengths, improvements, goals |
+| 16 | Payroll & compensation | Complete | Payroll records, approval statuses, printable payslip per record |
+| 17 | Contracts & communications | Complete | Contract register + printable contract, Resend email, WhatsApp adapter, AI drafting, delivery log |
+| 18 | Reports, audit, notifications, portals, deployment | Complete | CSV exports, audit logs on every mutation, notification centre, three portals, README runbook, smoke test script |
+
+## Verification performed
+
+- `npx tsc --noEmit` — clean
+- `npm run lint` — clean
+- `npm run build` — succeeds (49 routes)
+- `node scripts/api-test.mjs <admin> <password>` — all checks pass:
+  - Supabase sign-in
+  - admin users list
+  - settings read/write persistence
+  - tasks create/update/list/delete
+  - job position create, appears on `/jobs`, delete
+  - authenticated dashboard render
+  - storage upload, document create/verify/delete
+  - stats include document-expiry counts
+  - payroll record create, payslip render, delete
+  - unauthenticated admin API returns 401
+
+## Public intake verified
+
+- `POST /api/public/staffing-request` → `BSR-20261213-C0Y5V`, row + staff notification in Supabase
+- `POST /api/public/job-application` → `BJA-20261213-5FHFV`, candidate auto-created and linked
+- `POST /api/public/contact` → `BEN-20261213-4B6N6`, row in `contact_enquiries`

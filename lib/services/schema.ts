@@ -1,0 +1,233 @@
+/**
+ * Database table/column metadata for the collections used by the dashboard.
+ * Keeps writes safe (only known columns are sent) and converts between the
+ * snake_case database representation and the camelCase UI representation.
+ */
+
+export const TABLE_BY_COLLECTION: Record<string, string> = {
+  candidates: "candidates",
+  clients: "clients",
+  interviews: "interviews",
+  jobs: "job_positions",
+  job_positions: "job_positions",
+  employees: "employees",
+  documents: "employee_documents",
+  employee_documents: "employee_documents",
+  contracts: "employee_contracts",
+  employee_contracts: "employee_contracts",
+  leave_requests: "leave_requests",
+  attendance: "attendance_records",
+  attendance_records: "attendance_records",
+  deployments: "placements",
+  placements: "placements",
+  performance: "performance_reviews",
+  performance_reviews: "performance_reviews",
+  payroll: "payroll_records",
+  payroll_records: "payroll_records",
+  onboarding: "onboarding_tasks",
+  onboarding_tasks: "onboarding_tasks",
+  notifications: "notifications",
+  tasks: "tasks",
+  communications: "communications",
+  staffing_requests: "staffing_requests",
+  recruitment: "job_applications",
+  job_applications: "job_applications",
+  contact_enquiries: "contact_enquiries",
+  audit_logs: "audit_logs",
+  activities: "activities",
+  candidates_documents: "candidate_documents",
+  candidate_documents: "candidate_documents",
+  exits: "employee_exits",
+  employee_exits: "employee_exits",
+};
+
+export const COLUMNS: Record<string, string[]> = {
+  candidates: [
+    "id", "organization_id", "user_id", "candidate_code", "full_name", "email", "phone",
+    "address", "city", "state", "location", "date_of_birth", "gender", "photo_url", "cv_url",
+    "skills", "qualifications", "experience_summary", "preferred_roles", "preferred_location",
+    "expected_salary", "availability", "source", "status", "notes", "created_at", "updated_at",
+  ],
+  clients: [
+    "id", "organization_id", "user_id", "name", "client_type", "contact_person", "email",
+    "phone", "location", "address", "website", "industry", "status", "notes",
+    "created_at", "updated_at",
+  ],
+  interviews: [
+    "id", "organization_id", "application_id", "candidate_name", "position", "interview_type",
+    "scheduled_at", "location", "interviewer", "status", "notes", "outcome",
+    "created_at", "updated_at",
+  ],
+  job_positions: [
+    "id", "organization_id", "category_id", "department_id", "category", "department", "title",
+    "slug", "summary", "description", "responsibilities", "requirements", "location",
+    "employment_type", "experience_level", "salary_min", "salary_max", "salary_currency",
+    "salary_public", "vacancies", "deadline", "status", "is_public", "created_by",
+    "created_at", "updated_at",
+  ],
+  employees: [
+    "id", "organization_id", "user_id", "candidate_id", "employee_code", "full_name", "email",
+    "phone", "job_title", "department", "employment_type", "employment_category", "hire_date",
+    "salary", "work_location", "status", "notes", "created_at", "updated_at",
+  ],
+  employee_documents: [
+    "id", "organization_id", "employee_id", "employee_name", "name", "category", "file_url",
+    "expires_at", "status", "notes", "created_at", "updated_at",
+  ],
+  employee_contracts: [
+    "id", "organization_id", "employee_id", "employee_name", "contract_type", "start_date",
+    "end_date", "salary", "file_url", "status", "notes", "created_at", "updated_at",
+  ],
+  leave_requests: [
+    "id", "organization_id", "employee_id", "user_id", "employee_name", "leave_type",
+    "start_date", "end_date", "days", "reason", "status", "review_note", "reviewed_by",
+    "created_at", "updated_at",
+  ],
+  placements: [
+    "id", "organization_id", "employee_id", "staffing_request_id", "client_id", "employee_name",
+    "client_name", "position", "work_location", "start_date", "end_date", "status", "notes",
+    "created_at", "updated_at",
+  ],
+  performance_reviews: [
+    "id", "organization_id", "employee_id", "employee_name", "reviewer", "period",
+    "review_date", "overall_score", "strengths", "improvements", "goals", "status",
+    "created_at", "updated_at",
+  ],
+  payroll_records: [
+    "id", "organization_id", "employee_id", "employee_name", "period", "gross_pay",
+    "deductions", "net_pay", "currency", "status", "notes", "created_at", "updated_at",
+  ],
+  onboarding_tasks: [
+    "id", "organization_id", "employee_id", "employee_name", "task", "assignee", "due_date",
+    "status", "notes", "created_at", "updated_at",
+  ],
+  notifications: [
+    "id", "organization_id", "user_id", "title", "message", "type", "link", "status",
+    "created_at", "read_at",
+  ],
+  tasks: [
+    "id", "organization_id", "title", "description", "assigned_to", "assigned_to_id",
+    "related_to", "priority", "due_date", "status", "created_at", "updated_at",
+  ],
+  communications: [
+    "id", "organization_id", "recipient", "channel", "subject", "message", "date", "status",
+    "related_type", "related_id", "created_by", "created_at",
+  ],
+  staffing_requests: [
+    "id", "organization_id", "client_id", "reference", "full_name", "company_name", "email",
+    "phone", "location", "staffing_area", "position_needed", "quantity", "start_date",
+    "timeframe", "budget_range", "responsibilities", "details", "notes", "status",
+    "assigned_to", "created_at", "updated_at",
+  ],
+  job_applications: [
+    "id", "organization_id", "job_position_id", "candidate_id", "reference", "full_name",
+    "email", "phone", "address", "city", "state", "position", "cover_note",
+    "experience_summary", "skills", "qualifications", "expected_salary", "availability",
+    "cv_url", "passport_photo_url", "status", "source", "notes", "created_at", "updated_at",
+  ],
+  contact_enquiries: [
+    "id", "organization_id", "reference", "name", "email", "phone", "subject", "message",
+    "status", "assigned_to", "created_at", "updated_at",
+  ],
+  attendance_records: [
+    "id", "organization_id", "employee_id", "employee_name", "work_date", "clock_in",
+    "clock_out", "status", "notes", "created_at", "updated_at",
+  ],
+  audit_logs: [
+    "id", "organization_id", "actor_id", "actor_email", "action", "entity_type", "entity_id",
+    "details", "created_at",
+  ],
+  activities: [
+    "id", "organization_id", "actor_id", "actor_email", "action", "entity_type", "entity_id",
+    "summary", "metadata", "created_at",
+  ],
+  candidate_documents: [
+    "id", "organization_id", "candidate_id", "name", "category", "file_url", "file_type",
+    "expires_at", "status", "uploaded_at",
+  ],
+  employee_exits: [
+    "id", "organization_id", "employee_id", "employee_name", "exit_type", "exit_date",
+    "reason", "status", "notes", "created_at", "updated_at",
+  ],
+  organization_settings: ["id", "organization_id", "key", "value", "created_at", "updated_at"],
+  profiles: [
+    "id", "organization_id", "full_name", "email", "phone", "avatar_url", "is_active",
+    "created_at", "updated_at",
+  ],
+  user_roles: ["id", "user_id", "organization_id", "role", "created_at"],
+};
+
+export const ARRAY_COLUMNS = new Set(["skills", "tags"]);
+export const BOOLEAN_COLUMNS = new Set(["salary_public", "is_public", "is_active", "is_paid"]);
+export const NUMERIC_COLUMNS = new Set([
+  "expected_salary", "salary", "salary_min", "salary_max", "gross_pay", "deductions",
+  "net_pay", "overall_score", "quantity", "days", "vacancies", "rating",
+]);
+
+export function tableFor(collection: string) {
+  return TABLE_BY_COLLECTION[collection] ?? collection;
+}
+
+export function toSnake(key: string) {
+  return key.replace(/[A-Z]/g, (m) => `_${m.toLowerCase()}`);
+}
+
+export function toCamel(key: string) {
+  return key.replace(/_([a-z0-9])/g, (_, c: string) => c.toUpperCase());
+}
+
+export function camelRow(row: Record<string, unknown>) {
+  const out: Record<string, unknown> = { ...row };
+  for (const [key, value] of Object.entries(row)) {
+    const camel = toCamel(key);
+    if (camel !== key && !(camel in out)) out[camel] = value;
+  }
+  return out;
+}
+
+/**
+ * Convert a UI/API record into a safe database payload with only known columns.
+ */
+export function toDbPayload(
+  table: string,
+  record: Record<string, unknown>,
+  options: { includeId?: boolean; includeOrg?: boolean } = {},
+) {
+  const columns = new Set(COLUMNS[table] ?? []);
+  const payload: Record<string, unknown> = {};
+
+  for (const [rawKey, rawValue] of Object.entries(record)) {
+    const snake = toSnake(rawKey);
+    const column = columns.has(snake) ? snake : columns.has(rawKey) ? rawKey : null;
+    if (!column) continue;
+    if (column === "id" && !options.includeId) continue;
+    if (column === "organization_id" && !options.includeOrg) continue;
+    if (column === "created_at" || column === "updated_at") continue;
+
+    let value = rawValue;
+    if (value === "" || value === undefined) value = null;
+
+    if (value !== null) {
+      if (ARRAY_COLUMNS.has(column)) {
+        value = Array.isArray(value)
+          ? value
+          : String(value).split(",").map((s) => s.trim()).filter(Boolean);
+      } else if (BOOLEAN_COLUMNS.has(column)) {
+        value = value === true || value === "true" || value === "on" || value === 1 || value === "1";
+      } else if (NUMERIC_COLUMNS.has(column)) {
+        const n = Number(String(value).replace(/[^0-9.-]/g, ""));
+        value = Number.isFinite(n) ? n : null;
+      } else if (column === "priority" && !["low", "medium", "high", "urgent"].includes(String(value))) {
+        value = "medium";
+      }
+    }
+
+    payload[column] = value;
+  }
+
+  return payload;
+}
+
+export function isPlainId(value: string) {
+  return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
+}

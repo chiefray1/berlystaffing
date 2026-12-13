@@ -8,8 +8,9 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { CheckCircle2, Loader2 } from "lucide-react";
+import type { PublicJob } from "@/lib/services/public-jobs";
 
-const jobOptions = [
+const fallbackJobOptions = [
   "Spa Coordinator",
   "Salon Coordinator",
   "Lash and Brow Technician",
@@ -24,9 +25,11 @@ const timeframes = ["As soon as possible", "Within one month", "Planning ahead"]
 
 type FormState = "idle" | "submitting" | "success" | "error";
 
-export function JobsPageClient() {
+export function JobsPageClient({ openJobs = [] }: { openJobs?: PublicJob[] }) {
   const searchParams = useSearchParams();
   const preselectedRole = searchParams.get("role") || "";
+
+  const jobOptions = openJobs.length ? openJobs.map((j) => j.title) : fallbackJobOptions;
 
   const [clientState, setClientState] = useState<FormState>("idle");
   const [jobState, setJobState] = useState<FormState>("idle");
@@ -39,7 +42,7 @@ export function JobsPageClient() {
     fullName: "", email: "", phone: "", location: "", staffingArea: "", position: "", timeframe: "", details: "",
   });
   const [job, setJob] = useState({
-    fullName: "", email: "", phone: "", position: preselectedRole, experience: "",
+    fullName: "", email: "", phone: "", position: preselectedRole, jobPositionId: "", experience: "",
   });
 
   async function submitClient(e: React.FormEvent) {
@@ -86,7 +89,7 @@ export function JobsPageClient() {
       if (!res.ok) throw new Error(data.error || "Unable to submit your application.");
       setJobRef(data.reference || "");
       setJobState("success");
-      setJob({ fullName: "", email: "", phone: "", position: "", experience: "" });
+      setJob({ fullName: "", email: "", phone: "", position: "", jobPositionId: "", experience: "" });
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : "Something went wrong. Please try again.";
       setJobError(message);
@@ -195,7 +198,16 @@ export function JobsPageClient() {
             <div className="mt-8 rounded-2xl bg-[#f7f4ef] p-6">
               <p className="text-sm font-semibold text-[#31403e]">Open positions</p>
               <ul className="mt-3 space-y-2 text-[14px] text-[#5f6d6a]">
-                {jobOptions.map((p) => <li key={p} className="flex gap-2"><span className="mt-[9px] h-1.5 w-1.5 flex-none rounded-full bg-[#7aa39b]" />{p}</li>)}
+                {(openJobs.length ? openJobs : jobOptions.map((title) => ({ id: "", title, location: null, employmentType: null }))).map((j) => (
+                  <li key={`${j.id}-${j.title}`} className="flex gap-2">
+                    <span className="mt-[9px] h-1.5 w-1.5 flex-none rounded-full bg-[#7aa39b]" />
+                    <span>
+                      {j.title}
+                      {j.location ? <span className="text-[#8a9693]"> · {j.location}</span> : null}
+                      {j.employmentType ? <span className="text-[#8a9693]"> · {String(j.employmentType).replace(/_/g, " ")}</span> : null}
+                    </span>
+                  </li>
+                ))}
               </ul>
             </div>
           </div>
@@ -210,7 +222,11 @@ export function JobsPageClient() {
                   <Field label="Phone number" required><Input type="tel" name="phone" value={job.phone} onChange={(e) => setJob({ ...job, phone: e.target.value })} placeholder="0903 390 5066" required /></Field>
                 </div>
                 <Field label="Position you are applying for" required>
-                  <select name="position" value={job.position} onChange={(e) => setJob({ ...job, position: e.target.value })} required className={selectClass}>
+                  <select name="position" value={job.position} onChange={(e) => {
+                    const title = e.target.value;
+                    const match = openJobs.find((j) => j.title === title);
+                    setJob({ ...job, position: title, jobPositionId: match?.id ?? "" });
+                  }} required className={selectClass}>
                     <option value="">Choose an open position</option>
                     {jobOptions.map((p) => <option key={p} value={p}>{p}</option>)}
                   </select>

@@ -1,11 +1,17 @@
 /**
- * Unified data access layer.
- * - Uses Supabase when configured (server-side).
- * - Falls back to local JSON file store for development/preview when Supabase is not configured.
- * This keeps the app functional end-to-end while remaining production-ready once env vars are set.
+ * Unified server-side data access layer.
+ *
+ * - When Supabase is configured (service role), all reads/writes go to Postgres.
+ * - When it is not configured, the local JSON store keeps local/demo mode working.
+ *
+ * Rows are returned with both snake_case and camelCase keys so every module
+ * (public forms, dashboard tables, portals) can read the fields it expects.
  */
-import { appendRecord, makeRef, readCollection, updateRecord, getRecord } from "./local-store";
+import { appendRecord, makeRef, readCollection, updateRecord, getRecord as localGet } from "./local-store";
 import { isSupabaseAdminConfigured } from "@/lib/supabase/admin";
+import { COLUMNS, camelRow, tableFor, toDbPayload, toSnake } from "./schema";
+import { isEmailConfigured, sendEmail, wrapEmailHtml } from "@/lib/integrations/email";
+import type { SupabaseClient } from "@supabase/supabase-js";
 
 export type StaffingRequestInput = {
   fullName: string; email: string; phone: string; location: string;
@@ -22,36 +28,66 @@ export type ContactInput = {
   name: string; email: string; phone?: string; subject?: string; message: string;
 };
 
-function now() { return new Date().toISOString(); }
+const DEFAULT_ORG_SLUG = process.env.DEFAULT_ORGANIZATION_SLUG || "beryl";
 
-async function getAdmin() {
+let orgIdCache: { id: string; at: number } | null = null;
+
+async function getAdmin(): Promise<SupabaseClient | null> {
   if (!isSupabaseAdminConfigured()) return null;
   const { createAdminClient } = await import("@/lib/supabase/admin");
   return createAdminClient();
 }
 
-const DEFAULT_ORG_SLUG = "beryl";
-
-async function getDefaultOrgId(admin: any): Promise<string | null> { // eslint-disable-line @typescript-eslint/no-explicit-any
-  const { data } = await admin.from("organizations").select("id").eq("slug", DEFAULT_ORG_SLUG).maybeSingle();
-  return data?.id ?? null;
+export async function getOrgId(admin: SupabaseClient): Promise<string | null> {
+  if (orgIdCache && Date.now() - orgIdCache.at < 5 * 60_000) return orgIdCache.id;
+  const { data, error } = await admin.from("organizations").select("id").eq("slug", DEFAULT_ORG_SLUG).maybeSingle();
+  if (error) throw new Error(error.message);
+  if (!data?.id) return null;
+  orgIdCache = { id: data.id, at: Date.now() };
+  return data.id;
 }
 
+function now() { return new Date().toISOString(); }
+
+const ENUM_STATUS: Record<string, { values: string[]; fallback: string }> = {
+  job_applications: {
+    values: ["new_application", "initial_screening", "under_review", "shortlisted", "interview_scheduled", "interview_completed", "assessment", "reference_verification", "background_verification", "selected", "offer_sent", "offer_accepted", "onboarding", "hired", "rejected", "withdrawn"],
+    fallback: "new_application",
+  },
+  staffing_requests: {
+    values: ["request_received", "requirements_review", "client_consultation", "requirements_approved", "candidate_search", "candidates_shortlisted", "profiles_submitted", "client_interview", "candidate_selected", "placement_confirmed", "staff_onboarding", "deployment", "active_placement", "placement_completed", "cancelled"],
+    fallback: "request_received",
+  },
+  employees: {
+    values: ["offer_issued", "offer_accepted", "onboarding", "active", "probation", "confirmed", "on_leave", "suspended", "resigned", "terminated", "retired", "exited", "archived"],
+    fallback: "active",
+  },
+  job_positions: {
+    values: ["draft", "published", "paused", "closed", "archived"],
+    fallback: "draft",
+  },
+  tasks: {
+    values: ["pending", "in_progress", "completed", "overdue", "cancelled"],
+    fallback: "pending",
+  },
+};
+
+function sanitizeEnums(table: string, payload: Record<string, unknown>) {
+  const rule = ENUM_STATUS[table];
+  if (!rule || !("status" in payload)) return payload;
+  const status = String(payload.status ?? "");
+  if (!rule.values.includes(status)) payload.status = rule.fallback;
+  return payload;
+}
+
+// ---------------------------------------------------------------------------
+// Public submissions
+// ---------------------------------------------------------------------------
 export async function createStaffingRequest(input: StaffingRequestInput) {
   const reference = makeRef("BSR");
-  const record = {
-    id: crypto.randomUUID(),
-    reference,
-    kind: "staffing_request",
-    status: "request_received",
-    ...input,
-    details: input.details || "",
-    createdAt: now(),
-    updatedAt: now(),
-  };
   const admin = await getAdmin();
   if (admin) {
-    const orgId = await getDefaultOrgId(admin);
+    const orgId = await getOrgId(admin);
     const { error } = await admin.from("staffing_requests").insert({
       organization_id: orgId,
       reference,
@@ -61,41 +97,99 @@ export async function createStaffingRequest(input: StaffingRequestInput) {
       location: input.location,
       staffing_area: input.staffingArea,
       position_needed: input.position,
+      timeframe: input.timeframe,
       responsibilities: input.details || null,
       status: "request_received",
     });
     if (error) throw new Error(error.message);
+    await notifyStaff(admin, orgId, {
+      title: "New staffing request",
+      message: `${input.fullName} requested ${input.position} (${reference}).`,
+      type: "staffing_request",
+      link: "/dashboard/staffing-requests",
+    });
+    await notifySubmission({
+      staffSubject: `New staffing request ${reference}`,
+      staffTitle: "New staffing request",
+      staffBody: `<p><strong>${input.fullName}</strong> requested <strong>${input.position}</strong> (${input.staffingArea}) in ${input.location}.</p><p>Reference: ${reference}<br/>Phone: ${input.phone}<br/>Email: ${input.email}</p><p>${input.details || ""}</p>`,
+      ackSubject: `We received your staffing request (${reference})`,
+      ackTitle: "Your request is with Beryl",
+      ackBody: `<p>Dear ${input.fullName},</p><p>Thank you for contacting Beryl Technology Ltd. We have received your staffing request for <strong>${input.position}</strong> and a coordinator will review it shortly.</p><p>Your reference is <strong>${reference}</strong>.</p><p>Warm regards,<br/>Beryl Technology Ltd.</p>`,
+      applicantEmail: input.email,
+    });
     return { reference, stored: "supabase" as const };
   }
-  await appendRecord("staffing_requests", record);
+
+  await appendRecord("staffing_requests", {
+    id: crypto.randomUUID(),
+    reference,
+    kind: "staffing_request",
+    status: "request_received",
+    ...input,
+    details: input.details || "",
+    createdAt: now(),
+    updatedAt: now(),
+  });
+  await notifySubmission({
+    staffSubject: `New staffing request ${reference}`,
+    staffTitle: "New staffing request",
+    staffBody: `<p><strong>${input.fullName}</strong> requested <strong>${input.position}</strong> (${input.staffingArea}) in ${input.location}.</p><p>Reference: ${reference}<br/>Phone: ${input.phone}<br/>Email: ${input.email}</p>`,
+    ackSubject: `We received your staffing request (${reference})`,
+    ackTitle: "Your request is with Beryl",
+    ackBody: `<p>Dear ${input.fullName},</p><p>Thank you for contacting Beryl Technology Ltd. We have received your staffing request for <strong>${input.position}</strong> and a coordinator will review it shortly.</p><p>Your reference is <strong>${reference}</strong>.</p><p>Warm regards,<br/>Beryl Technology Ltd.</p>`,
+    applicantEmail: input.email,
+  });
   return { reference, stored: "local" as const };
 }
 
 export async function createJobApplication(input: JobApplicationInput) {
   const reference = makeRef("BJA");
-  const record = {
-    id: crypto.randomUUID(),
-    reference,
-    kind: "job_application",
-    status: "new_application",
-    ...input,
-    experience: input.experience || "",
-    createdAt: now(),
-    updatedAt: now(),
-  };
   const admin = await getAdmin();
   if (admin) {
-    const orgId = await getDefaultOrgId(admin);
+    const orgId = await getOrgId(admin);
+
+    // Create/link a candidate record so the ATS has one profile per applicant.
+    let candidateId: string | null = null;
+    const { data: existing } = await admin
+      .from("candidates")
+      .select("id")
+      .eq("organization_id", orgId)
+      .eq("email", input.email)
+      .maybeSingle();
+
+    if (existing?.id) {
+      candidateId = existing.id;
+    } else {
+      const { data: candidate } = await admin.from("candidates").insert({
+        organization_id: orgId,
+        full_name: input.fullName,
+        email: input.email,
+        phone: input.phone,
+        location: input.city || input.state || null,
+        preferred_roles: input.position,
+        skills: input.skills ? input.skills.split(",").map((s) => s.trim()).filter(Boolean) : null,
+        qualifications: input.qualifications || null,
+        experience_summary: input.experience || null,
+        expected_salary: input.expectedSalary ? Number(String(input.expectedSalary).replace(/[^0-9.]/g, "")) || null : null,
+        availability: input.availability || null,
+        source: "website",
+        status: "active",
+      }).select("id").maybeSingle();
+      candidateId = candidate?.id ?? null;
+    }
+
     const { error } = await admin.from("job_applications").insert({
       organization_id: orgId,
       reference,
       job_position_id: input.jobPositionId || null,
+      candidate_id: candidateId,
       full_name: input.fullName,
       email: input.email,
       phone: input.phone,
       address: input.address || null,
       city: input.city || null,
       state: input.state || null,
+      position: input.position,
       experience_summary: input.experience || null,
       skills: input.skills || null,
       qualifications: input.qualifications || null,
@@ -105,28 +199,52 @@ export async function createJobApplication(input: JobApplicationInput) {
       source: "website",
     });
     if (error) throw new Error(error.message);
+
+    await notifyStaff(admin, orgId, {
+      title: "New job application",
+      message: `${input.fullName} applied for ${input.position} (${reference}).`,
+      type: "job_application",
+      link: "/dashboard/recruitment",
+    });
+    await notifySubmission({
+      staffSubject: `New job application ${reference}`,
+      staffTitle: "New job application",
+      staffBody: `<p><strong>${input.fullName}</strong> applied for <strong>${input.position}</strong>.</p><p>Reference: ${reference}<br/>Phone: ${input.phone}<br/>Email: ${input.email}</p><p>${input.experience || ""}</p>`,
+      ackSubject: `We received your application (${reference})`,
+      ackTitle: "Application received",
+      ackBody: `<p>Dear ${input.fullName},</p><p>Thank you for applying to Beryl Technology Ltd. for the <strong>${input.position}</strong> role. Your application is under review and we will contact you if your experience matches.</p><p>Your reference is <strong>${reference}</strong>.</p><p>Warm regards,<br/>Beryl Technology Ltd.</p>`,
+      applicantEmail: input.email,
+    });
     return { reference, stored: "supabase" as const };
   }
-  await appendRecord("job_applications", record);
+
+  await appendRecord("job_applications", {
+    id: crypto.randomUUID(),
+    reference,
+    kind: "job_application",
+    status: "new_application",
+    ...input,
+    experience: input.experience || "",
+    createdAt: now(),
+    updatedAt: now(),
+  });
+  await notifySubmission({
+    staffSubject: `New job application ${reference}`,
+    staffTitle: "New job application",
+    staffBody: `<p><strong>${input.fullName}</strong> applied for <strong>${input.position}</strong>.</p><p>Reference: ${reference}<br/>Phone: ${input.phone}<br/>Email: ${input.email}</p>`,
+    ackSubject: `We received your application (${reference})`,
+    ackTitle: "Application received",
+    ackBody: `<p>Dear ${input.fullName},</p><p>Thank you for applying to Beryl Technology Ltd. for the <strong>${input.position}</strong> role.</p><p>Your reference is <strong>${reference}</strong>.</p><p>Warm regards,<br/>Beryl Technology Ltd.</p>`,
+    applicantEmail: input.email,
+  });
   return { reference, stored: "local" as const };
 }
 
 export async function createContactEnquiry(input: ContactInput) {
   const reference = makeRef("BEN");
-  const record = {
-    id: crypto.randomUUID(),
-    reference,
-    kind: "contact_enquiry",
-    status: "new",
-    ...input,
-    phone: input.phone || "",
-    subject: input.subject || "",
-    createdAt: now(),
-    updatedAt: now(),
-  };
   const admin = await getAdmin();
   if (admin) {
-    const orgId = await getDefaultOrgId(admin);
+    const orgId = await getOrgId(admin);
     const { error } = await admin.from("contact_enquiries").insert({
       organization_id: orgId,
       reference,
@@ -138,30 +256,226 @@ export async function createContactEnquiry(input: ContactInput) {
       status: "new",
     });
     if (error) throw new Error(error.message);
+    await notifyStaff(admin, orgId, {
+      title: "New contact enquiry",
+      message: `${input.name}: ${input.subject || "Website enquiry"} (${reference}).`,
+      type: "contact_enquiry",
+      link: "/dashboard/notifications",
+    });
+    await notifySubmission({
+      staffSubject: `New contact enquiry ${reference}`,
+      staffTitle: "New contact enquiry",
+      staffBody: `<p><strong>${input.name}</strong> sent a message.</p><p>Reference: ${reference}<br/>Phone: ${input.phone || "—"}<br/>Email: ${input.email}</p><p><strong>${input.subject || "Website enquiry"}</strong></p><p>${input.message}</p>`,
+      ackSubject: `We received your message (${reference})`,
+      ackTitle: "Thank you for contacting Beryl",
+      ackBody: `<p>Dear ${input.name},</p><p>Thank you for contacting Beryl Technology Ltd. We have received your message and will reply within one business day.</p><p>Your reference is <strong>${reference}</strong>.</p><p>Warm regards,<br/>Beryl Technology Ltd.</p>`,
+      applicantEmail: input.email,
+    });
     return { reference, stored: "supabase" as const };
   }
-  await appendRecord("contact_enquiries", record);
+
+  await appendRecord("contact_enquiries", {
+    id: crypto.randomUUID(),
+    reference,
+    kind: "contact_enquiry",
+    status: "new",
+    ...input,
+    phone: input.phone || "",
+    subject: input.subject || "",
+    createdAt: now(),
+    updatedAt: now(),
+  });
+  await notifySubmission({
+    staffSubject: `New contact enquiry ${reference}`,
+    staffTitle: "New contact enquiry",
+    staffBody: `<p><strong>${input.name}</strong> sent a message.</p><p>Reference: ${reference}<br/>Phone: ${input.phone || "—"}<br/>Email: ${input.email}</p><p>${input.message}</p>`,
+    ackSubject: `We received your message (${reference})`,
+    ackTitle: "Thank you for contacting Beryl",
+    ackBody: `<p>Dear ${input.name},</p><p>Thank you for contacting Beryl Technology Ltd. We have received your message and will reply within one business day.</p><p>Your reference is <strong>${reference}</strong>.</p><p>Warm regards,<br/>Beryl Technology Ltd.</p>`,
+    applicantEmail: input.email,
+  });
   return { reference, stored: "local" as const };
 }
 
-// Generic local collection helpers used by dashboard modules (local/demo mode).
-export async function listRecords(collection: string) {
+async function notifyStaff(
+  admin: SupabaseClient,
+  orgId: string | null,
+  n: { title: string; message: string; type: string; link: string },
+) {
+  try {
+    await admin.from("notifications").insert({
+      organization_id: orgId,
+      title: n.title,
+      message: n.message,
+      type: n.type,
+      link: n.link,
+      status: "unread",
+    });
+  } catch {
+    // notifications are non-critical
+  }
+}
+
+type MailInput = { to?: string | null; subject: string; title: string; body: string };
+
+async function sendBestEffort(mail: MailInput) {
+  if (!mail.to || !isEmailConfigured()) return;
+  try {
+    await sendEmail({
+      to: mail.to,
+      subject: mail.subject,
+      html: wrapEmailHtml(mail.title, mail.body),
+    });
+  } catch {
+    // email is best-effort and must never break a submission
+  }
+}
+
+function staffInbox() {
+  return process.env.NOTIFICATION_EMAIL_TO || process.env.EMAIL_REPLY_TO || null;
+}
+
+async function notifySubmission(mail: {
+  staffSubject: string;
+  staffTitle: string;
+  staffBody: string;
+  ackSubject: string;
+  ackTitle: string;
+  ackBody: string;
+  applicantEmail: string;
+}) {
+  await sendBestEffort({
+    to: staffInbox(),
+    subject: mail.staffSubject,
+    title: mail.staffTitle,
+    body: mail.staffBody,
+  });
+  await sendBestEffort({
+    to: mail.applicantEmail,
+    subject: mail.ackSubject,
+    title: mail.ackTitle,
+    body: mail.ackBody,
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Generic dashboard CRUD
+// ---------------------------------------------------------------------------
+export async function listRecords(collection: string): Promise<Record<string, unknown>[]> {
+  const admin = await getAdmin();
+  const table = tableFor(collection);
+  if (admin) {
+    const orgId = await getOrgId(admin);
+    let query = admin.from(table).select("*");
+    if (orgId && COLUMNS[table]?.includes("organization_id")) query = query.eq("organization_id", orgId);
+    const orderColumn = COLUMNS[table]?.includes("created_at") ? "created_at" : undefined;
+    if (orderColumn) query = query.order(orderColumn, { ascending: false });
+    const { data, error } = await query.limit(1000);
+    if (error) throw new Error(`${table}: ${error.message}`);
+    return (data ?? []).map((r) => camelRow(r as Record<string, unknown>));
+  }
   return readCollection(collection);
 }
+
 export async function saveRecord(collection: string, record: Record<string, unknown>) {
+  const admin = await getAdmin();
+  const table = tableFor(collection);
+  if (admin) {
+    const orgId = await getOrgId(admin);
+    const payload = sanitizeEnums(table, toDbPayload(table, record, { includeId: true }));
+    if (orgId && COLUMNS[table]?.includes("organization_id") && !payload.organization_id) {
+      payload.organization_id = orgId;
+    }
+    if (!payload.id) payload.id = crypto.randomUUID();
+    const { data, error } = await admin.from(table).insert(payload).select("*").single();
+    if (error) throw new Error(error.message);
+    return camelRow(data as Record<string, unknown>);
+  }
   return appendRecord(collection, record);
 }
+
 export async function patchRecord(collection: string, id: string, patch: Record<string, unknown>) {
+  const admin = await getAdmin();
+  const table = tableFor(collection);
+  if (admin) {
+    const payload = sanitizeEnums(table, toDbPayload(table, patch));
+    if (Object.keys(payload).length === 0) {
+      const { data } = await admin.from(table).select("*").eq("id", id).maybeSingle();
+      return data ? camelRow(data as Record<string, unknown>) : null;
+    }
+    const { data, error } = await admin.from(table).update(payload).eq("id", id).select("*").maybeSingle();
+    if (error) throw new Error(error.message);
+    if (data && table === "job_applications" && typeof payload.status === "string") {
+      await recordStatusHistory(admin, table, data as Record<string, unknown>, payload.status, patch);
+    }
+    if (data && table === "staffing_requests" && typeof payload.status === "string") {
+      await recordStatusHistory(admin, table, data as Record<string, unknown>, payload.status, patch);
+    }
+    return data ? camelRow(data as Record<string, unknown>) : null;
+  }
   return updateRecord(collection, id, patch);
 }
-export async function findRecord(collection: string, id: string) {
-  return getRecord(collection, id);
+
+async function recordStatusHistory(
+  admin: SupabaseClient,
+  table: string,
+  row: Record<string, unknown>,
+  toStatus: string,
+  patch: Record<string, unknown>,
+) {
+  try {
+    const orgId = row.organization_id as string;
+    if (table === "job_applications") {
+      const { data: prev } = await admin
+        .from("application_status_history")
+        .select("to_status")
+        .eq("application_id", row.id)
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+      await admin.from("application_status_history").insert({
+        organization_id: orgId,
+        application_id: row.id,
+        from_status: prev?.to_status ?? null,
+        to_status: toStatus,
+        note: typeof patch.notes === "string" ? patch.notes : null,
+      });
+    } else if (table === "staffing_requests") {
+      const { data: prev } = await admin
+        .from("staffing_request_status_history")
+        .select("to_status")
+        .eq("staffing_request_id", row.id)
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+      await admin.from("staffing_request_status_history").insert({
+        organization_id: orgId,
+        staffing_request_id: row.id,
+        from_status: prev?.to_status ?? null,
+        to_status: toStatus,
+        note: typeof patch.notes === "string" ? patch.notes : null,
+      });
+    }
+  } catch {
+    // history is best-effort
+  }
 }
+
+export async function findRecord(collection: string, id: string) {
+  const admin = await getAdmin();
+  const table = tableFor(collection);
+  if (admin) {
+    const { data, error } = await admin.from(table).select("*").eq("id", id).maybeSingle();
+    if (error) throw new Error(error.message);
+    return data ? camelRow(data as Record<string, unknown>) : null;
+  }
+  return localGet(collection, id);
+}
+
 export async function removeRecord(collection: string, id: string) {
   const admin = await getAdmin();
+  const table = tableFor(collection);
   if (admin) {
-    // Map local collection names to supabase table names (same for now)
-    const table = collection;
     const { error } = await admin.from(table).delete().eq("id", id);
     if (error) throw new Error(error.message);
     return true;
@@ -169,4 +483,50 @@ export async function removeRecord(collection: string, id: string) {
   const { deleteRecord } = await import("./local-store");
   return deleteRecord(collection, id);
 }
+
+// ---------------------------------------------------------------------------
+// Settings (organization_settings key/value)
+// ---------------------------------------------------------------------------
+export async function getSettings(): Promise<Record<string, string>> {
+  const admin = await getAdmin();
+  if (admin) {
+    const orgId = await getOrgId(admin);
+    const { data, error } = await admin.from("organization_settings").select("key,value").eq("organization_id", orgId);
+    if (error) throw new Error(error.message);
+    const out: Record<string, string> = {};
+    for (const row of data ?? []) {
+      const value = row.value as unknown;
+      if (value && typeof value === "object") {
+        for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
+          out[k] = typeof v === "string" ? v : JSON.stringify(v);
+        }
+      } else if (typeof value === "string") {
+        out[row.key as string] = value;
+      }
+    }
+    return out;
+  }
+  const { readSettings } = await import("./settings-local");
+  return readSettings();
+}
+
+export async function saveSettings(settings: Record<string, string>): Promise<void> {
+  const admin = await getAdmin();
+  if (admin) {
+    const orgId = await getOrgId(admin);
+    const { error } = await admin.from("organization_settings").upsert(
+      { organization_id: orgId, key: "app", value: settings },
+      { onConflict: "organization_id,key" },
+    );
+    if (error) throw new Error(error.message);
+    return;
+  }
+  const { writeSettings } = await import("./settings-local");
+  await writeSettings(settings);
+}
+
+export function camelToSnake(key: string) {
+  return toSnake(key);
+}
+
 export { makeRef };
