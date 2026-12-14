@@ -3,7 +3,7 @@
 Recruitment, staffing, and human capital management platform for **Beryl Technology Ltd.** — public website, admin dashboard, candidate/client/employee portals, and a Supabase-backed multi-tenant database.
 
 - Live site (production target): configure `NEXT_PUBLIC_SITE_URL`
-- Current preview: <http://localhost:3100> (use this instead of 3000 if an old cached preview loads)
+- Current preview: <http://localhost:4371> (fresh port; use this instead of 3000/3100 if an old cached preview loads)
 - GitHub: <https://github.com/chiefray1/berlystaffing>
 
 ## What’s implemented
