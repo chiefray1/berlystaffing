@@ -48,3 +48,5 @@ next-env.d.ts
 .next-dev.log
 .next-start.log
 .next-start.err.log
+.next-3100.log
+.next-3100.err.log
