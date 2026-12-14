@@ -15,7 +15,7 @@ export default function ServicesPage() {
     <>
       <section className="relative overflow-hidden border-b border-[#e8e2da] bg-[#efe9e1]">
         <div className="absolute inset-0">
-          <Image src="https://beryl-home-and-careers.lovable.app/assets/beryl-corporate-staffing-DaiE8v-s.jpg" alt="Staffing professionals discussing business and creative roles" fill priority className="object-cover object-center" sizes="100vw" />
+          <Image src="/images/corporate-team.jpg" alt="Staffing professionals discussing business and creative roles" fill priority className="object-cover object-center" sizes="100vw" />
           <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(251,248,244,0.94)_0%,rgba(251,248,244,0.82)_36%,rgba(251,248,244,0.35)_70%,rgba(251,248,244,0.15)_100%)]" />
         </div>
         <div className="container-shell relative flex min-h-[420px] items-center py-16">
@@ -66,7 +66,7 @@ export default function ServicesPage() {
                   </ul>
                   <div className="mt-7 flex flex-wrap gap-4">
                     <Button asChild>
-                      <Link href={area.slug === "beauty-wellness-staffing" ? "/careers" : "/jobs#client-request"}>
+                      <Link href={area.slug === "beauty-wellness-staffing" ? "/careers" : "/staffing-request"}>
                         {area.slug === "beauty-wellness-staffing" ? "View beauty roles" : area.slug === "household-staffing" ? "Ask about home staffing" : "Ask about corporate staffing"}
                       </Link>
                     </Button>

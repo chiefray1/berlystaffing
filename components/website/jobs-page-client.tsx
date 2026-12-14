@@ -109,7 +109,7 @@ export function JobsPageClient({ openJobs = [] }: { openJobs?: PublicJob[] }) {
           <div className="mt-12 grid gap-6 md:grid-cols-2">
             <a href="#client-request" className="group surface overflow-hidden">
               <div className="relative aspect-[16/9]">
-                <Image src="https://beryl-home-and-careers.lovable.app/assets/beryl-home-staffing-AMB84wjQ.jpg" alt="A household supervisor meeting with a client" fill className="object-cover transition-transform duration-500 group-hover:scale-[1.02]" sizes="(max-width: 768px) 100vw, 50vw" />
+                <Image src="/images/hero-home-staffing.jpg" alt="A household supervisor meeting with a client" fill className="object-cover transition-transform duration-500 group-hover:scale-[1.02]" sizes="(max-width: 768px) 100vw, 50vw" />
               </div>
               <div className="p-6">
                 <p className="text-[12px] font-semibold tracking-[0.14em] text-[#70817d] uppercase">For clients</p>
@@ -120,7 +120,7 @@ export function JobsPageClient({ openJobs = [] }: { openJobs?: PublicJob[] }) {
             </a>
             <a href="#job-application" className="group surface overflow-hidden">
               <div className="relative aspect-[16/9]">
-                <Image src="https://beryl-home-and-careers.lovable.app/assets/beryl-beauty-staffing-Bf2g0Vw7.jpg" alt="A beauty professional at work in a salon" fill className="object-cover transition-transform duration-500 group-hover:scale-[1.02]" sizes="(max-width: 768px) 100vw, 50vw" />
+                <Image src="/images/beauty-wellness.jpg" alt="A beauty professional at work in a salon" fill className="object-cover transition-transform duration-500 group-hover:scale-[1.02]" sizes="(max-width: 768px) 100vw, 50vw" />
               </div>
               <div className="p-6">
                 <p className="text-[12px] font-semibold tracking-[0.14em] text-[#70817d] uppercase">For job seekers</p>

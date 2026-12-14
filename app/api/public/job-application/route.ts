@@ -17,6 +17,7 @@ const schema = z.object({
   address: optionalText(300),
   city: optionalText(120),
   state: optionalText(120),
+  cvUrl: z.string().max(1200).optional().default(""),
   jobPositionId: z.union([z.string().uuid(), z.literal("")]).optional(),
 });
 

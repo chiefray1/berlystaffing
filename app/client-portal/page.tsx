@@ -25,7 +25,7 @@ export default async function Page() {
             <span className="font-display text-xl text-[#243332]">{siteConfig.name}</span>
           </Link>
           <div className="flex items-center gap-4 text-sm">
-            <Link href="/jobs#request-staff" className="text-[#5f6d6a] hover:text-[#23413d]">Request staff</Link>
+            <Link href="/staffing-request" className="text-[#5f6d6a] hover:text-[#23413d]">Request staff</Link>
             <Link href="/" className="text-[#5f6d6a] hover:text-[#23413d]">Home</Link>
           </div>
         </div>
@@ -73,7 +73,7 @@ export default async function Page() {
         </div>
 
         <div className="mt-8 flex gap-3">
-          <Button asChild><Link href="/jobs#request-staff">Submit a staffing request</Link></Button>
+          <Button asChild><Link href="/staffing-request">Submit a staffing request</Link></Button>
           <Button asChild variant="outline"><Link href="/contact">Contact Beryl</Link></Button>
         </div>
       </div>

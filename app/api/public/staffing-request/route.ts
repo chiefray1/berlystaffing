@@ -4,12 +4,18 @@ import { createStaffingRequest } from "@/lib/services/store";
 
 const schema = z.object({
   fullName: z.string().min(2).max(120),
+  companyName: z.string().max(160).optional().default(""),
   email: z.string().email().max(200),
   phone: z.string().min(7).max(40),
   location: z.string().min(2).max(200),
   staffingArea: z.string().min(2).max(120),
   position: z.string().min(2).max(120),
   timeframe: z.string().min(2).max(120),
+  quantity: z.coerce.number().int().min(1).max(500).optional().default(1),
+  startDate: z.string().max(40).optional().default(""),
+  budgetRange: z.string().max(120).optional().default(""),
+  responsibilities: z.string().max(4000).optional().default(""),
+  specialRequirements: z.string().max(2000).optional().default(""),
   details: z.string().max(4000).optional().default(""),
 });
 

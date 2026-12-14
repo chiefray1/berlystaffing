@@ -39,6 +39,25 @@ export const TABLE_BY_COLLECTION: Record<string, string> = {
   candidate_documents: "candidate_documents",
   exits: "employee_exits",
   employee_exits: "employee_exits",
+  employee_training: "employee_training",
+  training: "employee_training",
+  performance_goals: "performance_goals",
+  compensation: "compensation_records",
+  compensation_records: "compensation_records",
+  exit_tasks: "employee_exit_tasks",
+  employee_exit_tasks: "employee_exit_tasks",
+  task_comments: "task_comments",
+  candidate_matches: "candidate_matches",
+  candidate_skills: "candidate_skills",
+  candidate_experience: "candidate_experience",
+  candidate_education: "candidate_education",
+  candidate_references: "candidate_references",
+  client_contacts: "client_contacts",
+  staffing_request_requirements: "staffing_request_requirements",
+  notification_preferences: "notification_preferences",
+  role_permissions: "role_permissions",
+  system_settings: "system_settings",
+  employee_onboarding: "employee_onboarding",
 };
 
 export const COLUMNS: Record<string, string[]> = {
@@ -149,6 +168,66 @@ export const COLUMNS: Record<string, string[]> = {
     "id", "organization_id", "employee_id", "employee_name", "exit_type", "exit_date",
     "reason", "status", "notes", "created_at", "updated_at",
   ],
+  employee_training: [
+    "id", "organization_id", "employee_id", "employee_name", "title", "provider",
+    "start_date", "end_date", "status", "certificate_url", "notes", "created_at", "updated_at",
+  ],
+  performance_goals: [
+    "id", "organization_id", "employee_id", "review_id", "title", "description",
+    "target_date", "progress", "status", "created_at", "updated_at",
+  ],
+  compensation_records: [
+    "id", "organization_id", "employee_id", "employee_name", "salary", "allowances",
+    "deductions", "effective_date", "currency", "notes", "created_at", "updated_at",
+  ],
+  employee_exit_tasks: [
+    "id", "organization_id", "exit_id", "task", "assignee", "due_date", "status", "notes",
+    "created_at", "updated_at",
+  ],
+  task_comments: [
+    "id", "organization_id", "task_id", "author", "body", "created_at",
+  ],
+  candidate_matches: [
+    "id", "organization_id", "staffing_request_id", "candidate_id", "score", "rationale",
+    "status", "created_by", "created_at", "updated_at",
+  ],
+  candidate_skills: [
+    "id", "organization_id", "candidate_id", "skill", "level", "years_experience", "created_at",
+  ],
+  candidate_experience: [
+    "id", "organization_id", "candidate_id", "employer", "job_title", "start_date", "end_date",
+    "description", "created_at",
+  ],
+  candidate_education: [
+    "id", "organization_id", "candidate_id", "institution", "qualification", "field_of_study",
+    "start_year", "end_year", "created_at",
+  ],
+  candidate_references: [
+    "id", "organization_id", "candidate_id", "name", "relationship", "phone", "email", "notes",
+    "created_at",
+  ],
+  client_contacts: [
+    "id", "organization_id", "client_id", "full_name", "job_title", "email", "phone",
+    "is_primary", "created_at",
+  ],
+  staffing_request_requirements: [
+    "id", "organization_id", "staffing_request_id", "requirement", "category", "is_essential",
+    "created_at",
+  ],
+  notification_preferences: [
+    "id", "organization_id", "user_id", "email_applications", "email_interviews", "email_leave",
+    "email_documents", "whatsapp_enabled", "created_at", "updated_at",
+  ],
+  role_permissions: [
+    "id", "organization_id", "role", "permission", "allowed", "created_at",
+  ],
+  system_settings: [
+    "id", "organization_id", "key", "value", "created_at", "updated_at",
+  ],
+  employee_onboarding: [
+    "id", "organization_id", "employee_id", "status", "start_date", "completed_at", "notes",
+    "created_at", "updated_at",
+  ],
   organization_settings: ["id", "organization_id", "key", "value", "created_at", "updated_at"],
   profiles: [
     "id", "organization_id", "full_name", "email", "phone", "avatar_url", "is_active",
@@ -158,10 +237,14 @@ export const COLUMNS: Record<string, string[]> = {
 };
 
 export const ARRAY_COLUMNS = new Set(["skills", "tags"]);
-export const BOOLEAN_COLUMNS = new Set(["salary_public", "is_public", "is_active", "is_paid"]);
+export const BOOLEAN_COLUMNS = new Set([
+  "salary_public", "is_public", "is_active", "is_paid", "is_primary", "is_essential",
+  "email_applications", "email_interviews", "email_leave", "email_documents", "whatsapp_enabled", "allowed",
+]);
 export const NUMERIC_COLUMNS = new Set([
   "expected_salary", "salary", "salary_min", "salary_max", "gross_pay", "deductions",
-  "net_pay", "overall_score", "quantity", "days", "vacancies", "rating",
+  "net_pay", "overall_score", "quantity", "days", "vacancies", "rating", "allowances",
+  "score", "progress", "years_experience", "start_year", "end_year",
 ]);
 
 export function tableFor(collection: string) {

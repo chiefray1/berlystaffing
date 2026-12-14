@@ -9,19 +9,24 @@ Recruitment, staffing, and human capital management platform for **Beryl Technol
 ## What’s implemented
 
 ### Public website
-- Home, About, Services (+ household, beauty & wellness, corporate detail pages), Careers, Jobs, Contact, Privacy, Terms, 404
+- Home, About, Services (+ household, beauty & wellness, corporate detail pages), Careers, Jobs, Job detail, Job application, Client staffing request, Contact, Privacy, Terms, 404
 - Working server-validated forms with reference IDs:
   - staffing request — `BSR-*`
   - job application — `BJA-*`
   - contact enquiry — `BEN-*`
+- Searchable/filterable job listings with dedicated detail and application pages
+- Public CV upload to the private `cvs` bucket with signed access
 - Open positions are read from the database (`job_positions` with `status = published`) with a brand fallback
 - Email acknowledgement to the applicant/client and alert to the Beryl inbox when Resend is configured
 
 ### Admin dashboard (Supabase auth + role protected)
 - Overview with live KPIs, trends, “needs attention” alerts (documents expiring, payroll awaiting approval, pending leave, unread notifications)
+- Grouped navigation: Workspace, Recruitment, Clients & placements, People & HR, Finance & legal, Communication, Insights, Administration
 - Recruitment ATS: application detail page, full pipeline stages, status history timeline, interview scheduling
-- Job management, candidates, interviews, clients, staffing requests, employees, onboarding, documents, attendance & leave, performance, deployments/placements, payroll, contracts, communications, tasks, notifications, users, settings, reports, audit logs
+- Candidate matching: score candidates against a live staffing request, transparent rationale, save to shortlist
+- Job management, candidates, interviews, clients, staffing requests, employees, onboarding, documents, attendance & leave, performance, training, exits & clearance, deployments/placements, payroll, contracts, communications, tasks, notifications, users, settings, reports, audit logs
 - Documents: secure upload to Supabase Storage, expiry tracking, verify/delete, search and filters
+- Exits: resignation/termination/retirement register with standard clearance checklists and employee status updates
 - Payroll: printable payslip per record (`/dashboard/payroll/[id]`)
 - Contracts: printable contract per record (`/dashboard/contracts/[id]`)
 - Communications: Resend email + WhatsApp Cloud API with delivery log and optional AI drafting
@@ -74,14 +79,15 @@ node scripts/db.mjs \
   database/migrations/0001_init.sql \
   database/migrations/0002_rls.sql \
   database/migrations/0003_seed.sql \
-  database/migrations/0004_grants.sql
+  database/migrations/0004_grants.sql \
+  database/migrations/0005_matching_training_admin.sql
 ```
 
 Create storage buckets and the first administrator:
 
 ```bash
 node scripts/setup-storage.mjs
-node scripts/create-admin.mjs admin@example.com 'StrongPassword123!' "Administrator Name"
+node scripts/create-admin.mjs admin@example.com 'StrongPassword123!' "Administrator Name"   # re-running updates that user's password and roles
 ```
 
 Run the app:
@@ -136,7 +142,7 @@ This signs in through Supabase, then verifies admin users/settings/tasks CRUD, p
 ```
 app/(public)        marketing site
 app/(auth)          login, register, password reset
-app/dashboard       staff console (22 modules)
+app/dashboard       staff console (grouped modules for recruitment, people, finance, insights, admin)
 app/candidate-portal, app/client-portal, app/employee-portal
 app/api             public, admin, portal, auth routes
 components          UI primitives, website, dashboard, portal

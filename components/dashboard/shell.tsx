@@ -8,33 +8,76 @@ import { siteConfig } from "@/lib/site";
 import {
   LayoutDashboard, Briefcase, Users, UserCheck, CalendarClock, Building2, FileText,
   ClipboardList, UserCog, FileStack, Clock3, Star, MapPin, Wallet, BadgeCheck,
-  MessageSquare, CheckSquare, BarChart3, Bell, Settings, Shield, ScrollText, Menu, X, LogOut, ChevronRight, UserCircle2
+  MessageSquare, CheckSquare, BarChart3, Bell, Settings, Shield, ScrollText, Menu, X, LogOut, ChevronRight, UserCircle2, Target, GraduationCap, DoorOpen
 } from "lucide-react";
 import { useDashboardUser } from "./session-provider";
 
-const nav = [
-  { label: "Overview", href: "/dashboard", icon: LayoutDashboard },
-  { label: "Recruitment", href: "/dashboard/recruitment", icon: UserCheck },
-  { label: "Job Management", href: "/dashboard/jobs", icon: Briefcase },
-  { label: "Candidates", href: "/dashboard/candidates", icon: Users },
-  { label: "Interviews", href: "/dashboard/interviews", icon: CalendarClock },
-  { label: "Clients", href: "/dashboard/clients", icon: Building2 },
-  { label: "Staffing Requests", href: "/dashboard/staffing-requests", icon: FileText },
-  { label: "Employee Management", href: "/dashboard/employees", icon: UserCog },
-  { label: "Onboarding", href: "/dashboard/onboarding", icon: ClipboardList },
-  { label: "Documents", href: "/dashboard/documents", icon: FileStack },
-  { label: "Attendance & Leave", href: "/dashboard/attendance", icon: Clock3 },
-  { label: "Performance", href: "/dashboard/performance", icon: Star },
-  { label: "Deployments", href: "/dashboard/deployments", icon: MapPin },
-  { label: "Payroll & Compensation", href: "/dashboard/payroll", icon: Wallet },
-  { label: "Contracts", href: "/dashboard/contracts", icon: BadgeCheck },
-  { label: "Communications", href: "/dashboard/communications", icon: MessageSquare },
-  { label: "Tasks & Activities", href: "/dashboard/tasks", icon: CheckSquare },
-  { label: "Reports & Analytics", href: "/dashboard/reports", icon: BarChart3 },
-  { label: "Notifications", href: "/dashboard/notifications", icon: Bell },
-  { label: "User Management", href: "/dashboard/users", icon: Shield },
-  { label: "Settings", href: "/dashboard/settings", icon: Settings },
-  { label: "Audit Logs", href: "/dashboard/audit-logs", icon: ScrollText },
+const navGroups = [
+  {
+    label: "Workspace",
+    items: [
+      { label: "Overview", href: "/dashboard", icon: LayoutDashboard },
+      { label: "Notifications", href: "/dashboard/notifications", icon: Bell },
+      { label: "Tasks & Activities", href: "/dashboard/tasks", icon: CheckSquare },
+    ],
+  },
+  {
+    label: "Recruitment",
+    items: [
+      { label: "Recruitment (ATS)", href: "/dashboard/recruitment", icon: UserCheck },
+      { label: "Job Management", href: "/dashboard/jobs", icon: Briefcase },
+      { label: "Candidates", href: "/dashboard/candidates", icon: Users },
+      { label: "Interviews", href: "/dashboard/interviews", icon: CalendarClock },
+      { label: "Candidate Matching", href: "/dashboard/matching", icon: Target },
+    ],
+  },
+  {
+    label: "Clients & placements",
+    items: [
+      { label: "Clients", href: "/dashboard/clients", icon: Building2 },
+      { label: "Staffing Requests", href: "/dashboard/staffing-requests", icon: FileText },
+      { label: "Deployments", href: "/dashboard/deployments", icon: MapPin },
+    ],
+  },
+  {
+    label: "People & HR",
+    items: [
+      { label: "Employees", href: "/dashboard/employees", icon: UserCog },
+      { label: "Onboarding", href: "/dashboard/onboarding", icon: ClipboardList },
+      { label: "Documents", href: "/dashboard/documents", icon: FileStack },
+      { label: "Attendance & Leave", href: "/dashboard/attendance", icon: Clock3 },
+      { label: "Performance", href: "/dashboard/performance", icon: Star },
+      { label: "Training", href: "/dashboard/training", icon: GraduationCap },
+      { label: "Exits & Clearance", href: "/dashboard/exits", icon: DoorOpen },
+    ],
+  },
+  {
+    label: "Finance & legal",
+    items: [
+      { label: "Payroll & Compensation", href: "/dashboard/payroll", icon: Wallet },
+      { label: "Contracts", href: "/dashboard/contracts", icon: BadgeCheck },
+    ],
+  },
+  {
+    label: "Communication",
+    items: [
+      { label: "Communications", href: "/dashboard/communications", icon: MessageSquare },
+    ],
+  },
+  {
+    label: "Insights",
+    items: [
+      { label: "Reports & Analytics", href: "/dashboard/reports", icon: BarChart3 },
+      { label: "Audit Logs", href: "/dashboard/audit-logs", icon: ScrollText },
+    ],
+  },
+  {
+    label: "Administration",
+    items: [
+      { label: "User Management", href: "/dashboard/users", icon: Shield },
+      { label: "Settings", href: "/dashboard/settings", icon: Settings },
+    ],
+  },
 ];
 
 export function DashboardShell({ children, title, description, actions, user }: { children: React.ReactNode; title: string; description?: string; actions?: React.ReactNode; user?: { email?: string | null; fullName?: string | null; roles?: string[] } | null; }) {
@@ -58,20 +101,25 @@ export function DashboardShell({ children, title, description, actions, user }: 
               <button className="ml-auto rounded-lg p-2 text-[#6a7a77] lg:hidden" onClick={() => setOpen(false)} aria-label="Close menu"><X className="h-5 w-5" /></button>
             </div>
             <nav className="flex-1 overflow-y-auto px-3 py-4">
-              <ul className="space-y-1">
-                {nav.map((item) => {
-                  const active = item.href === "/dashboard" ? pathname === "/dashboard" : pathname.startsWith(item.href);
-                  const Icon = item.icon;
-                  return (
-                    <li key={item.href}>
-                      <Link href={item.href} onClick={() => setOpen(false)} className={cn("flex items-center gap-3 rounded-xl px-3 py-2.5 text-[14px] transition-colors", active ? "bg-[#e7efed] text-[#23413d] font-medium" : "text-[#5b6967] hover:bg-[#f1eeea] hover:text-[#243332]")}>
-                        <Icon className="h-4 w-4 flex-none" />
-                        <span className="truncate">{item.label}</span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
+              {navGroups.map((group) => (
+                <div key={group.label} className="mb-4 last:mb-0">
+                  <p className="px-3 pb-1.5 pt-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#9aa5a2]">{group.label}</p>
+                  <ul className="space-y-0.5">
+                    {group.items.map((item) => {
+                      const active = item.href === "/dashboard" ? pathname === "/dashboard" : pathname.startsWith(item.href);
+                      const Icon = item.icon;
+                      return (
+                        <li key={item.href}>
+                          <Link href={item.href} onClick={() => setOpen(false)} className={cn("flex items-center gap-3 rounded-xl px-3 py-2.5 text-[14px] transition-colors", active ? "bg-[#e7efed] text-[#23413d] font-medium" : "text-[#5b6967] hover:bg-[#f1eeea] hover:text-[#243332]")}>
+                            <Icon className="h-4 w-4 flex-none" />
+                            <span className="truncate">{item.label}</span>
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ))}
             </nav>
             <div className="border-t border-[#e8e2da] p-4 space-y-2">
               {u ? (

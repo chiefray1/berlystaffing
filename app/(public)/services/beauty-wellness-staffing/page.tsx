@@ -23,12 +23,12 @@ export default function Page() {
             <p className="section-lead mt-6">Beryl supports beauty and wellness businesses with skilled professionals, from spa and salon coordinators to lash and brow technicians and seasoned braiders.</p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Button asChild size="lg"><Link href="/careers">View beauty roles</Link></Button>
-              <Button asChild variant="outline" size="lg"><Link href="/jobs#client-request">Request staff</Link></Button>
+              <Button asChild variant="outline" size="lg"><Link href="/staffing-request">Request staff</Link></Button>
             </div>
           </div>
           <div className="relative overflow-hidden rounded-[24px] border border-[#e6e0d8]">
             <div className="relative aspect-[4/4.2]">
-              <Image src="https://beryl-home-and-careers.lovable.app/assets/beryl-beauty-staffing-Bf2g0Vw7.jpg" alt="Beauty & Wellness Staffing" fill className="object-cover" sizes="(max-width: 1024px) 100vw, 50vw" priority />
+              <Image src="/images/beauty-wellness.jpg" alt="Beauty & Wellness Staffing" fill className="object-cover" sizes="(max-width: 1024px) 100vw, 50vw" priority />
             </div>
           </div>
         </div>
@@ -74,7 +74,7 @@ export default function Page() {
             <p className="mt-3 text-[17px] leading-8 text-[#5f6d6a]">Tell us what you need, or explore current openings.</p>
           </div>
           <div className="flex flex-wrap gap-4">
-            <Button asChild size="lg"><Link href="/jobs#client-request">Request staff</Link></Button>
+            <Button asChild size="lg"><Link href="/staffing-request">Request staff</Link></Button>
             <Button asChild variant="outline" size="lg" className="bg-transparent"><Link href="/careers">See open roles</Link></Button>
           </div>
         </div>

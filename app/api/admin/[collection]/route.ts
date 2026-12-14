@@ -11,6 +11,11 @@ const ALLOWED = new Set([
   "attendance_records", "leave_types", "leave_requests", "performance_reviews", "payroll_records",
   "employee_exits", "tasks", "notifications", "contact_enquiries", "departments", "communications",
   "onboarding_tasks", "candidate_documents",
+  "employee_training", "performance_goals", "compensation_records", "employee_exit_tasks",
+  "task_comments", "candidate_matches", "candidate_skills", "candidate_experience",
+  "candidate_education", "candidate_references", "client_contacts",
+  "staffing_request_requirements", "notification_preferences", "role_permissions",
+  "system_settings", "employee_onboarding",
 ]);
 
 function ok(collection: string) { return ALLOWED.has(collection); }

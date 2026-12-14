@@ -1,100 +1,118 @@
-import Link from "next/link";
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, HeartHandshake, Sparkles, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { MapPin, Clock, ArrowRight, Briefcase } from "lucide-react";
+import { JobCard } from "@/components/website/job-listings";
+import { listPublicJobs } from "@/lib/services/public-jobs";
 
 export const metadata: Metadata = {
   title: "Careers",
-  description: "Explore current openings at Beryl Technology Ltd. and apply for a role on our growing professional team.",
+  description: "Build your next chapter with Beryl Technology Ltd. Explore household, beauty and wellness, and professional roles.",
 };
 
-const openings = [
-  { title: "Spa Coordinators", category: "Beauty & Wellness", type: "Full-time", location: "Nigeria", summary: "Coordinate daily spa operations and deliver a welcoming, professional client experience." },
-  { title: "Salon Coordinator", category: "Beauty & Wellness", type: "Full-time", location: "Nigeria", summary: "Support salon schedules, client flow, and team coordination with care and professionalism." },
-  { title: "Lash and Brow Tech", category: "Beauty & Wellness", type: "Full-time / Contract", location: "Nigeria", summary: "Provide skilled lash and brow services with attention to detail and client comfort." },
-  { title: "Seasoned Braiders", category: "Beauty & Wellness", type: "Full-time / Contract", location: "Nigeria", summary: "Deliver high-quality braiding services for clients in a professional salon setting." },
-  { title: "Digital Marketing Manager", category: "Corporate & Professional", type: "Full-time", location: "Nigeria", summary: "Lead digital marketing efforts to grow Beryl's reach and connect with clients and candidates." },
-  { title: "Personal Assistant / House Supervisor", category: "Household Support", type: "Full-time", location: "Nigeria", summary: "Provide trusted household support and supervision with discretion and reliability." },
-  { title: "Female Videographer", category: "Corporate & Professional", type: "Full-time / Contract", location: "Nigeria", summary: "Create engaging video content that tells the Beryl story across platforms." },
+export const dynamic = "force-dynamic";
+
+const values = [
+  { icon: HeartHandshake, title: "People first", text: "We treat candidates and clients with the same care and respect we expect for ourselves." },
+  { icon: TrendingUp, title: "Room to grow", text: "We look for potential, invest in training, and celebrate people who grow with us." },
+  { icon: Sparkles, title: "Work that matters", text: "Every placement helps a home or organisation run better and a person build a future." },
 ];
 
-const perks = [
-  "Be part of a growing and reputable brand",
-  "Work in a professional and supportive environment",
-  "Grow your career with opportunities for development",
-];
+export default async function CareersPage() {
+  const jobs = await listPublicJobs();
+  const featured = jobs.slice(0, 6);
 
-export default function CareersPage() {
   return (
     <>
-      <section className="border-b border-[#e8e2da] bg-[#f4efea]">
-        <div className="container-shell py-16 lg:py-20">
-          <p className="section-kicker">Careers at Beryl</p>
-          <h1 className="font-display text-[clamp(2.6rem,6vw,4.5rem)] leading-[1.05] tracking-[-0.03em] text-[#223332]">We are hiring.</h1>
-          <p className="mt-6 max-w-[640px] text-[18px] leading-8 text-[#5f6d6a]">
-            Join our professional team and build your next chapter with Beryl Technology Ltd.
-          </p>
-          <div className="mt-8">
-            <Button asChild size="lg"><Link href="/jobs#job-application">Apply now</Link></Button>
+      <section className="relative overflow-hidden border-b border-[#e8e2da] bg-[#efe9e1]">
+        <div className="absolute inset-0">
+          <Image
+            src="/images/corporate-team.jpg"
+            alt="A candidate meeting a Beryl recruiter"
+            fill
+            priority
+            className="object-cover object-[center_35%]"
+            sizes="100vw"
+          />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(251,248,244,0.96)_0%,rgba(251,248,244,0.86)_40%,rgba(251,248,244,0.36)_74%,rgba(251,248,244,0.18)_100%)]" />
+        </div>
+        <div className="container-shell relative py-16 lg:py-24">
+          <div className="max-w-[680px]">
+            <p className="section-kicker">Careers at Beryl</p>
+            <h1 className="font-display text-[clamp(2.6rem,6vw,4.6rem)] leading-[1.04] tracking-[-0.03em] text-[#223332]">
+              We are hiring.
+            </h1>
+            <p className="mt-6 max-w-[620px] text-[18px] leading-8 text-[#5f6d6a]">
+              Join a professional team that believes good work starts with the right people. Explore opportunities
+              across household support, beauty and wellness, and corporate roles.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Button asChild size="lg"><a href="#current-openings">See open positions</a></Button>
+              <Button asChild variant="outline" size="lg" className="bg-white/50 backdrop-blur-sm">
+                <Link href="/jobs">Browse all roles <ArrowRight className="h-4 w-4" /></Link>
+              </Button>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="section-pad bg-[#fbf8f4]">
+      <section className="section-pad bg-white">
+        <div className="container-shell grid gap-10 lg:grid-cols-2 lg:items-center">
+          <div>
+            <p className="section-kicker">Why join Beryl</p>
+            <h2 className="section-title">A place to do good work and keep growing.</h2>
+            <p className="section-lead mt-5">
+              We are building a staffing company that people are proud to work with. That starts with how we treat
+              our own team and every candidate who comes through our doors.
+            </p>
+          </div>
+          <div className="grid gap-4">
+            {values.map((value) => (
+              <div key={value.title} className="surface flex gap-4 p-5">
+                <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-[#e7efed] text-[#3f615c]">
+                  <value.icon className="h-5 w-5" />
+                </span>
+                <div>
+                  <h3 className="font-semibold text-[#243332]">{value.title}</h3>
+                  <p className="mt-1 text-sm leading-6 text-[#667472]">{value.text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="current-openings" className="section-pad scroll-mt-24 border-y border-[#e8e2da] bg-[#f4efea]">
         <div className="container-shell">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="section-kicker">Current opportunities</p>
               <h2 className="section-title">Open positions</h2>
             </div>
-            <a href="mailto:beryldomestics@gmail.com" className="text-[15px] font-medium text-[#2f5d57] hover:text-[#23413d] inline-flex items-center gap-2">
-              Ask about a role <ArrowRight className="h-4 w-4" />
-            </a>
+            <Link href="/jobs" className="text-[15px] font-medium text-[#2f5d57] hover:text-[#23413d] inline-flex items-center gap-2">
+              View all roles <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
-
-          <div className="mt-10 grid gap-5 md:grid-cols-2">
-            {openings.map((job) => (
-              <article key={job.title} className="surface flex h-full flex-col p-6 md:p-7">
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <Badge>{job.category}</Badge>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#6a7a77]"><Clock className="h-3.5 w-3.5" />{job.type}</span>
-                </div>
-                <h3 className="mt-4 font-display text-[1.7rem] leading-tight text-[#223332]">{job.title}</h3>
-                <p className="mt-3 text-[15px] leading-7 text-[#667472]">{job.summary}</p>
-                <div className="mt-5 flex items-center gap-4 text-sm text-[#6a7a77]">
-                  <span className="inline-flex items-center gap-1.5"><MapPin className="h-4 w-4" />{job.location}</span>
-                  <span className="inline-flex items-center gap-1.5"><Briefcase className="h-4 w-4" />Beryl Technology Ltd.</span>
-                </div>
-                <div className="mt-6 pt-5 border-t border-[#ebe5dd]">
-                  <Button asChild variant="outline" size="sm">
-                    <Link href={`/jobs?role=${encodeURIComponent(job.title)}#job-application`}>Apply for this role <ArrowRight className="h-4 w-4" /></Link>
-                  </Button>
-                </div>
-              </article>
-            ))}
+          <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {featured.map((job) => <JobCard key={`${job.id}-${job.slug}`} job={job} />)}
           </div>
         </div>
       </section>
 
-      <section className="section-pad border-y border-[#e8e2da] bg-white">
-        <div className="container-shell grid gap-10 lg:grid-cols-2 lg:items-center">
+      <section className="section-pad bg-[#fbf8f4]">
+        <div className="container-shell grid gap-10 rounded-[28px] border border-[#e6e0d8] bg-white p-8 md:p-12 lg:grid-cols-[1fr_auto] lg:items-center">
           <div>
-            <p className="section-kicker">Why join BTL?</p>
-            <h2 className="section-title">A place to do good work and keep growing.</h2>
-            <ul className="mt-8 space-y-4">
-              {perks.map((perk) => (
-                <li key={perk} className="flex gap-3 text-[16px] leading-7 text-[#556564]">
-                  <span className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-[#4f7a73]" />
-                  <span>{perk}</span>
-                </li>
-              ))}
-            </ul>
+            <p className="section-kicker">Not sure where you fit?</p>
+            <h2 className="section-title max-w-[700px]">Send a general application.</h2>
+            <p className="section-lead mt-5">
+              Tell us about your experience and the kind of role you are looking for. We will keep your details
+              in our candidate database and contact you when a match comes up.
+            </p>
           </div>
-          <div className="surface bg-[#f7f4ef] p-8 md:p-10">
-            <h3 className="font-display text-[2rem] leading-tight text-[#223332]">Ready to apply?</h3>
-            <p className="mt-3 text-[16px] leading-8 text-[#667472]">Choose an open role and send us your application. We review every application with care.</p>
-            <Button asChild size="lg" className="mt-7"><Link href="/jobs#job-application">Start your application</Link></Button>
+          <div className="flex flex-wrap gap-4">
+            <Button asChild size="lg"><Link href="/jobs">Browse roles</Link></Button>
+            <Button asChild variant="outline" size="lg"><Link href="/contact">Talk to Beryl</Link></Button>
           </div>
         </div>
       </section>

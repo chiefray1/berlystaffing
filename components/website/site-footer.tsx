@@ -24,6 +24,10 @@ export function SiteFooter() {
           <h3 className="text-sm font-semibold tracking-[0.08em] text-[#31403e] uppercase">Explore</h3>
           <ul className="mt-4 space-y-3 text-[15px] text-[#5f6d6a]">
             <li><Link className="muted-link" href="/services">Staffing services</Link></li>
+            <li><Link className="muted-link" href="/services/household-staffing">Household support</Link></li>
+            <li><Link className="muted-link" href="/services/beauty-wellness-staffing">Beauty &amp; wellness</Link></li>
+            <li><Link className="muted-link" href="/services/corporate-staffing">Professional roles</Link></li>
+            <li><Link className="muted-link" href="/staffing-request">Request staff</Link></li>
             <li><Link className="muted-link" href="/careers">Careers</Link></li>
             <li><Link className="muted-link" href="/jobs">Jobs</Link></li>
             <li><Link className="muted-link" href="/contact">Contact</Link></li>
@@ -50,7 +54,10 @@ export function SiteFooter() {
       <div className="border-t border-[#e2dbd2]">
         <div className="container-shell flex flex-col gap-3 py-5 text-sm text-[#72807d] sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} {siteConfig.name}.</p>
-          <div className="flex gap-5">
+          <div className="flex flex-wrap gap-5">
+            <Link className="muted-link" href="/candidate-portal">Candidate portal</Link>
+            <Link className="muted-link" href="/client-portal">Client portal</Link>
+            <Link className="muted-link" href="/employee-portal">Employee portal</Link>
             <Link className="muted-link" href="/privacy">Privacy Policy</Link>
             <Link className="muted-link" href="/terms">Terms</Link>
           </div>

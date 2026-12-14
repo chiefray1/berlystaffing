@@ -16,12 +16,15 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 export type StaffingRequestInput = {
   fullName: string; email: string; phone: string; location: string;
   staffingArea: string; position: string; timeframe: string; details?: string;
+  companyName?: string; quantity?: number; startDate?: string; budgetRange?: string;
+  responsibilities?: string; specialRequirements?: string;
 };
 
 export type JobApplicationInput = {
   fullName: string; email: string; phone: string; position: string; experience?: string;
   jobPositionId?: string; address?: string; city?: string; state?: string;
   skills?: string; qualifications?: string; expectedSalary?: string; availability?: string;
+  cvUrl?: string;
 };
 
 export type ContactInput = {
@@ -92,13 +95,18 @@ export async function createStaffingRequest(input: StaffingRequestInput) {
       organization_id: orgId,
       reference,
       full_name: input.fullName,
+      company_name: input.companyName || null,
       email: input.email,
       phone: input.phone,
       location: input.location,
       staffing_area: input.staffingArea,
       position_needed: input.position,
+      quantity: input.quantity && Number.isFinite(Number(input.quantity)) ? Number(input.quantity) : 1,
+      start_date: input.startDate || null,
       timeframe: input.timeframe,
-      responsibilities: input.details || null,
+      budget_range: input.budgetRange || null,
+      responsibilities: input.responsibilities || input.details || null,
+      details: [input.details, input.specialRequirements].filter(Boolean).join("\n\n") || null,
       status: "request_received",
     });
     if (error) throw new Error(error.message);
@@ -172,6 +180,7 @@ export async function createJobApplication(input: JobApplicationInput) {
         experience_summary: input.experience || null,
         expected_salary: input.expectedSalary ? Number(String(input.expectedSalary).replace(/[^0-9.]/g, "")) || null : null,
         availability: input.availability || null,
+        cv_url: input.cvUrl || null,
         source: "website",
         status: "active",
       }).select("id").maybeSingle();
@@ -195,6 +204,7 @@ export async function createJobApplication(input: JobApplicationInput) {
       qualifications: input.qualifications || null,
       expected_salary: input.expectedSalary || null,
       availability: input.availability || null,
+      cv_url: input.cvUrl || null,
       status: "new_application",
       source: "website",
     });

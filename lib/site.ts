@@ -4,7 +4,7 @@ export const siteConfig = {
   tagline: "Human capital development",
   description:
     "Beryl Technology Ltd. connects homes and corporate communities with domestic, beauty, and professional staffing opportunities.",
-  url: "https://beryl-home-and-careers.lovable.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://beryl-home-and-careers.lovable.app",
   phone: "0903 390 5066",
   phoneHref: "tel:09033905066",
   email: "beryldomestics@gmail.com",
@@ -24,6 +24,13 @@ export const navItems = [
   { label: "Contact", href: "/contact" },
 ] as const;
 
+export const serviceNav = [
+  { label: "Household support", href: "/services/household-staffing" },
+  { label: "Beauty & wellness", href: "/services/beauty-wellness-staffing" },
+  { label: "Professional roles", href: "/services/corporate-staffing" },
+  { label: "All staffing services", href: "/services" },
+] as const;
+
 export const serviceAreas = [
   {
     slug: "household-staffing",
@@ -37,8 +44,8 @@ export const serviceAreas = [
       "Domestic support personnel",
       "Other household roles configurable by administrators",
     ],
-    image: "https://beryl-home-and-careers.lovable.app/assets/beryl-home-staffing-AMB84wjQ.jpg",
-    cta: { label: "For homes", href: "/jobs#client-request" },
+    image: "/images/hero-home-staffing.jpg",
+    cta: { label: "For homes", href: "/staffing-request" },
   },
   {
     slug: "beauty-wellness-staffing",
@@ -53,7 +60,7 @@ export const serviceAreas = [
       "Professional braiders",
       "Other beauty professionals",
     ],
-    image: "https://beryl-home-and-careers.lovable.app/assets/beryl-beauty-staffing-Bf2g0Vw7.jpg",
+    image: "/images/beauty-wellness.jpg",
     cta: { label: "Explore open roles", href: "/careers" },
   },
   {
@@ -68,7 +75,7 @@ export const serviceAreas = [
       "Administrative professionals",
       "Other corporate and creative roles",
     ],
-    image: "https://beryl-home-and-careers.lovable.app/assets/beryl-corporate-staffing-DaiE8v-s.jpg",
-    cta: { label: "For organisations", href: "/jobs#client-request" },
+    image: "/images/corporate-team.jpg",
+    cta: { label: "For organisations", href: "/staffing-request" },
   },
 ] as const;

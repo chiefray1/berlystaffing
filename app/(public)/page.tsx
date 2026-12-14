@@ -11,7 +11,7 @@ export default function HomePage() {
       <section className="relative overflow-hidden border-b border-[#e8e2da] bg-[#efe9e1]">
         <div className="absolute inset-0">
           <Image
-            src="https://beryl-home-and-careers.lovable.app/assets/beryl-home-staffing-AMB84wjQ.jpg"
+            src="/images/hero-home-staffing.jpg"
             alt="A household supervisor discussing home support with a client"
             fill
             priority
@@ -152,7 +152,7 @@ export default function HomePage() {
           </div>
           <div className="flex flex-wrap gap-4">
             <Button asChild size="lg"><Link href="/careers">View open roles</Link></Button>
-            <Button asChild variant="outline" size="lg"><Link href="/jobs#job-application">Apply now</Link></Button>
+            <Button asChild variant="outline" size="lg"><Link href="/jobs">Apply now</Link></Button>
           </div>
         </div>
       </section>

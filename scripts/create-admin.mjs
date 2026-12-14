@@ -1,5 +1,6 @@
 /**
  * Create (or promote) the first super administrator.
+ * If the user already exists, the password is updated to the supplied value.
  * Usage: node scripts/create-admin.mjs <email> <password> [full name]
  * Requires NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in .env.local.
  */
@@ -32,6 +33,7 @@ if (!org?.id) {
 }
 
 let userId = null;
+let existingName = null;
 const { data: list } = await admin.auth.admin.listUsers({ page: 1, perPage: 1000 });
 userId = list?.users?.find((u) => u.email?.toLowerCase() === email.toLowerCase())?.id ?? null;
 
@@ -50,12 +52,22 @@ if (!userId) {
   console.log("Created auth user", email);
 } else {
   console.log("Auth user already exists", email);
+  const { data: profile } = await admin.from("profiles").select("full_name").eq("id", userId).maybeSingle();
+  existingName = profile?.full_name ?? null;
+  const { error: passwordError } = await admin.auth.admin.updateUserById(userId, { password });
+  if (passwordError) {
+    console.error("Could not update password:", passwordError.message);
+    process.exit(1);
+  }
+  console.log("Updated admin password for", email);
 }
+
+const displayName = existingName || fullName;
 
 await admin.from("profiles").upsert({
   id: userId,
   organization_id: org.id,
-  full_name: fullName,
+  full_name: displayName,
   email,
   is_active: true,
 });

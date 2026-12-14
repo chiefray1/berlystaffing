@@ -28,6 +28,13 @@ export const metadata: Metadata = {
     url: siteConfig.url,
     siteName: siteConfig.name,
     type: "website",
+    images: [{ url: "/images/beryl-brand-banner.png", width: 1920, height: 1080, alt: siteConfig.name }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${siteConfig.name} | People-first staffing`,
+    description: siteConfig.description,
+    images: ["/images/beryl-brand-banner.png"],
   },
 };
 

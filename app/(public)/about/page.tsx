@@ -36,7 +36,7 @@ export default function AboutPage() {
           <div className="relative overflow-hidden rounded-[24px] border border-[#e6e0d8]">
             <div className="relative aspect-[4/4.5]">
               <Image
-                src="https://beryl-home-and-careers.lovable.app/assets/beryl-corporate-staffing-DaiE8v-s.jpg"
+                src="/images/corporate-team.jpg"
                 alt="Beryl staffing professionals in conversation"
                 fill
                 className="object-cover"
@@ -103,7 +103,7 @@ export default function AboutPage() {
             <p className="mt-3 text-[17px] leading-8 text-[#5f6d6a]">Whether you need support or you’re looking for your next role, we’re here to help.</p>
           </div>
           <div className="flex flex-wrap gap-4">
-            <Button asChild size="lg"><Link href="/jobs#client-request">Request staff</Link></Button>
+            <Button asChild size="lg"><Link href="/staffing-request">Request staff</Link></Button>
             <Button asChild variant="outline" size="lg" className="bg-transparent"><Link href="/careers">Find a role</Link></Button>
           </div>
         </div>
