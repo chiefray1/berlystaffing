@@ -11,30 +11,30 @@ import { formatSalary } from "@/lib/jobs/format";
 import type { PublicJob } from "@/lib/services/public-jobs";
 
 const selectClass =
-  "h-11 rounded-xl border border-[#d9d3ca] bg-white px-3 text-sm text-[#2f3a38] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9fc0b8]";
+  "h-11 rounded-xl border border-[#d8dfe7] bg-white px-3 text-sm text-[#0a1628] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5273b5]";
 
 export function JobCard({ job }: { job: PublicJob }) {
   const salary = formatSalary(job);
   return (
-    <article className="surface flex h-full flex-col p-6 transition hover:border-[#c8d5d1] md:p-7">
+    <article className="surface flex h-full flex-col p-6 transition hover:border-[#b8c9e8] md:p-7">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <Badge>{job.category || job.department || "Open role"}</Badge>
         {job.employmentType ? (
-          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#6a7a77]">
+          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#556175]">
             <Briefcase className="h-3.5 w-3.5" /> {job.employmentType}
           </span>
         ) : null}
       </div>
-      <h3 className="mt-4 font-display text-[1.7rem] leading-tight text-[#223332]">{job.title}</h3>
-      {job.summary ? <p className="mt-3 text-[15px] leading-7 text-[#667472]">{job.summary}</p> : null}
-      <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-[#6a7a77]">
+      <h3 className="mt-4 font-display text-[1.7rem] leading-tight text-[#0a1628]">{job.title}</h3>
+      {job.summary ? <p className="mt-3 text-[15px] leading-7 text-[#556175]">{job.summary}</p> : null}
+      <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-[#556175]">
         {job.location ? <span className="inline-flex items-center gap-1.5"><MapPin className="h-4 w-4" />{job.location}</span> : null}
         {job.experienceLevel ? <span className="inline-flex items-center gap-1.5"><Briefcase className="h-4 w-4" />{job.experienceLevel}</span> : null}
         {job.deadline ? <span className="inline-flex items-center gap-1.5"><CalendarClock className="h-4 w-4" />Apply by {new Date(job.deadline).toLocaleDateString("en-NG", { day: "numeric", month: "short", year: "numeric" })}</span> : null}
       </div>
-      {salary ? <p className="mt-3 text-sm font-medium text-[#3f615c]">{salary}</p> : null}
-      <div className="mt-auto flex items-center justify-between gap-3 border-t border-[#ebe5dd] pt-5">
-        <Link href={jobHref(job)} className="inline-flex items-center gap-2 text-[15px] font-medium text-[#2f5d57] hover:text-[#23413d]">
+      {salary ? <p className="mt-3 text-sm font-medium text-[#0c2a6c]">{salary}</p> : null}
+      <div className="mt-auto flex items-center justify-between gap-3 border-t border-[#d8dfe7] pt-5">
+        <Link href={jobHref(job)} className="inline-flex items-center gap-2 text-[15px] font-medium text-[#0c2a6c] hover:text-[#0c2a6c]">
           View role <ArrowRight className="h-4 w-4" />
         </Link>
         <Button asChild size="sm">
@@ -69,10 +69,10 @@ export function JobListings({ jobs }: { jobs: PublicJob[] }) {
 
   return (
     <div>
-      <div className="rounded-2xl border border-[#e6e0d8] bg-white p-4 md:p-5">
+      <div className="rounded-2xl border border-[#d8dfe7] bg-white p-4 md:p-5">
         <div className="grid gap-3 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div className="relative">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9aa5a2]" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#556175]" />
             <Input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -94,15 +94,15 @@ export function JobListings({ jobs }: { jobs: PublicJob[] }) {
             {locations.map((l) => <option key={l} value={l}>{l}</option>)}
           </select>
         </div>
-        <p className="mt-3 text-xs text-[#7a8683]">
+        <p className="mt-3 text-xs text-[#556175]">
           Showing {filtered.length} of {jobs.length} open {jobs.length === 1 ? "role" : "roles"}. Filters update as you type.
         </p>
       </div>
 
       {filtered.length === 0 ? (
-        <div className="mt-8 rounded-2xl border border-dashed border-[#d9d3ca] bg-white p-12 text-center">
-          <p className="font-display text-2xl text-[#223332]">No roles match those filters.</p>
-          <p className="mt-2 text-sm text-[#667472]">Try a broader search, or send a general application and we will keep you in mind.</p>
+        <div className="mt-8 rounded-2xl border border-dashed border-[#d8dfe7] bg-white p-12 text-center">
+          <p className="font-display text-2xl text-[#0a1628]">No roles match those filters.</p>
+          <p className="mt-2 text-sm text-[#556175]">Try a broader search, or send a general application and we will keep you in mind.</p>
           <Button asChild variant="outline" className="mt-6"><Link href="/contact">Contact Beryl</Link></Button>
         </div>
       ) : (

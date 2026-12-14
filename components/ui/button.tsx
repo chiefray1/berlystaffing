@@ -4,23 +4,22 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5273b5] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-[#264c47] shadow-sm",
-        outline:
-          "border border-[#cfdad7] bg-transparent text-foreground hover:bg-[#f3f0ea] hover:border-[#b8c9c5]",
-        secondary: "bg-accent text-accent-foreground hover:bg-[#cde0da]",
-        ghost: "hover:bg-[#f1eeea] text-foreground",
-        warm: "bg-[#efe7dc] text-[#2f3a38] hover:bg-[#e6dace]",
-        link: "text-primary underline-offset-4 hover:underline px-0 h-auto",
+        default: "bg-[#f22c2d] text-[#fafcfe] shadow-sm hover:bg-[#d81f20]",
+        outline: "border border-[#d8dfe7] bg-[#fdfeff] text-[#0a1628] shadow-sm hover:bg-[#e7effb]",
+        secondary: "bg-[#e7effb] text-[#0c2a6c] hover:bg-[#d8e5f8]",
+        ghost: "text-[#0a1628] hover:bg-[#e7effb]",
+        warm: "bg-[#ffe5e1] text-[#0a1628] hover:bg-[#ffd4cf]",
+        link: "text-[#0c2a6c] underline-offset-4 hover:underline px-0 h-auto",
       },
       size: {
-        default: "h-11 px-6",
-        sm: "h-9 px-4 text-[13px]",
-        lg: "h-12 px-7 text-[15px]",
-        icon: "h-10 w-10",
+        default: "h-10 px-4 py-2",
+        sm: "h-9 px-3 text-[13px]",
+        lg: "h-12 px-5 text-sm",
+        icon: "size-10",
       },
     },
     defaultVariants: {

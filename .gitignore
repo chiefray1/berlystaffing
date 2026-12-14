@@ -46,3 +46,5 @@ next-env.d.ts
 
 # local dev logs
 .next-dev.log
+.next-start.log
+.next-start.err.log

@@ -43,12 +43,12 @@ export function ContactForm() {
   if (state === "success") {
     return (
       <div className="flex min-h-[280px] flex-col items-center justify-center py-10 text-center">
-        <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#e7f1ee] text-[#3f7a6a]">
+        <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#e7effb] text-[#0c2a6c]">
           <CheckCircle2 className="h-7 w-7" />
         </div>
-        <h3 className="mt-5 font-display text-[1.8rem] text-[#223332]">Message received.</h3>
-        <p className="mt-3 max-w-[400px] text-[15px] leading-7 text-[#667472]">Thank you for contacting Beryl. We&rsquo;ll get back to you soon.</p>
-        {ref && <p className="mt-4 rounded-full bg-[#f4f1ec] px-4 py-2 text-sm text-[#556564]">Reference: <span className="font-semibold text-[#31403e]">{ref}</span></p>}
+        <h3 className="mt-5 font-display text-[1.8rem] text-[#0a1628]">Message received.</h3>
+        <p className="mt-3 max-w-[400px] text-[15px] leading-7 text-[#556175]">Thank you for contacting Beryl. We&rsquo;ll get back to you soon.</p>
+        {ref && <p className="mt-4 rounded-full bg-[#e7effb] px-4 py-2 text-sm text-[#556175]">Reference: <span className="font-semibold text-[#0a1628]">{ref}</span></p>}
         <Button variant="outline" className="mt-7" onClick={() => setState("idle")}>Send another message</Button>
       </div>
     );
@@ -64,7 +64,7 @@ export function ContactForm() {
       <Field label="Subject"><Input name="subject" value={form.subject} onChange={(e) => setForm({ ...form, subject: e.target.value })} placeholder="How can we help?" /></Field>
       <Field label="Message" required><Textarea name="message" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder="Tell us a bit more about what you need." className="min-h-[160px]" required /></Field>
       {error && <p className="text-sm text-[#b34b4b]" role="alert">{error}</p>}
-      <p className="text-xs leading-6 text-[#7a8683]">Your details are stored privately for Beryl Technology Ltd. to review.</p>
+      <p className="text-xs leading-6 text-[#556175]">Your details are stored privately for Beryl Technology Ltd. to review.</p>
       <Button type="submit" size="lg" disabled={state === "submitting"} className="w-full sm:w-auto">
         {state === "submitting" ? <><Loader2 className="h-4 w-4 animate-spin" /> Sending...</> : "Send message"}
       </Button>
@@ -75,7 +75,7 @@ export function ContactForm() {
 function Field({ label, required, children }: { label: string; required?: boolean; children: React.ReactNode }) {
   return (
     <div className="space-y-2">
-      <Label>{label} {required && <span className="text-[#b06a5a]">*</span>}</Label>
+      <Label>{label} {required && <span className="text-[#0c2a6c]">*</span>}</Label>
       {children}
     </div>
   );

@@ -11,7 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 type FormState = "idle" | "submitting" | "success" | "error";
 
 const selectClass =
-  "flex h-11 w-full rounded-xl border border-[#d9d3ca] bg-white px-4 py-2 text-sm text-[#2f3a38] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9fc0b8]";
+  "flex h-11 w-full rounded-xl border border-[#d8dfe7] bg-white px-4 py-2 text-sm text-[#0a1628] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5273b5]";
 
 const areas = ["Household support", "Beauty and wellness", "Corporate and professional", "Hotel and hospitality", "Other staffing need"];
 const arrangements = ["Full-time", "Part-time", "Contract", "Temporary", "Live-in", "Live-out", "Flexible"];
@@ -19,9 +19,9 @@ const arrangements = ["Full-time", "Part-time", "Contract", "Temporary", "Live-i
 function Field({ label, required, children, hint }: { label: string; required?: boolean; children: React.ReactNode; hint?: string }) {
   return (
     <div className="space-y-2">
-      <Label>{label} {required && <span className="text-[#b06a5a]">*</span>}</Label>
+      <Label>{label} {required && <span className="text-[#0c2a6c]">*</span>}</Label>
       {children}
-      {hint ? <p className="text-xs leading-5 text-[#8a9693]">{hint}</p> : null}
+      {hint ? <p className="text-xs leading-5 text-[#556175]">{hint}</p> : null}
     </div>
   );
 }
@@ -73,16 +73,16 @@ export function StaffingRequestForm({ positions }: { positions: string[] }) {
   if (state === "success") {
     return (
       <div className="surface flex min-h-[460px] flex-col items-center justify-center p-8 text-center md:p-12">
-        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#e7f1ee] text-[#3f7a6a]">
+        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#e7effb] text-[#0c2a6c]">
           <CheckCircle2 className="h-8 w-8" />
         </div>
-        <h2 className="mt-6 font-display text-[2.2rem] leading-tight text-[#223332]">Request received.</h2>
-        <p className="mt-3 max-w-[480px] text-[16px] leading-8 text-[#667472]">
+        <h2 className="mt-6 font-display text-[2.2rem] leading-tight text-[#0a1628]">Request received.</h2>
+        <p className="mt-3 max-w-[480px] text-[16px] leading-8 text-[#556175]">
           Thank you. Your staffing request is with the Beryl team. A coordinator will review the requirements and contact you using the details you provided.
         </p>
         {reference ? (
-          <p className="mt-5 rounded-full bg-[#f4f1ec] px-5 py-2.5 text-sm text-[#556564]">
-            Request reference: <span className="font-semibold text-[#31403e]">{reference}</span>
+          <p className="mt-5 rounded-full bg-[#e7effb] px-5 py-2.5 text-sm text-[#556175]">
+            Request reference: <span className="font-semibold text-[#0a1628]">{reference}</span>
           </p>
         ) : null}
         <div className="mt-7 flex flex-wrap justify-center gap-3">
@@ -97,7 +97,7 @@ export function StaffingRequestForm({ positions }: { positions: string[] }) {
     <form onSubmit={submit} className="surface p-6 md:p-8">
       <div className="space-y-6">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#70817d]">Your details</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#556175]">Your details</p>
           <div className="mt-4 grid gap-5 sm:grid-cols-2">
             <Field label="Client name" required>
               <Input value={form.fullName} onChange={(e) => set("fullName", e.target.value)} placeholder="Your full name" required autoComplete="name" />
@@ -119,8 +119,8 @@ export function StaffingRequestForm({ positions }: { positions: string[] }) {
           </div>
         </div>
 
-        <div className="border-t border-[#eee8e0] pt-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#70817d]">The staffing need</p>
+        <div className="border-t border-[#d8dfe7] pt-6">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#556175]">The staffing need</p>
           <div className="mt-4 grid gap-5 sm:grid-cols-2">
             <Field label="Staffing category" required>
               <select className={selectClass} value={form.staffingArea} onChange={(e) => set("staffingArea", e.target.value)} required>
@@ -167,7 +167,7 @@ export function StaffingRequestForm({ positions }: { positions: string[] }) {
           </div>
         </div>
 
-        <div className="rounded-xl bg-[#f7f4ef] p-4 text-xs leading-6 text-[#7a8683]">
+        <div className="rounded-xl bg-[#e7effc] p-4 text-xs leading-6 text-[#556175]">
           Your request is stored privately for Beryl Technology Ltd. We will acknowledge it by email and contact you to confirm requirements.
           Candidate profiles are only shared with you after shortlisting and consent.
         </div>

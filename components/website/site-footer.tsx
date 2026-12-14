@@ -4,62 +4,54 @@ import { siteConfig } from "@/lib/site";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-[#e6e0d8] bg-[#f6f2ec]">
-      <div className="container-shell grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.2fr_0.6fr_0.8fr]">
+    <footer className="mt-auto border-t border-[#d8dfe7] bg-[#fdfeff]">
+      <div className="mx-auto grid max-w-7xl gap-9 px-5 py-10 sm:px-7 md:grid-cols-[1.4fr_1fr_1fr] lg:px-10">
         <div>
-          <Link href="/" className="inline-flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#dfeae7] text-[13px] font-bold tracking-wide text-[#2f5d57]">
-              BTL
-            </div>
-            <div>
-              <div className="font-display text-[1.6rem] leading-none text-[#243332]">{siteConfig.name}</div>
-            </div>
+          <Link href="/" className="inline-flex items-center gap-2 font-bold text-[#0a1628]">
+            <span className="flex size-9 items-center justify-center rounded-md bg-[#0c2a6c] text-xs font-bold tracking-widest text-[#fafcfe]">
+              B<span className="text-[#f22c2d]">T</span>L
+            </span>
+            {siteConfig.name}
           </Link>
-          <p className="mt-5 max-w-sm text-[15px] leading-7 text-[#667472]">
+          <p className="mt-3 max-w-sm text-sm leading-6 text-[#556175]">
             Empowering homes and corporate communities.
           </p>
         </div>
 
         <div>
-          <h3 className="text-sm font-semibold tracking-[0.08em] text-[#31403e] uppercase">Explore</h3>
-          <ul className="mt-4 space-y-3 text-[15px] text-[#5f6d6a]">
-            <li><Link className="muted-link" href="/services">Staffing services</Link></li>
-            <li><Link className="muted-link" href="/services/household-staffing">Household support</Link></li>
-            <li><Link className="muted-link" href="/services/beauty-wellness-staffing">Beauty &amp; wellness</Link></li>
-            <li><Link className="muted-link" href="/services/corporate-staffing">Professional roles</Link></li>
-            <li><Link className="muted-link" href="/staffing-request">Request staff</Link></li>
-            <li><Link className="muted-link" href="/careers">Careers</Link></li>
-            <li><Link className="muted-link" href="/jobs">Jobs</Link></li>
-            <li><Link className="muted-link" href="/contact">Contact</Link></li>
-            <li><Link className="muted-link" href="/about">About Beryl</Link></li>
-          </ul>
+          <h2 className="text-sm font-bold text-[#0a1628]">Explore</h2>
+          <nav aria-label="Footer navigation" className="mt-3 flex flex-col items-start gap-2.5">
+            <Link className="text-sm text-[#556175] transition-colors hover:text-[#0a1628]" href="/services">Staffing services</Link>
+            <Link className="text-sm text-[#556175] transition-colors hover:text-[#0a1628]" href="/careers">Careers</Link>
+            <Link className="text-sm text-[#556175] transition-colors hover:text-[#0a1628]" href="/jobs">Jobs</Link>
+            <Link className="text-sm text-[#556175] transition-colors hover:text-[#0a1628]" href="/contact">Contact</Link>
+            <Link className="text-sm text-[#556175] transition-colors hover:text-[#0a1628]" href="/staffing-request">Request staff</Link>
+          </nav>
         </div>
 
         <div>
-          <h3 className="text-sm font-semibold tracking-[0.08em] text-[#31403e] uppercase">Get in touch</h3>
-          <ul className="mt-4 space-y-3 text-[15px] text-[#5f6d6a]">
-            <li>
-              <a className="muted-link inline-flex items-center gap-2" href={siteConfig.phoneHref}>
-                <Phone className="h-4 w-4 text-[#6b8480]" /> {siteConfig.phone}
-              </a>
-            </li>
-            <li>
-              <a className="muted-link inline-flex items-center gap-2" href={siteConfig.emailHref}>
-                <Mail className="h-4 w-4 text-[#6b8480]" /> {siteConfig.email}
-              </a>
-            </li>
-          </ul>
+          <h2 className="text-sm font-bold text-[#0a1628]">Get in touch</h2>
+          <div className="mt-3 flex flex-col items-start gap-3">
+            <a href={siteConfig.phoneHref} className="inline-flex items-center gap-2 text-sm text-[#556175] transition-colors hover:text-[#0a1628]">
+              <Phone className="size-4 text-[#f22c2d]" /> {siteConfig.phone}
+            </a>
+            <a href={siteConfig.emailHref} className="inline-flex items-center gap-2 break-all text-sm text-[#556175] transition-colors hover:text-[#0a1628]">
+              <Mail className="size-4 shrink-0 text-[#f22c2d]" /> {siteConfig.email}
+            </a>
+          </div>
         </div>
       </div>
-      <div className="border-t border-[#e2dbd2]">
-        <div className="container-shell flex flex-col gap-3 py-5 text-sm text-[#72807d] sm:flex-row sm:items-center sm:justify-between">
+
+      <div className="border-t border-[#d8dfe7]">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-4 text-xs text-[#556175] sm:flex-row sm:items-center sm:justify-between sm:px-7 lg:px-10">
           <p>© {new Date().getFullYear()} {siteConfig.name}.</p>
-          <div className="flex flex-wrap gap-5">
-            <Link className="muted-link" href="/candidate-portal">Candidate portal</Link>
-            <Link className="muted-link" href="/client-portal">Client portal</Link>
-            <Link className="muted-link" href="/employee-portal">Employee portal</Link>
-            <Link className="muted-link" href="/privacy">Privacy Policy</Link>
-            <Link className="muted-link" href="/terms">Terms</Link>
+          <div className="flex flex-wrap gap-4">
+            <Link className="hover:text-[#0a1628]" href="/about">About</Link>
+            <Link className="hover:text-[#0a1628]" href="/candidate-portal">Candidate portal</Link>
+            <Link className="hover:text-[#0a1628]" href="/client-portal">Client portal</Link>
+            <Link className="hover:text-[#0a1628]" href="/employee-portal">Employee portal</Link>
+            <Link className="hover:text-[#0a1628]" href="/privacy">Privacy</Link>
+            <Link className="hover:text-[#0a1628]" href="/terms">Terms</Link>
           </div>
         </div>
       </div>

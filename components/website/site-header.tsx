@@ -3,69 +3,50 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Menu, X, Phone, ChevronDown } from "lucide-react";
-import { navItems, serviceNav, siteConfig } from "@/lib/site";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import { navItems, siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
+
+function BrandMark({ compact = false }: { compact?: boolean }) {
+  return (
+    <span className={cn(
+      "flex shrink-0 items-center justify-center rounded-md bg-[#0c2a6c] font-bold tracking-widest text-[#fafcfe]",
+      compact ? "size-9 text-xs" : "size-11 text-sm"
+    )}>
+      B<span className="text-[#f22c2d]">T</span>L
+    </span>
+  );
+}
 
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[#e8e2da]/80 bg-[#fbf8f4]/92 backdrop-blur-md">
-      <div className="container-shell flex h-[76px] items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#dfeae7] text-[13px] font-bold tracking-wide text-[#2f5d57]">
-            BTL
-          </div>
-          <div className="leading-none">
-            <div className="font-display text-[1.7rem] text-[#243332]">{siteConfig.name}</div>
-            <div className="mt-1 text-[11px] font-medium tracking-[0.16em] text-[#6d7b78] uppercase">
-              {siteConfig.tagline}
-            </div>
-          </div>
+    <header className="sticky top-0 z-40 border-b border-[#d8dfe7]/80 bg-[#f9fbfe]/95 backdrop-blur-md">
+      <div className="mx-auto flex h-[68px] max-w-7xl items-center justify-between gap-3 px-4 sm:px-7 lg:px-10">
+        <Link href="/" className="flex min-w-0 items-center gap-3" onClick={() => setOpen(false)} aria-label={`${siteConfig.name} home`}>
+          <BrandMark />
+          <span className="min-w-0">
+            <span className="block truncate text-sm font-bold text-[#0a1628] sm:text-base max-[380px]:hidden">
+              {siteConfig.name}
+            </span>
+            <span className="hidden text-sm font-bold text-[#0a1628] max-[380px]:block">Beryl</span>
+            <span className="hidden text-xs text-[#556175] sm:block">{siteConfig.tagline}</span>
+          </span>
         </Link>
 
-        <nav className="hidden items-center gap-7 lg:flex">
+        <nav aria-label="Main navigation" className="hidden items-center gap-6 lg:flex">
           {navItems.map((item) => {
             const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
-            if (item.href === "/services") {
-              return (
-                <div key={item.href} className="group relative">
-                  <Link
-                    href={item.href}
-                    className={cn(
-                      "inline-flex items-center gap-1 text-[15px] transition-colors hover:text-[#23413d]",
-                      active ? "text-[#23413d] font-medium" : "text-[#556564]"
-                    )}
-                  >
-                    {item.label}
-                    <ChevronDown className="h-3.5 w-3.5 transition-transform group-hover:rotate-180" />
-                  </Link>
-                  <div className="invisible absolute left-1/2 top-full z-50 w-60 -translate-x-1/2 pt-3 opacity-0 transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-                    <div className="overflow-hidden rounded-2xl border border-[#e6e0d8] bg-white p-2 shadow-[0_18px_40px_-24px_rgba(34,51,50,0.35)]">
-                      {serviceNav.map((service) => (
-                        <Link
-                          key={service.href}
-                          href={service.href}
-                          className="block rounded-xl px-3 py-2.5 text-sm text-[#556564] transition hover:bg-[#f4f1ec] hover:text-[#23413d]"
-                        >
-                          {service.label}
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              );
-            }
             return (
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={active ? "page" : undefined}
                 className={cn(
-                  "text-[15px] transition-colors hover:text-[#23413d]",
-                  active ? "text-[#23413d] font-medium" : "text-[#556564]"
+                  "text-sm font-semibold transition-colors hover:text-[#0a1628]",
+                  active ? "text-[#0a1628]" : "text-[#556175]"
                 )}
               >
                 {item.label}
@@ -74,77 +55,49 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
-          <a href={siteConfig.phoneHref} className="hidden xl:inline-flex items-center gap-2 text-sm text-[#556564] hover:text-[#23413d]">
-            <Phone className="h-4 w-4" />
-            {siteConfig.phone}
-          </a>
-          <Button asChild variant="outline" className="hidden xl:inline-flex">
-            <Link href="/staffing-request">Hire staff</Link>
-          </Button>
-          <Button asChild>
-            <Link href="/jobs">Find a role</Link>
-          </Button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            className="inline-flex size-10 shrink-0 items-center justify-center rounded-md text-[#0c2a6c] hover:bg-[#e7effb] hover:text-[#0a1628] lg:hidden"
+            aria-label={open ? "Close navigation" : "Open navigation"}
+            aria-controls="mobile-navigation"
+            aria-expanded={open}
+            onClick={() => setOpen((value) => !value)}
+          >
+            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+          </button>
+          <Link
+            href="/careers"
+            className="inline-flex h-10 min-h-10 shrink-0 items-center justify-center gap-2 rounded-md bg-[#f22c2d] px-3 text-sm font-medium text-[#fafcfe] shadow-sm transition-colors hover:bg-[#d81f20] sm:px-4"
+          >
+            <span className="sm:hidden">Apply</span>
+            <span className="hidden sm:inline">See open roles</span>
+            <ArrowUpRight className="size-4" />
+          </Link>
         </div>
-
-        <button
-          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#ddd6cd] bg-white text-[#2f3a38] lg:hidden"
-          aria-label="Toggle menu"
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
       </div>
 
-      {open && (
-        <div className="border-t border-[#e8e2da] bg-[#fbf8f4] lg:hidden">
-          <nav className="container-shell flex flex-col py-4">
-            {navItems.map((item) => {
-              const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
-              return (
-                <div key={item.href}>
-                  <Link
-                    href={item.href}
-                    onClick={() => setOpen(false)}
-                    className={cn(
-                      "rounded-lg px-2 py-3 text-[15px]",
-                      active ? "bg-[#eef4f2] text-[#23413d] font-medium" : "text-[#556564]"
-                    )}
-                  >
-                    {item.label}
-                  </Link>
-                  {item.href === "/services" ? (
-                    <div className="mb-1 ml-3 border-l border-[#e2dbd2] pl-3">
-                      {serviceNav.filter((service) => service.href !== "/services").map((service) => (
-                        <Link
-                          key={service.href}
-                          href={service.href}
-                          onClick={() => setOpen(false)}
-                          className="block rounded-lg px-2 py-2 text-sm text-[#667472] hover:bg-[#f1eeea] hover:text-[#23413d]"
-                        >
-                          {service.label}
-                        </Link>
-                      ))}
-                    </div>
-                  ) : null}
-                </div>
-              );
-            })}
-            <div className="mt-3 flex flex-col gap-3 border-t border-[#e8e2da] pt-4">
-              <a href={siteConfig.phoneHref} className="inline-flex items-center gap-2 px-2 text-sm text-[#556564]">
-                <Phone className="h-4 w-4" /> {siteConfig.phone}
-              </a>
-              <Button asChild className="w-full">
-                <Link href="/jobs" onClick={() => setOpen(false)}>Find a role</Link>
-              </Button>
-              <Button asChild variant="outline" className="w-full">
-                <Link href="/staffing-request" onClick={() => setOpen(false)}>Hire staff</Link>
-              </Button>
-            </div>
-          </nav>
+      <nav id="mobile-navigation" aria-label="Mobile navigation" className={cn("border-t border-[#d8dfe7] bg-[#f9fbfe]", open ? "block" : "hidden")}>
+        <div className="mx-auto flex max-w-7xl flex-col items-stretch gap-1 px-4 py-3 sm:px-7">
+          {navItems.map((item) => {
+            const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setOpen(false)}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "rounded-md px-3 py-3 text-sm font-semibold hover:bg-[#e7effb]",
+                  active ? "bg-[#e7effb] text-[#0a1628]" : "text-[#0a1628]"
+                )}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </div>
-      )}
+      </nav>
     </header>
   );
 }

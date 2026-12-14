@@ -1,35 +1,49 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fbf8f4;
-  --foreground: #1f2a2a;
-  --muted: #6f7a78;
-  --card: #ffffff;
-  --card-foreground: #1f2a2a;
-  --border: #e7e1d9;
-  --primary: #2f5d57;
-  --primary-foreground: #f8f6f2;
-  --accent: #d9e6e2;
-  --accent-foreground: #1f3d39;
-  --warm: #efe7dc;
-  --ring: #7aa39b;
-  --danger: #b34b4b;
-  --success: #3a7a5f;
-  --radius: 14px;
+  --background: #f9fbfe;
+  --foreground: #0a1628;
+  --muted: #edf2fa;
+  --muted-foreground: #556175;
+  --card: #fdfeff;
+  --card-foreground: #0a1628;
+  --border: #d8dfe7;
+  --primary: #0c2a6c;
+  --primary-foreground: #fafcfe;
+  --secondary: #e7effb;
+  --secondary-foreground: #0c2a6c;
+  --accent: #f22c2d;
+  --accent-foreground: #fafcfe;
+  --brand-blue: #0c2a6c;
+  --brand-blue-soft: #e7effc;
+  --brand-red: #f22c2d;
+  --brand-red-soft: #ffe5e1;
+  --ring: #5273b5;
+  --danger: #b91c1c;
+  --success: #166534;
+  --radius: 0.5rem;
+  --font-body: "Aptos", "Segoe UI", sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-border: var(--border);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
-  --color-warm: var(--warm);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-blue-soft: var(--brand-blue-soft);
+  --color-brand-red: var(--brand-red);
+  --color-brand-red-soft: var(--brand-red-soft);
   --color-ring: var(--ring);
   --color-danger: var(--danger);
   --color-success: var(--success);
@@ -53,8 +67,8 @@ body {
 }
 
 h1, h2, h3, h4, .font-display {
-  font-family: var(--font-display), ui-serif, Georgia, serif;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display), Georgia, serif;
+  letter-spacing: -0.01em;
 }
 
 a {
@@ -63,39 +77,39 @@ a {
 }
 
 ::selection {
-  background: #d6e7e2;
-  color: #17312d;
+  background: var(--brand-blue-soft);
+  color: var(--brand-blue);
 }
 
 .container-shell {
-  width: min(100% - 2rem, 1180px);
+  width: min(100% - 2.5rem, 1280px);
   margin-inline: auto;
 }
 
 .section-pad {
-  padding-block: 5rem;
+  padding-block: 4.5rem;
 }
 
 .section-kicker {
-  display: inline-block;
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #5f7470;
-  margin-bottom: 1rem;
+  color: var(--brand-red);
+  margin-bottom: 0.5rem;
 }
 
 .section-title {
-  font-size: clamp(2rem, 4.5vw, 3.5rem);
-  line-height: 1.08;
-  color: #1f2f2d;
+  font-size: clamp(1.875rem, 4vw, 3rem);
+  line-height: 1.2;
+  color: var(--foreground);
 }
 
 .section-lead {
-  font-size: 1.05rem;
-  line-height: 1.8;
-  color: #5f6c69;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--muted-foreground);
   max-width: 42rem;
 }
 
@@ -103,15 +117,70 @@ a {
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  box-shadow: 0 1px 2px rgba(31, 42, 42, 0.03);
+  box-shadow: 0 1px 2px rgba(10, 22, 40, 0.04);
 }
 
 .muted-link {
-  color: #526260;
+  color: var(--muted-foreground);
   transition: color 0.2s ease;
 }
 .muted-link:hover {
-  color: #1f3d39;
+  color: var(--brand-blue);
+}
+
+/* Reference-site theme, scoped to the public website. */
+.public-site [class*="bg-[#fbf8f4]"],
+.public-site [class*="bg-[#f4efea]"],
+.public-site [class*="bg-[#f6f2ec]"],
+.public-site [class*="bg-[#f7f4ef]"],
+.public-site [class*="bg-[#f1ece6]"],
+.public-site [class*="bg-[#e7effb]"] {
+  background-color: var(--background);
+}
+.public-site [class*="bg-[#f4efea]"],
+.public-site [class*="bg-[#e7effc]"] {
+  background-color: var(--secondary);
+}
+.public-site [class*="bg-[#e8e2da]"],
+.public-site [class*="bg-[#e6e0d8]"],
+.public-site [class*="bg-[#d8dfe7]"] {
+  border-color: var(--border);
+}
+
+.public-site section[class*="bg-[#0c2a6c]"] :is(h1, h2, h3, h4, p, span, div, a) {
+  color: #fafcfe;
+}
+.public-site section[class*="bg-[#0c2a6c]"] [class*="bg-[linear-gradient"] {
+  background-color: rgba(12, 42, 108, 0.7);
+  background-image: none;
+}
+.public-site section[class*="bg-[#0c2a6c]"] a[class*="border"] {
+  border-color: rgba(250, 252, 254, 0.5);
+  background-color: rgba(249, 251, 254, 0.95);
+  color: var(--foreground);
+}
+.public-site section[class*="bg-[#0c2a6c]"] .section-kicker {
+  color: rgba(250, 252, 254, 0.8);
+}
+.public-site section[class*="bg-[#0c2a6c]"] .section-kicker::before {
+  content: "";
+  display: inline-block;
+  width: 2rem;
+  height: 1px;
+  margin-right: 0.5rem;
+  vertical-align: middle;
+  background: var(--brand-red);
+}
+
+.public-site [class*="rounded-full"] {
+  border-radius: 0.375rem;
+}
+.public-site .surface,
+.public-site [class*="rounded-2xl"],
+.public-site [class*="rounded-\[24px\]"],
+.public-site [class*="rounded-\[22px\]"],
+.public-site [class*="rounded-\[28px\]"] {
+  border-radius: 0.5rem;
 }
 
 @media (max-width: 768px) {

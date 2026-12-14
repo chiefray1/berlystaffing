@@ -17,7 +17,6 @@ export const siteConfig = {
 
 export const navItems = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
   { label: "Staffing services", href: "/services" },
   { label: "Careers", href: "/careers" },
   { label: "Jobs", href: "/jobs" },
@@ -45,7 +44,7 @@ export const serviceAreas = [
       "Other household roles configurable by administrators",
     ],
     image: "/images/hero-home-staffing.jpg",
-    cta: { label: "For homes", href: "/staffing-request" },
+    cta: { label: "For homes", href: "/services" },
   },
   {
     slug: "beauty-wellness-staffing",
@@ -61,7 +60,7 @@ export const serviceAreas = [
       "Other beauty professionals",
     ],
     image: "/images/beauty-wellness.jpg",
-    cta: { label: "Explore open roles", href: "/careers" },
+    cta: { label: "Explore open roles", href: "/jobs" },
   },
   {
     slug: "corporate-staffing",
@@ -76,6 +75,6 @@ export const serviceAreas = [
       "Other corporate and creative roles",
     ],
     image: "/images/corporate-team.jpg",
-    cta: { label: "For organisations", href: "/staffing-request" },
+    cta: { label: "For organisations", href: "/services" },
   },
 ] as const;

@@ -5,7 +5,7 @@ All stages are implemented and verified against a live Supabase project. Each st
 | # | Stage | Status | Evidence |
 | --- | --- | --- | --- |
 | 1 | Inspection & foundation | Complete | Next.js App Router project, brand tokens, shared layout, env templates, docs |
-| 2 | Public website | Complete | Home, About, Services (+3 detail pages), Careers, Jobs, Job detail, Job application, Client staffing request, Contact, Privacy, Terms, 404; responsive, branded, SEO metadata |
+| 2 | Public website | Complete | Home, About, Services (+3 detail pages), Careers, Jobs, Job detail, Job application, Client staffing request, Contact, Privacy, Terms, 404; responsive, reference-matched blue/red theme, compact header/footer, local brand images, SEO metadata |
 | 3 | Supabase schema, RLS, storage | Complete | `0001_init.sql` (35 tables, enums, indexes, triggers), `0002_rls.sql`, `0003_seed.sql`, `0004_grants.sql`, `0005_matching_training_admin.sql`, storage buckets |
 | 4 | Authentication & RBAC | Complete | Supabase auth, login/register/forgot/reset, callback, session helpers, role guards, admin-only APIs, staff/client/employee routing |
 | 5 | Dashboard shell & overview | Complete | Grouped sidebar navigation (workspace, recruitment, clients, people, finance, communication, insights, admin), live KPI cards, trends, needs-attention alerts, session provider, sign out |

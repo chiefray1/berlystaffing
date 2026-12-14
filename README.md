@@ -10,6 +10,7 @@ Recruitment, staffing, and human capital management platform for **Beryl Technol
 
 ### Public website
 - Home, About, Services (+ household, beauty & wellness, corporate detail pages), Careers, Jobs, Job detail, Job application, Client staffing request, Contact, Privacy, Terms, 404
+- Public UI uses the Beryl blue/red visual system and compact header/footer from the reference site, with self-hosted brand images and system fonts (no external font dependency)
 - Working server-validated forms with reference IDs:
   - staffing request — `BSR-*`
   - job application — `BJA-*`

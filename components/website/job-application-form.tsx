@@ -11,14 +11,14 @@ import { Textarea } from "@/components/ui/textarea";
 type FormState = "idle" | "submitting" | "success" | "error";
 
 const selectClass =
-  "flex h-11 w-full rounded-xl border border-[#d9d3ca] bg-white px-4 py-2 text-sm text-[#2f3a38] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9fc0b8]";
+  "flex h-11 w-full rounded-xl border border-[#d8dfe7] bg-white px-4 py-2 text-sm text-[#0a1628] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5273b5]";
 
 function Field({ label, required, children, hint }: { label: string; required?: boolean; children: React.ReactNode; hint?: string }) {
   return (
     <div className="space-y-2">
-      <Label>{label} {required && <span className="text-[#b06a5a]">*</span>}</Label>
+      <Label>{label} {required && <span className="text-[#0c2a6c]">*</span>}</Label>
       {children}
-      {hint ? <p className="text-xs leading-5 text-[#8a9693]">{hint}</p> : null}
+      {hint ? <p className="text-xs leading-5 text-[#556175]">{hint}</p> : null}
     </div>
   );
 }
@@ -83,19 +83,19 @@ export function JobApplicationForm({ job }: { job: { id: string; title: string }
   if (state === "success") {
     return (
       <div className="surface flex min-h-[420px] flex-col items-center justify-center p-8 text-center md:p-12">
-        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#e7f1ee] text-[#3f7a6a]">
+        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#e7effb] text-[#0c2a6c]">
           <CheckCircle2 className="h-8 w-8" />
         </div>
-        <h2 className="mt-6 font-display text-[2.2rem] leading-tight text-[#223332]">Application received.</h2>
-        <p className="mt-3 max-w-[460px] text-[16px] leading-8 text-[#667472]">
+        <h2 className="mt-6 font-display text-[2.2rem] leading-tight text-[#0a1628]">Application received.</h2>
+        <p className="mt-3 max-w-[460px] text-[16px] leading-8 text-[#556175]">
           Thank you for applying for <strong>{job.title}</strong>. We have received your application and will review it with care.
         </p>
         {reference ? (
-          <p className="mt-5 rounded-full bg-[#f4f1ec] px-5 py-2.5 text-sm text-[#556564]">
-            Reference: <span className="font-semibold text-[#31403e]">{reference}</span>
+          <p className="mt-5 rounded-full bg-[#e7effb] px-5 py-2.5 text-sm text-[#556175]">
+            Reference: <span className="font-semibold text-[#0a1628]">{reference}</span>
           </p>
         ) : null}
-        <p className="mt-5 max-w-[460px] text-sm leading-7 text-[#7a8683]">
+        <p className="mt-5 max-w-[460px] text-sm leading-7 text-[#556175]">
           Keep your reference safe. You can check progress in the candidate portal at any time.
         </p>
         <div className="mt-7 flex flex-wrap justify-center gap-3">
@@ -108,9 +108,9 @@ export function JobApplicationForm({ job }: { job: { id: string; title: string }
 
   return (
     <form onSubmit={submit} className="surface p-6 md:p-8">
-      <div className="rounded-2xl bg-[#f7f4ef] p-4">
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#70817d]">Applying for</p>
-        <p className="mt-1 font-display text-2xl text-[#223332]">{job.title}</p>
+      <div className="rounded-2xl bg-[#e7effc] p-4">
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#556175]">Applying for</p>
+        <p className="mt-1 font-display text-2xl text-[#0a1628]">{job.title}</p>
       </div>
 
       <div className="mt-6 space-y-5">
@@ -171,22 +171,22 @@ export function JobApplicationForm({ job }: { job: { id: string; title: string }
         </div>
 
         <Field label="Upload your CV" hint="PDF, Word, JPEG, or PNG up to 5MB. Optional but strongly recommended.">
-          <div className="rounded-xl border border-dashed border-[#cfc7bd] bg-[#fbf9f6] p-4">
+          <div className="rounded-xl border border-dashed border-[#d8dfe7] bg-[#f9fbfe] p-4">
             <div className="flex items-center gap-3">
-              <UploadCloud className="h-5 w-5 flex-none text-[#4f7a73]" />
+              <UploadCloud className="h-5 w-5 flex-none text-[#0c2a6c]" />
               <input
                 ref={fileRef}
                 type="file"
                 accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
-                className="block w-full text-sm text-[#2f3a38] file:mr-3 file:rounded-lg file:border-0 file:bg-[#edf4f2] file:px-3 file:py-1.5 file:text-sm file:text-[#2f5d57]"
+                className="block w-full text-sm text-[#0a1628] file:mr-3 file:rounded-lg file:border-0 file:bg-[#e7effb] file:px-3 file:py-1.5 file:text-sm file:text-[#0c2a6c]"
               />
             </div>
-            {uploading ? <p className="mt-2 inline-flex items-center gap-2 text-xs text-[#5f6d6a]"><Loader2 className="h-3.5 w-3.5 animate-spin" /> Uploading CV...</p> : null}
+            {uploading ? <p className="mt-2 inline-flex items-center gap-2 text-xs text-[#556175]"><Loader2 className="h-3.5 w-3.5 animate-spin" /> Uploading CV...</p> : null}
           </div>
         </Field>
 
-        <div className="rounded-xl bg-[#f7f4ef] p-4 text-xs leading-6 text-[#7a8683]">
-          <p className="inline-flex items-center gap-2 font-medium text-[#556564]"><FileText className="h-4 w-4" /> Privacy notice</p>
+        <div className="rounded-xl bg-[#e7effc] p-4 text-xs leading-6 text-[#556175]">
+          <p className="inline-flex items-center gap-2 font-medium text-[#556175]"><FileText className="h-4 w-4" /> Privacy notice</p>
           <p className="mt-1">
             Your details and documents are stored privately for Beryl Technology Ltd. to assess your application.
             We process applicant data under the Nigeria Data Protection Act 2023 and only share shortlisted profiles

@@ -99,11 +99,11 @@ export function JobsPageClient({ openJobs = [] }: { openJobs?: PublicJob[] }) {
 
   return (
     <>
-      <section className="border-b border-[#e8e2da] bg-[#f4efea]">
+      <section className="border-b border-[#d8dfe7] bg-[#e7effb]">
         <div className="container-shell py-16 lg:py-20">
           <p className="section-kicker">Jobs at Beryl</p>
-          <h1 className="font-display text-[clamp(2.4rem,5.5vw,4.2rem)] leading-[1.06] tracking-[-0.03em] text-[#223332]">How can we help?</h1>
-          <p className="mt-6 max-w-[640px] text-[18px] leading-8 text-[#5f6d6a]">
+          <h1 className="font-display text-[clamp(2.4rem,5.5vw,4.2rem)] leading-[1.06] tracking-[-0.03em] text-[#0a1628]">How can we help?</h1>
+          <p className="mt-6 max-w-[640px] text-[18px] leading-8 text-[#556175]">
             Tell us if you need to recruit staff or you&rsquo;re looking for your next role.
           </p>
           <div className="mt-12 grid gap-6 md:grid-cols-2">
@@ -112,10 +112,10 @@ export function JobsPageClient({ openJobs = [] }: { openJobs?: PublicJob[] }) {
                 <Image src="/images/hero-home-staffing.jpg" alt="A household supervisor meeting with a client" fill className="object-cover transition-transform duration-500 group-hover:scale-[1.02]" sizes="(max-width: 768px) 100vw, 50vw" />
               </div>
               <div className="p-6">
-                <p className="text-[12px] font-semibold tracking-[0.14em] text-[#70817d] uppercase">For clients</p>
-                <h2 className="mt-2 font-display text-[1.8rem] text-[#223332]">Need to recruit staff?</h2>
-                <p className="mt-2 text-[15px] leading-7 text-[#667472]">Share the role, location, and timing for your home or organisation.</p>
-                <span className="mt-4 inline-flex rounded-full bg-[#eef4f2] px-4 py-2 text-sm font-medium text-[#3f615c]">For clients</span>
+                <p className="text-[12px] font-semibold tracking-[0.14em] text-[#556175] uppercase">For clients</p>
+                <h2 className="mt-2 font-display text-[1.8rem] text-[#0a1628]">Need to recruit staff?</h2>
+                <p className="mt-2 text-[15px] leading-7 text-[#556175]">Share the role, location, and timing for your home or organisation.</p>
+                <span className="mt-4 inline-flex rounded-full bg-[#e7effb] px-4 py-2 text-sm font-medium text-[#0c2a6c]">For clients</span>
               </div>
             </a>
             <a href="#job-application" className="group surface overflow-hidden">
@@ -123,26 +123,26 @@ export function JobsPageClient({ openJobs = [] }: { openJobs?: PublicJob[] }) {
                 <Image src="/images/beauty-wellness.jpg" alt="A beauty professional at work in a salon" fill className="object-cover transition-transform duration-500 group-hover:scale-[1.02]" sizes="(max-width: 768px) 100vw, 50vw" />
               </div>
               <div className="p-6">
-                <p className="text-[12px] font-semibold tracking-[0.14em] text-[#70817d] uppercase">For job seekers</p>
-                <h2 className="mt-2 font-display text-[1.8rem] text-[#223332]">Looking for a job?</h2>
-                <p className="mt-2 text-[15px] leading-7 text-[#667472]">Choose an open position and tell us about your relevant experience.</p>
-                <span className="mt-4 inline-flex rounded-full bg-[#eef4f2] px-4 py-2 text-sm font-medium text-[#3f615c]">For job seekers</span>
+                <p className="text-[12px] font-semibold tracking-[0.14em] text-[#556175] uppercase">For job seekers</p>
+                <h2 className="mt-2 font-display text-[1.8rem] text-[#0a1628]">Looking for a job?</h2>
+                <p className="mt-2 text-[15px] leading-7 text-[#556175]">Choose an open position and tell us about your relevant experience.</p>
+                <span className="mt-4 inline-flex rounded-full bg-[#e7effb] px-4 py-2 text-sm font-medium text-[#0c2a6c]">For job seekers</span>
               </div>
             </a>
           </div>
         </div>
       </section>
 
-      <section id="client-request" className="section-pad scroll-mt-24 bg-[#fbf8f4]">
+      <section id="client-request" className="section-pad scroll-mt-24 bg-[#f9fbfe]">
         <div className="container-shell grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
             <p className="section-kicker">Client staffing request</p>
             <h2 className="section-title">Tell us who you need.</h2>
             <p className="section-lead mt-5">Share the role, location, and timing for your home or organisation. We&rsquo;ll review your request and get back to you.</p>
-            <div className="mt-8 space-y-4 text-[15px] leading-7 text-[#667472]">
-              <p className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-[#4f7a73]" />Household, beauty &amp; wellness, and corporate staffing.</p>
-              <p className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-[#4f7a73]" />A thoughtful, people-first matching process.</p>
-              <p className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-[#4f7a73]" />We&rsquo;ll follow up using the contact details you provide.</p>
+            <div className="mt-8 space-y-4 text-[15px] leading-7 text-[#556175]">
+              <p className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-[#0c2a6c]" />Household, beauty &amp; wellness, and corporate staffing.</p>
+              <p className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-[#0c2a6c]" />A thoughtful, people-first matching process.</p>
+              <p className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-[#0c2a6c]" />We&rsquo;ll follow up using the contact details you provide.</p>
             </div>
           </div>
           <div className="surface p-6 md:p-8">
@@ -179,7 +179,7 @@ export function JobsPageClient({ openJobs = [] }: { openJobs?: PublicJob[] }) {
                 </Field>
                 <Field label="Tell us about the staffing need"><Textarea name="details" value={client.details} onChange={(e) => setClient({ ...client, details: e.target.value })} placeholder="Share any helpful details about the role, schedule, or requirements." /></Field>
                 {clientError && <p className="text-sm text-[#b34b4b]" role="alert">{clientError}</p>}
-                <p className="text-xs leading-6 text-[#7a8683]">Your details are stored privately for Beryl Technology Ltd. to review.</p>
+                <p className="text-xs leading-6 text-[#556175]">Your details are stored privately for Beryl Technology Ltd. to review.</p>
                 <Button type="submit" size="lg" disabled={clientState === "submitting"} className="w-full sm:w-auto">
                   {clientState === "submitting" ? <><Loader2 className="h-4 w-4 animate-spin" /> Sending...</> : "Send staffing request"}
                 </Button>
@@ -189,22 +189,22 @@ export function JobsPageClient({ openJobs = [] }: { openJobs?: PublicJob[] }) {
         </div>
       </section>
 
-      <section id="job-application" className="section-pad scroll-mt-24 border-t border-[#e8e2da] bg-white">
+      <section id="job-application" className="section-pad scroll-mt-24 border-t border-[#d8dfe7] bg-white">
         <div className="container-shell grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
             <p className="section-kicker">Job application</p>
             <h2 className="section-title">Apply to join Beryl.</h2>
             <p className="section-lead mt-5">Choose an open position and tell us about your relevant experience. We&rsquo;ll be in touch if there&rsquo;s a good fit.</p>
-            <div className="mt-8 rounded-2xl bg-[#f7f4ef] p-6">
-              <p className="text-sm font-semibold text-[#31403e]">Open positions</p>
-              <ul className="mt-3 space-y-2 text-[14px] text-[#5f6d6a]">
+            <div className="mt-8 rounded-2xl bg-[#e7effc] p-6">
+              <p className="text-sm font-semibold text-[#0a1628]">Open positions</p>
+              <ul className="mt-3 space-y-2 text-[14px] text-[#556175]">
                 {(openJobs.length ? openJobs : jobOptions.map((title) => ({ id: "", title, location: null, employmentType: null }))).map((j) => (
                   <li key={`${j.id}-${j.title}`} className="flex gap-2">
-                    <span className="mt-[9px] h-1.5 w-1.5 flex-none rounded-full bg-[#7aa39b]" />
+                    <span className="mt-[9px] h-1.5 w-1.5 flex-none rounded-full bg-[#0c2a6c]" />
                     <span>
                       {j.title}
-                      {j.location ? <span className="text-[#8a9693]"> · {j.location}</span> : null}
-                      {j.employmentType ? <span className="text-[#8a9693]"> · {String(j.employmentType).replace(/_/g, " ")}</span> : null}
+                      {j.location ? <span className="text-[#556175]"> · {j.location}</span> : null}
+                      {j.employmentType ? <span className="text-[#556175]"> · {String(j.employmentType).replace(/_/g, " ")}</span> : null}
                     </span>
                   </li>
                 ))}
@@ -233,7 +233,7 @@ export function JobsPageClient({ openJobs = [] }: { openJobs?: PublicJob[] }) {
                 </Field>
                 <Field label="Relevant experience"><Textarea name="experience" value={job.experience} onChange={(e) => setJob({ ...job, experience: e.target.value })} placeholder="Tell us a bit about your experience and why this role is a good fit." className="min-h-[160px]" /></Field>
                 {jobError && <p className="text-sm text-[#b34b4b]" role="alert">{jobError}</p>}
-                <p className="text-xs leading-6 text-[#7a8683]">Your details are stored privately for Beryl Technology Ltd. to review.</p>
+                <p className="text-xs leading-6 text-[#556175]">Your details are stored privately for Beryl Technology Ltd. to review.</p>
                 <Button type="submit" size="lg" disabled={jobState === "submitting"} className="w-full sm:w-auto">
                   {jobState === "submitting" ? <><Loader2 className="h-4 w-4 animate-spin" /> Submitting...</> : "Submit application"}
                 </Button>
@@ -246,12 +246,12 @@ export function JobsPageClient({ openJobs = [] }: { openJobs?: PublicJob[] }) {
   );
 }
 
-const selectClass = "flex h-11 w-full rounded-xl border border-[#d9d3ca] bg-white px-4 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:border-[#9fc0b8]";
+const selectClass = "flex h-11 w-full rounded-xl border border-[#d8dfe7] bg-white px-4 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:border-[#5273b5]";
 
 function Field({ label, required, children }: { label: string; required?: boolean; children: React.ReactNode }) {
   return (
     <div className="space-y-2">
-      <Label>{label} {required && <span className="text-[#b06a5a]">*</span>}</Label>
+      <Label>{label} {required && <span className="text-[#0c2a6c]">*</span>}</Label>
       {children}
     </div>
   );
@@ -260,14 +260,14 @@ function Field({ label, required, children }: { label: string; required?: boolea
 function SuccessMessage({ title, message, reference, onReset, resetLabel }: { title: string; message: string; reference?: string; onReset: () => void; resetLabel: string }) {
   return (
     <div className="flex min-h-[320px] flex-col items-center justify-center py-10 text-center">
-      <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#e7f1ee] text-[#3f7a6a]">
+      <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#e7effb] text-[#0c2a6c]">
         <CheckCircle2 className="h-7 w-7" />
       </div>
-      <h3 className="mt-5 font-display text-[2rem] text-[#223332]">{title}</h3>
-      <p className="mt-3 max-w-[420px] text-[15px] leading-7 text-[#667472]">{message}</p>
+      <h3 className="mt-5 font-display text-[2rem] text-[#0a1628]">{title}</h3>
+      <p className="mt-3 max-w-[420px] text-[15px] leading-7 text-[#556175]">{message}</p>
       {reference && (
-        <p className="mt-4 rounded-full bg-[#f4f1ec] px-4 py-2 text-sm text-[#556564]">
-          Reference: <span className="font-semibold text-[#31403e]">{reference}</span>
+        <p className="mt-4 rounded-full bg-[#e7effb] px-4 py-2 text-sm text-[#556175]">
+          Reference: <span className="font-semibold text-[#0a1628]">{reference}</span>
         </p>
       )}
       <Button variant="outline" className="mt-7" onClick={onReset}>{resetLabel}</Button>
