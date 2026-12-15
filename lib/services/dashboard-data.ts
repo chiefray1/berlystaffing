@@ -3,7 +3,7 @@ import { listRecords } from "./store";
 export type AnyRecord = Record<string, unknown>;
 
 export async function getDashboardStats() {
-  const [apps, candidates, requests, employees, clients, interviews, tasks, enquiries, placements, documents, payroll, leave, contracts, notifications] = await Promise.all([
+  const [apps, candidates, requests, employees, clients, interviews, tasks, enquiries, placements, documents, payroll, leave, contracts, notifications, clientRegistrations, staffRegistrations] = await Promise.all([
     listRecords("job_applications"),
     listRecords("candidates"),
     listRecords("staffing_requests"),
@@ -18,6 +18,8 @@ export async function getDashboardStats() {
     listRecords("leave_requests"),
     listRecords("employee_contracts"),
     listRecords("notifications"),
+    listRecords("client_registrations"),
+    listRecords("staff_registrations"),
   ]);
 
   const byStatus = (items: AnyRecord[], status: string) => items.filter((i) => String(i.status || "") === status).length;
@@ -66,10 +68,18 @@ export async function getDashboardStats() {
       payrollApproved: byStatus(payroll, "approved"),
       leavePending: byStatus(leave, "pending"),
       notificationsUnread: notifications.filter((n) => String(n.status || "") !== "read").length,
+      clientRegistrations: clientRegistrations.length,
+      newClientRegistrations: byStatus(clientRegistrations, "submitted"),
+      staffRegistrations: staffRegistrations.length,
+      newStaffRegistrations: byStatus(staffRegistrations, "submitted"),
+      newEnquiries: byStatus(enquiries, "new"),
     },
     recentApplications: apps.slice(-8).reverse(),
     recentRequests: requests.slice(-6).reverse(),
     recentEnquiries: enquiries.slice(-6).reverse(),
+    recentClientRegistrations: latest(clientRegistrations, 6),
+    recentStaffRegistrations: latest(staffRegistrations, 6),
+    recentNotifications: notifications.slice(-6).reverse(),
     upcomingInterviews: interviews.filter((i) => String(i.status || "") === "scheduled").slice(0, 6),
     recentTasks: tasks.slice(-6).reverse(),
     appsByMonth: last6Months(apps),
@@ -80,6 +90,16 @@ export async function getDashboardStats() {
 }
 
 function listCount(items: AnyRecord[], pred: (i: AnyRecord) => boolean) { return items.filter(pred).length; }
+
+function latest(items: AnyRecord[], limit: number) {
+  return [...items]
+    .sort((a, b) => {
+      const aDate = String(a.createdAt || a.created_at || "");
+      const bDate = String(b.createdAt || b.created_at || "");
+      return bDate.localeCompare(aDate);
+    })
+    .slice(0, limit);
+}
 
 function groupCount(items: AnyRecord[], key: string, fallback: string) {
   const map = new Map<string, number>();

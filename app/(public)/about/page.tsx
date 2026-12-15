@@ -102,9 +102,10 @@ export default function AboutPage() {
             <h2 className="font-display text-[clamp(2rem,4vw,3rem)] leading-tight text-[#0a1628]">Let’s work together.</h2>
             <p className="mt-3 text-[17px] leading-8 text-[#556175]">Whether you need support or you’re looking for your next role, we’re here to help.</p>
           </div>
-          <div className="flex flex-wrap gap-4">
+          <div className="flex flex-wrap gap-3">
             <Button asChild size="lg"><Link href="/staffing-request">Request staff</Link></Button>
-            <Button asChild variant="outline" size="lg" className="bg-transparent"><Link href="/careers">Find a role</Link></Button>
+            <Button asChild variant="outline" size="lg" className="bg-transparent"><Link href="/staff/register">Register as staff</Link></Button>
+            <Button asChild variant="outline" size="lg" className="bg-transparent"><Link href="/clients/register">Register as a client</Link></Button>
           </div>
         </div>
       </section>

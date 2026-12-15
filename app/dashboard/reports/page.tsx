@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { DashboardShell } from "@/components/dashboard/shell";
 import { StatCard } from "@/components/dashboard/stat-card";
-import { Users, Briefcase, Building2, CalendarClock, UserCheck, FileText, Clock3, Download } from "lucide-react";
+import { Users, Briefcase, Building2, CalendarClock, UserCheck, FileText, Clock3, Download, FileSignature, UserPlus, Inbox } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 type Stats = { totals?: Record<string, number>; [k: string]: unknown };
@@ -52,12 +52,17 @@ export default function Page() {
     { label: "Active Employees", value: t.activeEmployees ?? 0, icon: UserCheck, tone: "green" as const },
     { label: "Interviews Scheduled", value: t.interviewsScheduled ?? 0, icon: CalendarClock, tone: "blue" as const },
     { label: "Candidates", value: t.candidates ?? 0, icon: Users },
+    { label: "Client Registrations", value: t.clientRegistrations ?? 0, icon: FileSignature, tone: "green" as const },
+    { label: "Staff Registrations", value: t.staffRegistrations ?? 0, icon: UserPlus, tone: "blue" as const },
+    { label: "Contact Enquiries", value: t.enquiries ?? 0, icon: Inbox },
   ];
 
   const exports = [
     { label: "Job Applications", collection: "job_applications", file: "beryl-job-applications.csv" },
     { label: "Candidates", collection: "candidates", file: "beryl-candidates.csv" },
     { label: "Clients", collection: "clients", file: "beryl-clients.csv" },
+    { label: "Client Registrations", collection: "client_registrations", file: "beryl-client-registrations.csv" },
+    { label: "Staff Registrations", collection: "staff_registrations", file: "beryl-staff-registrations.csv" },
     { label: "Staffing Requests", collection: "staffing_requests", file: "beryl-staffing-requests.csv" },
     { label: "Employees", collection: "employees", file: "beryl-employees.csv" },
     { label: "Leave Requests", collection: "leave_requests", file: "beryl-leave-requests.csv" },
@@ -84,6 +89,10 @@ export default function Page() {
                 ["New applications", t.newApplications ?? 0],
                 ["Candidates", t.candidates ?? 0],
                 ["Clients", t.clients ?? 0],
+                ["Client registrations", t.clientRegistrations ?? 0],
+                ["New client registrations", t.newClientRegistrations ?? 0],
+                ["Staff registrations", t.staffRegistrations ?? 0],
+                ["New staff registrations", t.newStaffRegistrations ?? 0],
                 ["Active requests", t.activeRequests ?? 0],
                 ["Pending requests", t.pendingRequests ?? 0],
                 ["Employees", t.employees ?? 0],

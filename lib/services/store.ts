@@ -41,6 +41,33 @@ export type ClientRegistrationInput = {
   sopAgreed: boolean;
 };
 
+export type StaffRegistrationInput = {
+  title: string;
+  fullName: string;
+  phone: string;
+  alternatePhone?: string;
+  email: string;
+  address?: string;
+  city?: string;
+  stateOfResidence?: string;
+  stateOfOrigin?: string;
+  staffCategories: string[];
+  otherStaffCategory?: string;
+  workArrangement?: string;
+  preferredLocation?: string;
+  availability?: string;
+  expectedSalary?: number;
+  yearsExperience?: number;
+  skills?: string;
+  experienceSummary?: string;
+  qualifications?: string;
+  refereeName?: string;
+  refereePhone?: string;
+  refereeRelationship?: string;
+  declarationName?: string;
+  declarationAccepted: boolean;
+};
+
 export type StaffingRequestInput = {
   fullName: string; email: string; phone: string; location: string;
   staffingArea: string; position: string; timeframe: string; details?: string;
@@ -301,6 +328,253 @@ async function notifyClientRegistration(input: ClientRegistrationInput, referenc
   });
 }
 
+export async function createStaffRegistration(input: StaffRegistrationInput) {
+  const reference = makeRef("BST");
+  const declarationDate = todayIso();
+  const declarationName =
+    input.declarationName?.trim() || `${input.title} ${input.fullName}`.trim();
+  const admin = await getAdmin();
+  if (admin) {
+    const orgId = await getOrgId(admin);
+    const { error } = await admin.from("staff_registrations").insert({
+      organization_id: orgId,
+      reference,
+      title: input.title,
+      full_name: input.fullName,
+      phone: input.phone,
+      alternate_phone: input.alternatePhone || null,
+      email: input.email,
+      address: input.address || null,
+      city: input.city || null,
+      state_of_residence: input.stateOfResidence || null,
+      state_of_origin: input.stateOfOrigin || null,
+      staff_categories: input.staffCategories,
+      other_staff_category: input.otherStaffCategory || null,
+      work_arrangement: input.workArrangement || null,
+      preferred_location: input.preferredLocation || null,
+      availability: input.availability || null,
+      expected_salary: input.expectedSalary ?? null,
+      years_experience: input.yearsExperience ?? null,
+      skills: input.skills || null,
+      experience_summary: input.experienceSummary || null,
+      qualifications: input.qualifications || null,
+      referee_name: input.refereeName || null,
+      referee_phone: input.refereePhone || null,
+      referee_relationship: input.refereeRelationship || null,
+      declaration_name: declarationName,
+      declaration_date: declarationDate,
+      declaration_accepted: input.declarationAccepted,
+      status: "submitted",
+    });
+    if (error) throw new Error(error.message);
+    await notifyStaff(admin, orgId, {
+      title: "New staff registration",
+      message: `${input.title} ${input.fullName} registered as staff (${reference}).`,
+      type: "staff_registration",
+      link: "/dashboard/staff-registrations",
+    });
+    await notifyStaffRegistration(input, reference);
+    return { reference, stored: "supabase" as const };
+  }
+
+  await appendRecord("staff_registrations", {
+    id: crypto.randomUUID(),
+    reference,
+    kind: "staff_registration",
+    status: "submitted",
+    title: input.title,
+    fullName: input.fullName,
+    phone: input.phone,
+    alternatePhone: input.alternatePhone || "",
+    email: input.email,
+    address: input.address || "",
+    city: input.city || "",
+    stateOfResidence: input.stateOfResidence || "",
+    stateOfOrigin: input.stateOfOrigin || "",
+    staffCategories: input.staffCategories,
+    otherStaffCategory: input.otherStaffCategory || "",
+    workArrangement: input.workArrangement || "",
+    preferredLocation: input.preferredLocation || "",
+    availability: input.availability || "",
+    expectedSalary: input.expectedSalary ?? null,
+    yearsExperience: input.yearsExperience ?? null,
+    skills: input.skills || "",
+    experienceSummary: input.experienceSummary || "",
+    qualifications: input.qualifications || "",
+    refereeName: input.refereeName || "",
+    refereePhone: input.refereePhone || "",
+    refereeRelationship: input.refereeRelationship || "",
+    declarationName,
+    declarationDate,
+    declarationAccepted: input.declarationAccepted,
+    createdAt: now(),
+    updatedAt: now(),
+  });
+  await notifyStaffRegistration(input, reference);
+  return { reference, stored: "local" as const };
+}
+
+async function notifyStaffRegistration(input: StaffRegistrationInput, reference: string) {
+  const esc = escapeHtml;
+  const declarationName =
+    input.declarationName?.trim() || `${input.title} ${input.fullName}`.trim();
+  const roles = [...input.staffCategories, input.otherStaffCategory || ""]
+    .map((item) => item.trim())
+    .filter(Boolean)
+    .map(esc)
+    .join(", ");
+  await notifySubmission({
+    staffSubject: `New staff registration ${reference}`,
+    staffTitle: "New staff registration",
+    staffBody: `<p><strong>${esc(input.title)} ${esc(input.fullName)}</strong> submitted the Staff Registration Form.</p><p>Reference: ${reference}<br/>Phone: ${esc(input.phone)}${input.alternatePhone ? ` / ${esc(input.alternatePhone)}` : ""}<br/>Email: ${esc(input.email)}</p><p><strong>Roles:</strong> ${roles || "—"}<br/><strong>Work arrangement:</strong> ${esc(input.workArrangement || "—")}<br/><strong>Availability:</strong> ${esc(input.availability || "—")}<br/><strong>Location:</strong> ${esc([input.city, input.stateOfResidence].filter(Boolean).join(", ") || "—")}</p><p>Declaration signed as ${esc(declarationName)}.</p>`,
+    ackSubject: `We received your staff registration (${reference})`,
+    ackTitle: "Your staff registration is with Beryl",
+    ackBody: `<p>Dear ${esc(input.title)} ${esc(input.fullName)},</p><p>Thank you for registering with Beryl Technology Ltd. We have received your Staff Registration Form, including your signed declaration.</p><p>Your reference is <strong>${reference}</strong>. A recruiter will review your details and contact you using the information you provided when a suitable opportunity comes up.</p><p>Warm regards,<br/>Beryl Technology Ltd.</p>`,
+    applicantEmail: input.email,
+  });
+}
+
+/**
+ * Add a staff registration to the candidate database (or link it to an
+ * existing candidate with the same email). Returns null when the registration
+ * does not exist.
+ */
+export async function convertStaffRegistrationToCandidate(id: string) {
+  const admin = await getAdmin();
+  if (admin) {
+    const orgId = await getOrgId(admin);
+    const { data: reg, error } = await admin
+      .from("staff_registrations")
+      .select("*")
+      .eq("id", id)
+      .maybeSingle();
+    if (error) throw new Error(error.message);
+    if (!reg) return null;
+    if (reg.candidate_id) {
+      return { candidateId: String(reg.candidate_id), created: false, linkedExisting: true };
+    }
+
+    let candidateId: string | null = null;
+    let existed = false;
+    const email = String(reg.email || "").trim();
+    if (email) {
+      const { data: existing } = await admin
+        .from("candidates")
+        .select("id")
+        .eq("organization_id", orgId)
+        .ilike("email", email)
+        .limit(1)
+        .maybeSingle();
+      if (existing?.id) {
+        candidateId = existing.id;
+        existed = true;
+      }
+    }
+
+    if (!candidateId) {
+      const categories = Array.isArray(reg.staff_categories)
+        ? (reg.staff_categories as unknown[]).map(String)
+        : [];
+      const roles = [...categories, reg.other_staff_category || ""].filter(Boolean).join(", ");
+      const skills = String(reg.skills || "")
+        .split(/[\n,]/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+      const { data: candidate, error: cErr } = await admin
+        .from("candidates")
+        .insert({
+          organization_id: orgId,
+          full_name: reg.full_name,
+          email: reg.email,
+          phone: reg.phone,
+          city: reg.city || null,
+          state: reg.state_of_residence || reg.state_of_origin || null,
+          location:
+            [reg.city, reg.state_of_residence].filter(Boolean).join(", ") || null,
+          preferred_roles: roles || null,
+          skills: skills.length ? skills : null,
+          qualifications: reg.qualifications || null,
+          experience_summary: reg.experience_summary || null,
+          preferred_location: reg.preferred_location || null,
+          expected_salary: reg.expected_salary ?? null,
+          availability: reg.availability || reg.work_arrangement || null,
+          source: "staff_registration",
+          status: "active",
+        })
+        .select("id")
+        .maybeSingle();
+      if (cErr) throw new Error(cErr.message);
+      if (!candidate?.id) throw new Error("Could not create the candidate record.");
+      candidateId = candidate.id as string;
+    }
+
+    const currentStatus = String(reg.status || "submitted");
+    const nextStatus = ["submitted", "under_review", "contacted", "screening"].includes(currentStatus)
+      ? "shortlisted"
+      : currentStatus;
+    const { error: uErr } = await admin
+      .from("staff_registrations")
+      .update({ candidate_id: candidateId, status: nextStatus })
+      .eq("id", id);
+    if (uErr) throw new Error(uErr.message);
+    return { candidateId, created: !existed, linkedExisting: existed };
+  }
+
+  // Local JSON fallback
+  const local = await localGet("staff_registrations", id);
+  if (!local) return null;
+  if (local.candidateId) {
+    return { candidateId: String(local.candidateId), created: false, linkedExisting: true };
+  }
+  const candidates = await readCollection("candidates");
+  const email = String(local.email || "").toLowerCase();
+  const existing = candidates.find(
+    (c) => String(c.email || "").toLowerCase() === email && email.length > 0,
+  );
+  let candidateId: string;
+  let linkedExisting = false;
+  if (existing?.id) {
+    candidateId = String(existing.id);
+    linkedExisting = true;
+  } else {
+    candidateId = crypto.randomUUID();
+    const categories = Array.isArray(local.staffCategories)
+      ? (local.staffCategories as unknown[]).map(String)
+      : [];
+    const roles = [...categories, String(local.otherStaffCategory || "")].filter(Boolean).join(", ");
+    const skills = String(local.skills || "")
+      .split(/[\n,]/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    await appendRecord("candidates", {
+      id: candidateId,
+      fullName: local.fullName,
+      email: local.email,
+      phone: local.phone,
+      city: local.city || "",
+      state: local.stateOfResidence || local.stateOfOrigin || "",
+      location: [local.city, local.stateOfResidence].filter(Boolean).join(", "),
+      preferredRoles: roles,
+      skills,
+      qualifications: local.qualifications || "",
+      experienceSummary: local.experienceSummary || "",
+      preferredLocation: local.preferredLocation || "",
+      expectedSalary: local.expectedSalary ?? null,
+      availability: local.availability || local.workArrangement || "",
+      source: "staff_registration",
+      status: "active",
+      createdAt: now(),
+      updatedAt: now(),
+    });
+  }
+  const currentStatus = String(local.status || "submitted");
+  const nextStatus = ["submitted", "under_review", "contacted", "screening"].includes(currentStatus)
+    ? "shortlisted"
+    : currentStatus;
+  await updateRecord("staff_registrations", id, { candidateId, status: nextStatus });
+  return { candidateId, created: !linkedExisting, linkedExisting };
+}
+
 export async function createJobApplication(input: JobApplicationInput) {
   const reference = makeRef("BJA");
   const admin = await getAdmin();
@@ -421,7 +695,7 @@ export async function createContactEnquiry(input: ContactInput) {
       title: "New contact enquiry",
       message: `${input.name}: ${input.subject || "Website enquiry"} (${reference}).`,
       type: "contact_enquiry",
-      link: "/dashboard/notifications",
+      link: "/dashboard/contact-enquiries",
     });
     await notifySubmission({
       staffSubject: `New contact enquiry ${reference}`,

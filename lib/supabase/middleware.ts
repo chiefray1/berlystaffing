@@ -30,7 +30,7 @@ export async function updateSession(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   const path = request.nextUrl.pathname;
-  const protectedPrefixes = ["/dashboard", "/candidate-portal", "/employee-portal", "/client-portal"];
+  const protectedPrefixes = ["/dashboard", "/admin", "/candidate-portal", "/employee-portal", "/client-portal"];
   const isProtected = protectedPrefixes.some((p) => path === p || path.startsWith(p + "/"));
 
   if (isProtected && !user) {
@@ -65,6 +65,10 @@ export async function updateSession(request: NextRequest) {
       if (!isStaff) return redirectTo(isClient ? "/client-portal" : isEmployee ? "/employee-portal" : "/");
     }
 
+    if (path === "/admin" || path.startsWith("/admin/")) {
+      if (!isStaff) return redirectTo(isClient ? "/client-portal" : isEmployee ? "/employee-portal" : "/");
+    }
+
     if (path === "/client-portal" && !isClient && !isStaff) {
       return redirectTo(isEmployee ? "/employee-portal" : "/");
     }
@@ -79,7 +83,7 @@ export async function updateSession(request: NextRequest) {
   if (user && authPaths.some((p) => path === p)) {
     const next = request.nextUrl.searchParams.get("next");
     const dest = request.nextUrl.clone();
-    dest.pathname = next && next.startsWith("/") ? next : "/dashboard";
+    dest.pathname = next && next.startsWith("/") && !next.startsWith("//") ? next : "/dashboard";
     dest.search = "";
     return NextResponse.redirect(dest);
   }

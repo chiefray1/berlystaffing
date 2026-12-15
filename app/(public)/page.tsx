@@ -34,7 +34,10 @@ export default function HomePage() {
                 <Link href="/services">Explore staffing services <ArrowRight className="h-4 w-4" /></Link>
               </Button>
               <Button asChild variant="outline" size="lg" className="border-[#fafcfe]/50 bg-[#f9fbfe]/95 text-[#0a1628] hover:bg-white">
-                <Link href="/careers">Find your next role</Link>
+                <Link href="/staff/register">Register as staff</Link>
+              </Button>
+              <Button asChild variant="outline" size="lg" className="border-[#fafcfe]/50 bg-[#f9fbfe]/95 text-[#0a1628] hover:bg-white">
+                <Link href="/clients/register">Register as a client</Link>
               </Button>
             </div>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-[#fafcfe]/30 pt-5 text-sm font-semibold text-[#fafcfe]/85">
@@ -144,8 +147,9 @@ export default function HomePage() {
             <h2 className="section-title max-w-[700px]">Your next opportunity could be here.</h2>
             <p className="section-lead mt-5">Explore current openings across household, beauty, and professional roles.</p>
           </div>
-          <div className="flex flex-wrap gap-4">
-            <Button asChild size="lg"><Link href="/careers">View open roles</Link></Button>
+          <div className="flex flex-wrap gap-3">
+            <Button asChild size="lg"><Link href="/staff/register">Register as staff</Link></Button>
+            <Button asChild variant="outline" size="lg"><Link href="/careers">View open roles</Link></Button>
             <Button asChild variant="outline" size="lg"><Link href="/jobs">Apply now</Link></Button>
           </div>
         </div>
@@ -161,9 +165,10 @@ export default function HomePage() {
               Tell Beryl whether you&rsquo;re looking for staffing support or a new opportunity.
             </p>
           </div>
-          <div className="flex flex-wrap gap-4">
+          <div className="flex flex-wrap gap-3">
             <Button asChild size="lg"><Link href="/contact">Contact Beryl</Link></Button>
-            <Button asChild variant="outline" size="lg" className="bg-transparent"><Link href="/clients/register">Client registration</Link></Button>
+            <Button asChild variant="outline" size="lg" className="bg-transparent"><Link href="/clients/register">Register as a client</Link></Button>
+            <Button asChild variant="outline" size="lg" className="bg-transparent"><Link href="/staff/register">Register as staff</Link></Button>
             <Button asChild variant="outline" size="lg" className="bg-transparent"><a href={siteConfig.phoneHref}>Call Beryl</a></Button>
           </div>
         </div>

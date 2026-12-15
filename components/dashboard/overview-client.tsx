@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { DashboardShell } from "./shell";
 import { StatusPill } from "./admin-collection-page";
-import { Users, FileText, Briefcase, UserCheck, Building2, CalendarClock, TrendingUp, Clock3, AlertCircle, ArrowRight, Wallet } from "lucide-react";
+import { Users, FileText, Briefcase, UserCheck, Building2, CalendarClock, TrendingUp, Clock3, AlertCircle, ArrowRight, Wallet, FileSignature, UserPlus, Inbox } from "lucide-react";
 
 type RecordItem = Record<string, unknown>;
 type Stats = {
@@ -89,6 +89,13 @@ export function OverviewClient() {
             <StatCard label="Total clients" value={t.clients ?? 0} icon={Building2} href="/dashboard/clients" hint="Households & organisations" />
             <StatCard label="Active deployments" value={t.deployments ?? 0} icon={TrendingUp} href="/dashboard/deployments" hint="Current placements" />
             <StatCard label="Overdue tasks" value={t.tasksOverdue ?? 0} icon={AlertCircle} href="/dashboard/tasks" hint="Needs attention" />
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <StatCard label="Client registrations" value={t.clientRegistrations ?? 0} icon={FileSignature} href="/dashboard/client-registrations" hint={`${t.newClientRegistrations ?? 0} new / submitted`} />
+            <StatCard label="Staff registrations" value={t.staffRegistrations ?? 0} icon={UserPlus} href="/dashboard/staff-registrations" hint={`${t.newStaffRegistrations ?? 0} new / submitted`} />
+            <StatCard label="Contact enquiries" value={t.enquiries ?? 0} icon={Inbox} href="/dashboard/contact-enquiries" hint={`${t.newEnquiries ?? 0} new`} />
+            <StatCard label="Shortlisted candidates" value={t.shortlisted ?? 0} icon={UserCheck} href="/dashboard/recruitment" hint="Shortlisted applications" />
           </div>
 
           <div className="rounded-2xl border border-[#e6e0d8] bg-white p-5">

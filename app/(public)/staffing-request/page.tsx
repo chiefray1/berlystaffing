@@ -109,6 +109,19 @@ export default async function StaffingRequestPage() {
                 Client SOP &amp; registration form
               </Link>
             </div>
+            <div className="surface p-6">
+              <h2 className="text-lg font-semibold text-[#0a1628]">Looking for work instead?</h2>
+              <p className="mt-2 text-sm leading-6 text-[#556175]">
+                Register as staff so our recruiters can match you with household, beauty and wellness,
+                or professional roles when they come up.
+              </p>
+              <Link
+                href="/staff/register"
+                className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-[#0c2a6c] underline-offset-4 hover:underline"
+              >
+                Staff registration form
+              </Link>
+            </div>
           </aside>
         </div>
       </section>

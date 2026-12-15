@@ -6,7 +6,7 @@ import { isSupabaseConfigured } from "@/lib/supabase/admin";
 
 function safeNext(next: string | null | undefined) {
   if (!next) return "/dashboard";
-  if (!next.startsWith("/")) return "/dashboard";
+  if (!next.startsWith("/") || next.startsWith("//") || next.includes("\\")) return "/dashboard";
   return next;
 }
 

@@ -47,10 +47,13 @@ export default async function CareersPage() {
               Join a professional team that believes good work starts with the right people. Explore opportunities
               across household support, beauty and wellness, and corporate roles.
             </p>
-            <div className="mt-8 flex flex-wrap gap-4">
+            <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild size="lg"><a href="#current-openings">See open positions</a></Button>
+              <Button asChild variant="outline" size="lg" className="border-[#fafcfe]/50 bg-[#f9fbfe]/95 text-[#0a1628] hover:bg-white">
+                <Link href="/staff/register">Register as staff <ArrowRight className="h-4 w-4" /></Link>
+              </Button>
               <Button asChild variant="outline" size="lg" className="bg-white/50 backdrop-blur-sm">
-                <Link href="/jobs">Browse all roles <ArrowRight className="h-4 w-4" /></Link>
+                <Link href="/jobs">Browse all roles</Link>
               </Button>
             </div>
           </div>
@@ -106,12 +109,13 @@ export default async function CareersPage() {
             <p className="section-kicker">Not sure where you fit?</p>
             <h2 className="section-title max-w-[700px]">Send a general application.</h2>
             <p className="section-lead mt-5">
-              Tell us about your experience and the kind of role you are looking for. We will keep your details
-              in our candidate database and contact you when a match comes up.
+              Complete our Staff Registration Form to tell us about your experience and the kind of role you are
+              looking for. We will keep your details in our candidate database and contact you when a match comes up.
             </p>
           </div>
-          <div className="flex flex-wrap gap-4">
-            <Button asChild size="lg"><Link href="/jobs">Browse roles</Link></Button>
+          <div className="flex flex-wrap gap-3">
+            <Button asChild size="lg"><Link href="/staff/register">Register as staff</Link></Button>
+            <Button asChild variant="outline" size="lg"><Link href="/jobs">Browse roles</Link></Button>
             <Button asChild variant="outline" size="lg"><Link href="/contact">Talk to Beryl</Link></Button>
           </div>
         </div>

@@ -40,10 +40,13 @@ export default async function JobsPage() {
               Explore current openings across household support, beauty and wellness, and professional roles.
               Every application is reviewed by a real person.
             </p>
-            <div className="mt-8 flex flex-wrap gap-4">
+            <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild size="lg"><a href="#open-roles">Browse open roles</a></Button>
+              <Button asChild variant="outline" size="lg" className="border-[#fafcfe]/50 bg-[#f9fbfe]/95 text-[#0a1628] hover:bg-white">
+                <Link href="/staff/register">Register as staff <ArrowRight className="h-4 w-4" /></Link>
+              </Button>
               <Button asChild variant="outline" size="lg" className="bg-white/50 backdrop-blur-sm">
-                <Link href="/staffing-request">Need to hire? Request staff <ArrowRight className="h-4 w-4" /></Link>
+                <Link href="/staffing-request">Need to hire? Request staff</Link>
               </Button>
             </div>
           </div>

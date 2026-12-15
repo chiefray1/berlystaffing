@@ -48,8 +48,26 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ e
           <Button type="submit" className="w-full" disabled={!configured}>Create account</Button>
         </form>
 
+        <div className="mt-6 rounded-2xl border border-[#e6e0d8] bg-[#faf8f5] p-4 text-sm leading-7 text-[#556175]">
+          <p className="font-medium text-[#243332]">Looking to register with Beryl instead?</p>
+          <p className="mt-1">
+            Clients can read the SOP and complete the{" "}
+            <Link href="/clients/register" className="font-medium text-[#2f5d57] underline underline-offset-4">
+              Client Registration Form
+            </Link>
+            . Staff and candidates can complete the{" "}
+            <Link href="/staff/register" className="font-medium text-[#2f5d57] underline underline-offset-4">
+              Staff Registration Form
+            </Link>
+            .
+          </p>
+        </div>
+
         <p className="mt-6 text-sm text-[#667472]">
           Already have an account? <Link href="/login" className="font-medium text-[#2f5d57] hover:underline">Sign in</Link>
+        </p>
+        <p className="mt-2 text-sm text-[#667472]">
+          Beryl administrator? <Link href="/admin" className="font-medium text-[#2f5d57] hover:underline">Open the Admin Console</Link>
         </p>
       </div>
     </div>

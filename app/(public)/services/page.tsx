@@ -27,6 +27,32 @@ export default function ServicesPage() {
             <p className="mt-6 max-w-[560px] text-[17px] leading-8 text-[#556175]">
               Beryl Domestic Staffing Services supports homes and corporate communities with people-first staffing opportunities.
             </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button asChild size="lg">
+                <Link href="/staff/register">
+                  Register as staff <ArrowRight className="h-4 w-4" />
+                </Link>
+              </Button>
+              <Button
+                asChild
+                variant="outline"
+                size="lg"
+                className="border-[#fafcfe]/50 bg-[#f9fbfe]/95 text-[#0a1628] hover:bg-white"
+              >
+                <Link href="/staffing-request">Request staff</Link>
+              </Button>
+            </div>
+            <p className="mt-5 text-sm text-[#fafcfe]/80">
+              Looking for work?{" "}
+              <Link href="/staff/register" className="font-semibold underline underline-offset-4">
+                Register as staff
+              </Link>{" "}
+              and we will contact you when a role matches. Need to hire?{" "}
+              <Link href="/clients/register" className="font-semibold underline underline-offset-4">
+                Register as a client
+              </Link>
+              .
+            </p>
           </div>
         </div>
       </section>
@@ -64,11 +90,14 @@ export default function ServicesPage() {
                   <ul className="mt-5 grid gap-2 text-[15px] text-[#556175] sm:grid-cols-2">
                     {area.roles.map((r) => <li key={r} className="flex gap-2"><span className="mt-[9px] h-1.5 w-1.5 flex-none rounded-full bg-[#0c2a6c]" />{r}</li>)}
                   </ul>
-                  <div className="mt-7 flex flex-wrap gap-4">
+                  <div className="mt-7 flex flex-wrap gap-3">
                     <Button asChild>
                       <Link href={area.slug === "beauty-wellness-staffing" ? "/careers" : "/staffing-request"}>
                         {area.slug === "beauty-wellness-staffing" ? "View beauty roles" : area.slug === "household-staffing" ? "Ask about home staffing" : "Ask about corporate staffing"}
                       </Link>
+                    </Button>
+                    <Button asChild variant="outline">
+                      <Link href="/staff/register">Register as staff</Link>
                     </Button>
                     <Link href={`/services/${area.slug}`} className="inline-flex items-center gap-2 self-center text-[15px] font-medium text-[#0c2a6c] hover:text-[#0c2a6c]">
                       Learn more <ArrowRight className="h-4 w-4" />
@@ -85,11 +114,15 @@ export default function ServicesPage() {
         <div className="container-shell flex flex-col items-start justify-between gap-8 py-16 lg:flex-row lg:items-center">
           <div>
             <h2 className="font-display text-[clamp(2rem,4vw,3rem)] leading-tight text-[#0a1628]">Looking for your next opportunity?</h2>
-            <p className="mt-3 text-[17px] leading-8 text-[#556175]">See current openings across the Beryl team.</p>
+            <p className="mt-3 text-[17px] leading-8 text-[#556175]">
+              Register as staff so our recruiters can match you with household, beauty and wellness, or
+              professional roles as they open up.
+            </p>
           </div>
-          <div className="flex flex-wrap gap-4">
-            <Button asChild size="lg"><Link href="/careers">Explore careers</Link></Button>
-            <Button asChild variant="outline" size="lg" className="bg-transparent"><Link href="/contact">Contact Beryl</Link></Button>
+          <div className="flex flex-wrap gap-3">
+            <Button asChild size="lg"><Link href="/staff/register">Register as staff</Link></Button>
+            <Button asChild variant="outline" size="lg" className="bg-transparent"><Link href="/careers">Explore careers</Link></Button>
+            <Button asChild variant="outline" size="lg" className="bg-transparent"><Link href="/staffing-request">Request staff</Link></Button>
           </div>
         </div>
       </section>

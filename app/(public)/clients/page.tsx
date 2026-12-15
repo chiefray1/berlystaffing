@@ -74,7 +74,7 @@ export default function ClientsPage() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild size="lg">
                 <Link href="/clients/register">
-                  Client registration form <ArrowRight className="h-4 w-4" />
+                  Register as a client <ArrowRight className="h-4 w-4" />
                 </Link>
               </Button>
               <Button
@@ -144,7 +144,7 @@ export default function ClientsPage() {
             </div>
             <Button asChild size="lg" className="shrink-0">
               <Link href="/clients/register">
-                Client registration form <ArrowRight className="h-4 w-4" />
+                Register as a client <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
           </div>
@@ -226,7 +226,7 @@ export default function ClientsPage() {
           </div>
           <div className="flex flex-wrap gap-4">
             <Button asChild size="lg">
-              <Link href="/clients/register">Client registration form</Link>
+              <Link href="/clients/register">Register as a client</Link>
             </Button>
             <Button asChild variant="outline" size="lg">
               <Link href="/client-portal">Client portal</Link>

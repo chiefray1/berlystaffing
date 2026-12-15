@@ -21,8 +21,9 @@ export default function Page() {
             <p className="section-kicker">Beauty & wellness</p>
             <h1 className="section-title max-w-[620px]">Skill that helps people shine.</h1>
             <p className="section-lead mt-6">Beryl supports beauty and wellness businesses with skilled professionals, from spa and salon coordinators to lash and brow technicians and seasoned braiders.</p>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <Button asChild size="lg"><Link href="/careers">View beauty roles</Link></Button>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button asChild size="lg"><Link href="/staff/register">Register as staff</Link></Button>
+              <Button asChild variant="outline" size="lg"><Link href="/careers">View beauty roles</Link></Button>
               <Button asChild variant="outline" size="lg"><Link href="/staffing-request">Request staff</Link></Button>
             </div>
           </div>
@@ -71,10 +72,11 @@ export default function Page() {
         <div className="container-shell flex flex-col items-start justify-between gap-8 py-16 lg:flex-row lg:items-center">
           <div>
             <h2 className="font-display text-[clamp(2rem,4vw,3rem)] leading-tight text-[#0a1628]">Ready to take the next step?</h2>
-            <p className="mt-3 text-[17px] leading-8 text-[#556175]">Tell us what you need, or explore current openings.</p>
+            <p className="mt-3 text-[17px] leading-8 text-[#556175]">Tell us what you need, or register as staff and explore current openings.</p>
           </div>
-          <div className="flex flex-wrap gap-4">
-            <Button asChild size="lg"><Link href="/staffing-request">Request staff</Link></Button>
+          <div className="flex flex-wrap gap-3">
+            <Button asChild size="lg"><Link href="/staff/register">Register as staff</Link></Button>
+            <Button asChild variant="outline" size="lg" className="bg-transparent"><Link href="/staffing-request">Request staff</Link></Button>
             <Button asChild variant="outline" size="lg" className="bg-transparent"><Link href="/careers">See open roles</Link></Button>
           </div>
         </div>

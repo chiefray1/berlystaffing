@@ -7,14 +7,23 @@ export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
   const emailParam = (searchParams.get("email") || "").trim().toLowerCase();
 
+  let emailFilter = emailParam;
   if (isSupabaseConfigured()) {
     const profile = await getSessionProfile();
     if (!profile) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    const email = (profile.email || "").toLowerCase();
-    const items = (await listRecords("job_applications")).filter((r) => String(r.email || "").toLowerCase() === email);
-    return NextResponse.json({ items });
+    emailFilter = (profile.email || "").toLowerCase();
   }
 
-  const items = (await listRecords("job_applications")).filter((r) => !emailParam || String(r.email || "").toLowerCase() === emailParam);
-  return NextResponse.json({ items, demo: true });
+  const matches = (record: Record<string, unknown>) =>
+    !emailFilter || String(record.email || "").toLowerCase() === emailFilter;
+
+  const applications = (await listRecords("job_applications")).filter(matches);
+  const registrations = (await listRecords("staff_registrations"))
+    .filter(matches)
+    .map((record) => ({ ...record, recordType: "staff_registration" }));
+
+  return NextResponse.json({
+    items: [...registrations, ...applications],
+    ...(isSupabaseConfigured() ? {} : { demo: true }),
+  });
 }

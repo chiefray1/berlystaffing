@@ -24,6 +24,7 @@ export function SiteFooter() {
             <Link className="text-sm text-[#556175] transition-colors hover:text-[#0a1628]" href="/services">Staffing services</Link>
             <Link className="text-sm text-[#556175] transition-colors hover:text-[#0a1628]" href="/clients">Clients</Link>
             <Link className="text-sm text-[#556175] transition-colors hover:text-[#0a1628]" href="/clients/register">Client registration</Link>
+            <Link className="text-sm text-[#556175] transition-colors hover:text-[#0a1628]" href="/staff/register">Staff registration</Link>
             <Link className="text-sm text-[#556175] transition-colors hover:text-[#0a1628]" href="/careers">Careers</Link>
             <Link className="text-sm text-[#556175] transition-colors hover:text-[#0a1628]" href="/jobs">Jobs</Link>
             <Link className="text-sm text-[#556175] transition-colors hover:text-[#0a1628]" href="/contact">Contact</Link>
@@ -49,6 +50,7 @@ export function SiteFooter() {
           <p>© {new Date().getFullYear()} {siteConfig.name}.</p>
           <div className="flex flex-wrap gap-4">
             <Link className="hover:text-[#0a1628]" href="/about">About</Link>
+            <Link className="hover:text-[#0a1628]" href="/admin">Admin</Link>
             <Link className="hover:text-[#0a1628]" href="/candidate-portal">Candidate portal</Link>
             <Link className="hover:text-[#0a1628]" href="/client-portal">Client portal</Link>
             <Link className="hover:text-[#0a1628]" href="/employee-portal">Employee portal</Link>

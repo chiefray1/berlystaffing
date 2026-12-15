@@ -21,8 +21,9 @@ export default function Page() {
             <p className="section-kicker">For homes</p>
             <h1 className="section-title max-w-[620px]">Support for the everyday.</h1>
             <p className="section-lead mt-6">Beryl connects households with dependable people for home-focused support, including personal assistants, house supervisors, and domestic support personnel.</p>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <Button asChild size="lg"><Link href="/staffing-request">Ask about home staffing</Link></Button>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button asChild size="lg"><Link href="/staff/register">Register as staff</Link></Button>
+              <Button asChild variant="outline" size="lg"><Link href="/staffing-request">Ask about home staffing</Link></Button>
               <Button asChild variant="outline" size="lg"><Link href="/services">See all services</Link></Button>
             </div>
           </div>
@@ -71,10 +72,11 @@ export default function Page() {
         <div className="container-shell flex flex-col items-start justify-between gap-8 py-16 lg:flex-row lg:items-center">
           <div>
             <h2 className="font-display text-[clamp(2rem,4vw,3rem)] leading-tight text-[#0a1628]">Ready to take the next step?</h2>
-            <p className="mt-3 text-[17px] leading-8 text-[#556175]">Tell us what you need, or explore current openings.</p>
+            <p className="mt-3 text-[17px] leading-8 text-[#556175]">Tell us what you need, or register as staff and explore current openings.</p>
           </div>
-          <div className="flex flex-wrap gap-4">
-            <Button asChild size="lg"><Link href="/staffing-request">Request staff</Link></Button>
+          <div className="flex flex-wrap gap-3">
+            <Button asChild size="lg"><Link href="/staff/register">Register as staff</Link></Button>
+            <Button asChild variant="outline" size="lg" className="bg-transparent"><Link href="/staffing-request">Request staff</Link></Button>
             <Button asChild variant="outline" size="lg" className="bg-transparent"><Link href="/careers">See open roles</Link></Button>
           </div>
         </div>

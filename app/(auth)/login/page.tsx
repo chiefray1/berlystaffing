@@ -48,9 +48,10 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ e
         <p className="mt-6 text-sm text-[#667472]">
           Need an account? <Link href="/register" className="font-medium text-[#2f5d57] hover:underline">Create one</Link>
         </p>
-        <div className="mt-6 flex gap-3">
+        <div className="mt-6 flex flex-wrap gap-3">
           <Button asChild variant="outline"><Link href="/">Back to home</Link></Button>
-          <Button asChild variant="ghost"><Link href="/dashboard">Open dashboard (demo)</Link></Button>
+          <Button asChild variant="ghost"><Link href="/admin">Admin Console</Link></Button>
+          {!configured && <Button asChild variant="ghost"><Link href="/dashboard">Open dashboard (demo)</Link></Button>}
         </div>
       </div>
     </div>

@@ -31,6 +31,7 @@ export const TABLE_BY_COLLECTION: Record<string, string> = {
   communications: "communications",
   staffing_requests: "staffing_requests",
   client_registrations: "client_registrations",
+  staff_registrations: "staff_registrations",
   recruitment: "job_applications",
   job_applications: "job_applications",
   contact_enquiries: "contact_enquiries",
@@ -147,6 +148,15 @@ export const COLUMNS: Record<string, string[]> = {
     "declaration_name", "declaration_date", "declaration_accepted", "sop_agreed", "sop_reference",
     "status", "assigned_to", "notes", "created_at", "updated_at",
   ],
+  staff_registrations: [
+    "id", "organization_id", "reference", "title", "full_name", "phone", "alternate_phone",
+    "email", "address", "city", "state_of_residence", "state_of_origin", "staff_categories",
+    "other_staff_category", "work_arrangement", "preferred_location", "availability",
+    "expected_salary", "years_experience", "skills", "experience_summary", "qualifications",
+    "referee_name", "referee_phone", "referee_relationship", "declaration_name",
+    "declaration_date", "declaration_accepted", "status", "candidate_id", "assigned_to",
+    "notes", "created_at", "updated_at",
+  ],
   job_applications: [
     "id", "organization_id", "job_position_id", "candidate_id", "reference", "full_name",
     "email", "phone", "address", "city", "state", "position", "cover_note",
@@ -155,7 +165,7 @@ export const COLUMNS: Record<string, string[]> = {
   ],
   contact_enquiries: [
     "id", "organization_id", "reference", "name", "email", "phone", "subject", "message",
-    "status", "assigned_to", "created_at", "updated_at",
+    "status", "assigned_to", "notes", "created_at", "updated_at",
   ],
   attendance_records: [
     "id", "organization_id", "employee_id", "employee_name", "work_date", "clock_in",
