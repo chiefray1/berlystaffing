@@ -96,6 +96,19 @@ export default async function StaffingRequestPage() {
               <a href={siteConfig.emailHref} className="mt-1 block break-words text-sm font-medium text-[#0c2a6c] hover:text-[#0c2a6c]">{siteConfig.email}</a>
               <Link href="/contact" className="mt-4 inline-flex text-sm text-[#556175] underline-offset-4 hover:underline">Or use the contact form</Link>
             </div>
+            <div className="surface p-6">
+              <h2 className="text-lg font-semibold text-[#0a1628]">New client registration</h2>
+              <p className="mt-2 text-sm leading-6 text-[#556175]">
+                Read our Client Standard Operating Procedure, tick the agreement box, and complete the
+                full Client Registration Form.
+              </p>
+              <Link
+                href="/clients/register"
+                className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-[#0c2a6c] underline-offset-4 hover:underline"
+              >
+                Client SOP &amp; registration form
+              </Link>
+            </div>
           </aside>
         </div>
       </section>

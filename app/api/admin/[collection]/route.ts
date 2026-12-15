@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 const ALLOWED = new Set([
   "job_positions", "job_categories", "candidates", "job_applications", "interviews", "interview_feedback",
-  "clients", "staffing_requests", "placements", "employees", "employee_documents", "employee_contracts",
+  "clients", "staffing_requests", "client_registrations", "placements", "employees", "employee_documents", "employee_contracts",
   "attendance_records", "leave_types", "leave_requests", "performance_reviews", "payroll_records",
   "employee_exits", "tasks", "notifications", "contact_enquiries", "departments", "communications",
   "onboarding_tasks", "candidate_documents",

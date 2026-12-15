@@ -163,6 +163,7 @@ export default function HomePage() {
           </div>
           <div className="flex flex-wrap gap-4">
             <Button asChild size="lg"><Link href="/contact">Contact Beryl</Link></Button>
+            <Button asChild variant="outline" size="lg" className="bg-transparent"><Link href="/clients/register">Client registration</Link></Button>
             <Button asChild variant="outline" size="lg" className="bg-transparent"><a href={siteConfig.phoneHref}>Call Beryl</a></Button>
           </div>
         </div>

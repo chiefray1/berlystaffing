@@ -1,0 +1,121 @@
+import { NextRequest, NextResponse } from "next/server";
+import { z } from "zod";
+import { createClientRegistration } from "@/lib/services/store";
+import {
+  COMMUNICATION_OPTIONS,
+  SCOPE_LABELS,
+  SERVICE_OPTIONS,
+  STAFF_CATEGORY_OPTIONS,
+  TITLE_OPTIONS,
+} from "@/lib/content/client-registration";
+
+export const dynamic = "force-dynamic";
+
+const schema = z
+  .object({
+    title: z.enum(TITLE_OPTIONS),
+    fullName: z.string().trim().min(2).max(150),
+    workAddress: z.string().trim().max(300).optional().default(""),
+    houseAddress: z.string().trim().max(300).optional().default(""),
+    stateOfOrigin: z.string().trim().max(100).optional().default(""),
+    lga: z.string().trim().max(100).optional().default(""),
+    phone: z.string().trim().min(7).max(40),
+    alternatePhone: z.string().trim().max(40).optional().default(""),
+    email: z.string().trim().email().max(200),
+    services: z.array(z.enum(SERVICE_OPTIONS)).min(1).max(SERVICE_OPTIONS.length),
+    staffCategories: z
+      .array(z.enum(STAFF_CATEGORY_OPTIONS))
+      .max(STAFF_CATEGORY_OPTIONS.length)
+      .optional()
+      .default([]),
+    otherStaffCategory: z.string().trim().max(200).optional().default(""),
+    houseType: z.string().trim().max(120).optional().default(""),
+    numberOfWards: z.number().int().min(0).max(50).optional(),
+    householdSize: z.number().int().min(0).max(500).optional(),
+    firstChildAge: z.string().trim().max(40).optional().default(""),
+    lastChildAge: z.string().trim().max(40).optional().default(""),
+    scopeOfJob: z
+      .array(z.string().trim().max(300))
+      .max(SCOPE_LABELS.length)
+      .optional()
+      .default([]),
+    preferredCommunication: z
+      .array(z.enum(COMMUNICATION_OPTIONS))
+      .min(1)
+      .max(COMMUNICATION_OPTIONS.length),
+    churchFellowship: z.enum(["Yes", "No", ""]).optional().default(""),
+    declarationName: z.string().trim().min(2).max(150),
+    sopAgreed: z.literal(true),
+    website: z.string().max(200).optional().default(""),
+  })
+  .refine(
+    (value) => value.staffCategories.length > 0 || value.otherStaffCategory.length > 0,
+    {
+      message: "Select at least one staff category or describe the staff required.",
+      path: ["staffCategories"],
+    },
+  );
+
+// Small best-effort throttle so the public registration route is not abused.
+const hits = new Map<string, { count: number; resetAt: number }>();
+function rateLimited(key: string) {
+  const now = Date.now();
+  const entry = hits.get(key);
+  if (!entry || entry.resetAt < now) {
+    hits.set(key, { count: 1, resetAt: now + 10 * 60_000 });
+    return false;
+  }
+  entry.count += 1;
+  return entry.count > 12;
+}
+
+export async function POST(req: NextRequest) {
+  const ip =
+    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    req.headers.get("x-real-ip") ||
+    "unknown";
+  if (rateLimited(ip)) {
+    return NextResponse.json(
+      { error: "Too many registration attempts. Please wait a few minutes and try again." },
+      { status: 429 },
+    );
+  }
+
+  try {
+    const body = await req.json().catch(() => null);
+    const parsed = schema.safeParse(body);
+    if (!parsed.success) {
+      const categoriesIssue = parsed.error.issues.some((issue) =>
+        issue.path.includes("staffCategories"),
+      );
+      return NextResponse.json(
+        {
+          error: categoriesIssue
+            ? "Please select at least one staff category or describe the staff you require."
+            : "Please check your details and try again. Ensure the SOP acknowledgement box is ticked.",
+        },
+        { status: 400 },
+      );
+    }
+
+    const data = parsed.data;
+    if (data.website.trim()) {
+      // Honeypot filled: silently accept without storing anything.
+      return NextResponse.json({ ok: true, reference: "" });
+    }
+
+    const { website: _website, ...registration } = data;
+    void _website;
+    const result = await createClientRegistration({
+      ...registration,
+      scopeOfJob: registration.scopeOfJob.map((item) => item.trim()).filter(Boolean),
+    });
+    return NextResponse.json({ ok: true, reference: result.reference }, { status: 201 });
+  } catch (error) {
+    console.error("client-registration error", error);
+    return NextResponse.json(
+      { error: "Unable to submit your registration right now. Please try again." },
+      { status: 500 },
+    );
+  }
+}

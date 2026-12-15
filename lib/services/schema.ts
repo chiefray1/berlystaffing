@@ -30,6 +30,7 @@ export const TABLE_BY_COLLECTION: Record<string, string> = {
   tasks: "tasks",
   communications: "communications",
   staffing_requests: "staffing_requests",
+  client_registrations: "client_registrations",
   recruitment: "job_applications",
   job_applications: "job_applications",
   contact_enquiries: "contact_enquiries",
@@ -138,6 +139,14 @@ export const COLUMNS: Record<string, string[]> = {
     "timeframe", "budget_range", "responsibilities", "details", "notes", "status",
     "assigned_to", "created_at", "updated_at",
   ],
+  client_registrations: [
+    "id", "organization_id", "reference", "title", "full_name", "work_address", "house_address",
+    "state_of_origin", "lga", "phone", "alternate_phone", "email", "services", "staff_categories",
+    "other_staff_category", "house_type", "number_of_wards", "household_size", "first_child_age",
+    "last_child_age", "scope_of_job", "preferred_communication", "church_fellowship",
+    "declaration_name", "declaration_date", "sop_agreed", "sop_reference", "status",
+    "assigned_to", "notes", "created_at", "updated_at",
+  ],
   job_applications: [
     "id", "organization_id", "job_position_id", "candidate_id", "reference", "full_name",
     "email", "phone", "address", "city", "state", "position", "cover_note",
@@ -236,15 +245,19 @@ export const COLUMNS: Record<string, string[]> = {
   user_roles: ["id", "user_id", "organization_id", "role", "created_at"],
 };
 
-export const ARRAY_COLUMNS = new Set(["skills", "tags"]);
+export const ARRAY_COLUMNS = new Set([
+  "skills", "tags", "services", "staff_categories", "preferred_communication",
+]);
 export const BOOLEAN_COLUMNS = new Set([
   "salary_public", "is_public", "is_active", "is_paid", "is_primary", "is_essential",
-  "email_applications", "email_interviews", "email_leave", "email_documents", "whatsapp_enabled", "allowed",
+  "email_applications", "email_interviews", "email_leave", "email_documents", "whatsapp_enabled",
+  "allowed", "sop_agreed",
 ]);
 export const NUMERIC_COLUMNS = new Set([
   "expected_salary", "salary", "salary_min", "salary_max", "gross_pay", "deductions",
   "net_pay", "overall_score", "quantity", "days", "vacancies", "rating", "allowances",
-  "score", "progress", "years_experience", "start_year", "end_year",
+  "score", "progress", "years_experience", "start_year", "end_year", "number_of_wards",
+  "household_size",
 ]);
 
 export function tableFor(collection: string) {

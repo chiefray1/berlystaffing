@@ -44,6 +44,9 @@ next-env.d.ts
 # local dev data store (form submissions before Supabase)
 .data/
 
+# source policy document (contains a sample client's personal details; kept local)
+/SOP.docx
+
 # local dev logs
 .next-dev.log
 .next-start.log

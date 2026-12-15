@@ -11,7 +11,34 @@ import { appendRecord, makeRef, readCollection, updateRecord, getRecord as local
 import { isSupabaseAdminConfigured } from "@/lib/supabase/admin";
 import { COLUMNS, camelRow, tableFor, toDbPayload, toSnake } from "./schema";
 import { isEmailConfigured, sendEmail, wrapEmailHtml } from "@/lib/integrations/email";
+import { CLIENT_SOP_REFERENCE } from "@/lib/content/client-sop";
+import { todayIso } from "@/lib/content/client-registration";
 import type { SupabaseClient } from "@supabase/supabase-js";
+
+export type ClientRegistrationInput = {
+  title: string;
+  fullName: string;
+  workAddress?: string;
+  houseAddress?: string;
+  stateOfOrigin?: string;
+  lga?: string;
+  phone: string;
+  alternatePhone?: string;
+  email: string;
+  services: string[];
+  staffCategories: string[];
+  otherStaffCategory?: string;
+  houseType?: string;
+  numberOfWards?: number;
+  householdSize?: number;
+  firstChildAge?: string;
+  lastChildAge?: string;
+  scopeOfJob: string[];
+  preferredCommunication: string[];
+  churchFellowship?: string;
+  declarationName: string;
+  sopAgreed: boolean;
+};
 
 export type StaffingRequestInput = {
   fullName: string; email: string; phone: string; location: string;
@@ -148,6 +175,123 @@ export async function createStaffingRequest(input: StaffingRequestInput) {
     applicantEmail: input.email,
   });
   return { reference, stored: "local" as const };
+}
+
+export async function createClientRegistration(input: ClientRegistrationInput) {
+  const reference = makeRef("BCR");
+  const declarationDate = todayIso();
+  const admin = await getAdmin();
+  if (admin) {
+    const orgId = await getOrgId(admin);
+    const { error } = await admin.from("client_registrations").insert({
+      organization_id: orgId,
+      reference,
+      title: input.title,
+      full_name: input.fullName,
+      work_address: input.workAddress || null,
+      house_address: input.houseAddress || null,
+      state_of_origin: input.stateOfOrigin || null,
+      lga: input.lga || null,
+      phone: input.phone,
+      alternate_phone: input.alternatePhone || null,
+      email: input.email,
+      services: input.services,
+      staff_categories: input.staffCategories,
+      other_staff_category: input.otherStaffCategory || null,
+      house_type: input.houseType || null,
+      number_of_wards: input.numberOfWards ?? null,
+      household_size: input.householdSize ?? null,
+      first_child_age: input.firstChildAge || null,
+      last_child_age: input.lastChildAge || null,
+      scope_of_job: input.scopeOfJob,
+      preferred_communication: input.preferredCommunication,
+      church_fellowship: input.churchFellowship || null,
+      declaration_name: input.declarationName,
+      declaration_date: declarationDate,
+      sop_agreed: input.sopAgreed,
+      sop_reference: CLIENT_SOP_REFERENCE,
+      status: "submitted",
+    });
+    if (error) throw new Error(error.message);
+    await notifyStaff(admin, orgId, {
+      title: "New client registration",
+      message: `${input.title} ${input.fullName} submitted the Client Registration Form (${reference}).`,
+      type: "client_registration",
+      link: "/dashboard/client-registrations",
+    });
+    await notifyClientRegistration(input, reference);
+    return { reference, stored: "supabase" as const };
+  }
+
+  await appendRecord("client_registrations", {
+    id: crypto.randomUUID(),
+    reference,
+    kind: "client_registration",
+    status: "submitted",
+    title: input.title,
+    fullName: input.fullName,
+    workAddress: input.workAddress || "",
+    houseAddress: input.houseAddress || "",
+    stateOfOrigin: input.stateOfOrigin || "",
+    lga: input.lga || "",
+    phone: input.phone,
+    alternatePhone: input.alternatePhone || "",
+    email: input.email,
+    services: input.services,
+    staffCategories: input.staffCategories,
+    otherStaffCategory: input.otherStaffCategory || "",
+    houseType: input.houseType || "",
+    numberOfWards: input.numberOfWards ?? null,
+    householdSize: input.householdSize ?? null,
+    firstChildAge: input.firstChildAge || "",
+    lastChildAge: input.lastChildAge || "",
+    scopeOfJob: input.scopeOfJob,
+    preferredCommunication: input.preferredCommunication,
+    churchFellowship: input.churchFellowship || "",
+    declarationName: input.declarationName,
+    declarationDate,
+    sopAgreed: input.sopAgreed,
+    sopReference: CLIENT_SOP_REFERENCE,
+    createdAt: now(),
+    updatedAt: now(),
+  });
+  await notifyClientRegistration(input, reference);
+  return { reference, stored: "local" as const };
+}
+
+function escapeHtml(value: string) {
+  return value.replace(/[&<>"']/g, (ch) => {
+    const map: Record<string, string> = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    };
+    return map[ch] ?? ch;
+  });
+}
+
+async function notifyClientRegistration(input: ClientRegistrationInput, reference: string) {
+  const esc = escapeHtml;
+  const services = input.services.map(esc).join(", ");
+  const categories = [...input.staffCategories, input.otherStaffCategory || ""]
+    .map((item) => item.trim())
+    .filter(Boolean)
+    .map(esc)
+    .join(", ");
+  const scope = input.scopeOfJob
+    .map((item, index) => `${index + 1}. ${esc(item)}`)
+    .join("<br/>");
+  await notifySubmission({
+    staffSubject: `New client registration ${reference}`,
+    staffTitle: "New client registration",
+    staffBody: `<p><strong>${esc(input.title)} ${esc(input.fullName)}</strong> submitted the Client Registration Form.</p><p>Reference: ${reference}<br/>Phone: ${esc(input.phone)}${input.alternatePhone ? ` / ${esc(input.alternatePhone)}` : ""}<br/>Email: ${esc(input.email)}</p><p><strong>Service(s):</strong> ${services}<br/><strong>Staff required:</strong> ${categories || "—"}<br/><strong>Preferred communication:</strong> ${input.preferredCommunication.map(esc).join(", ")}</p>${scope ? `<p><strong>Scope of job:</strong><br/>${scope}</p>` : ""}<p>SOP acknowledged (${CLIENT_SOP_REFERENCE}).</p>`,
+    ackSubject: `We received your client registration (${reference})`,
+    ackTitle: "Your client registration is with Beryl",
+    ackBody: `<p>Dear ${esc(input.title)} ${esc(input.fullName)},</p><p>Thank you for registering with Beryl Technology Ltd. We have received your Client Registration Form and your acknowledgement of the Client Standard Operating Procedure (${CLIENT_SOP_REFERENCE}).</p><p>Your reference is <strong>${reference}</strong>. A coordinator will review your requirements and contact you using the details you provided.</p><p>Warm regards,<br/>Beryl Technology Ltd.</p>`,
+    applicantEmail: input.email,
+  });
 }
 
 export async function createJobApplication(input: JobApplicationInput) {
