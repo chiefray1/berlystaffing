@@ -46,7 +46,6 @@ type FormFields = {
   firstChildAge: string;
   lastChildAge: string;
   churchFellowship: string;
-  declarationName: string;
 };
 
 const emptyForm: FormFields = {
@@ -66,7 +65,6 @@ const emptyForm: FormFields = {
   firstChildAge: "",
   lastChildAge: "",
   churchFellowship: "",
-  declarationName: "",
 };
 
 function formatLongDate(iso: string) {
@@ -176,12 +174,14 @@ export function ClientRegistrationFlow({ today }: { today: string }) {
     Array<string>(SCOPE_LABELS.length).fill(""),
   );
   const [form, setForm] = useState<FormFields>(emptyForm);
+  const [declarationAccepted, setDeclarationAccepted] = useState(false);
   const [honeypot, setHoneypot] = useState("");
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [reference, setReference] = useState("");
   const flowRef = useRef<HTMLDivElement>(null);
   const didMount = useRef(false);
+  const declarationName = [form.title, form.fullName.trim()].filter(Boolean).join(" ");
 
   // Scroll to the top of the flow after the new step has rendered, keeping the
   // progress indicator clear of the sticky site header.
@@ -233,7 +233,7 @@ export function ClientRegistrationFlow({ today }: { today: string }) {
       missing.push("categories of staff required");
     }
     if (preferredCommunication.length === 0) missing.push("preferred communication method");
-    if (!form.declarationName.trim()) missing.push("your name in the declaration");
+    if (!declarationAccepted) missing.push("declaration acknowledgement");
     if (missing.length > 0) {
       setError(`Please complete: ${missing.join(", ")}.`);
       return;
@@ -252,6 +252,7 @@ export function ClientRegistrationFlow({ today }: { today: string }) {
           staffCategories,
           preferredCommunication,
           scopeOfJob: scopeOfJob.map((item) => item.trim()).filter(Boolean),
+          declarationAccepted: true,
           sopAgreed: true,
           website: honeypot,
         }),
@@ -690,24 +691,47 @@ export function ClientRegistrationFlow({ today }: { today: string }) {
                 </p>
                 <div className="mt-4 rounded-md border border-[#d8dfe7] bg-[#e7effc] p-4 text-sm leading-7 text-[#556175]">
                   I,{" "}
-                  <span className="font-semibold text-[#0a1628]">
-                    {form.declarationName.trim() || "________________"}
+                  <span
+                    aria-live="polite"
+                    className={cn(
+                      "inline font-semibold",
+                      declarationAccepted && declarationName
+                        ? "font-display text-base text-[#0a1628]"
+                        : "tracking-tight text-[#8a9592]",
+                    )}
+                  >
+                    {declarationAccepted && declarationName ? declarationName : "________________"}
                   </span>
                   , declare that the information provided is accurate and true. I accept full
                   responsibility for any false information according to Nigerian law.
                 </div>
+                <label
+                  htmlFor="declarationAccepted"
+                  className={cn(
+                    "mt-4 flex cursor-pointer items-start gap-3 rounded-md border p-4 transition-colors",
+                    declarationAccepted
+                      ? "border-[#0c2a6c] bg-[#e7effb]"
+                      : "border-[#d8dfe7] bg-[#fdfeff] hover:border-[#5273b5]",
+                  )}
+                >
+                  <input
+                    id="declarationAccepted"
+                    name="declarationAccepted"
+                    type="checkbox"
+                    checked={declarationAccepted}
+                    onChange={(e) => {
+                      setDeclarationAccepted(e.target.checked);
+                      setError("");
+                    }}
+                    required
+                    className="mt-1 h-5 w-5 flex-none accent-[#0c2a6c]"
+                  />
+                  <span className="text-sm leading-7 text-[#0a1628]">
+                    I sign and agree to this declaration, and confirm that the information provided is
+                    accurate and true.
+                  </span>
+                </label>
                 <div className="mt-4 grid gap-5 sm:grid-cols-2">
-                  <Field label="Full name (electronic signature)" htmlFor="declarationName" required>
-                    <Input
-                      id="declarationName"
-                      value={form.declarationName}
-                      onChange={(e) => setField("declarationName", e.target.value)}
-                      placeholder="Type your full name"
-                      autoComplete="name"
-                      maxLength={150}
-                      required
-                    />
-                  </Field>
                   <Field label="Date" htmlFor="declarationDate">
                     <Input
                       id="declarationDate"

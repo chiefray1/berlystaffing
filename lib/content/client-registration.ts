@@ -65,6 +65,6 @@ export type ClientRegistrationPayload = {
   scopeOfJob: string[];
   preferredCommunication: (typeof COMMUNICATION_OPTIONS)[number][];
   churchFellowship: "Yes" | "No" | "";
-  declarationName: string;
+  declarationAccepted: true;
   sopAgreed: true;
 };

@@ -144,8 +144,8 @@ export const COLUMNS: Record<string, string[]> = {
     "state_of_origin", "lga", "phone", "alternate_phone", "email", "services", "staff_categories",
     "other_staff_category", "house_type", "number_of_wards", "household_size", "first_child_age",
     "last_child_age", "scope_of_job", "preferred_communication", "church_fellowship",
-    "declaration_name", "declaration_date", "sop_agreed", "sop_reference", "status",
-    "assigned_to", "notes", "created_at", "updated_at",
+    "declaration_name", "declaration_date", "declaration_accepted", "sop_agreed", "sop_reference",
+    "status", "assigned_to", "notes", "created_at", "updated_at",
   ],
   job_applications: [
     "id", "organization_id", "job_position_id", "candidate_id", "reference", "full_name",
@@ -251,7 +251,7 @@ export const ARRAY_COLUMNS = new Set([
 export const BOOLEAN_COLUMNS = new Set([
   "salary_public", "is_public", "is_active", "is_paid", "is_primary", "is_essential",
   "email_applications", "email_interviews", "email_leave", "email_documents", "whatsapp_enabled",
-  "allowed", "sop_agreed",
+  "allowed", "sop_agreed", "declaration_accepted",
 ]);
 export const NUMERIC_COLUMNS = new Set([
   "expected_salary", "salary", "salary_min", "salary_max", "gross_pay", "deductions",

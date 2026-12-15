@@ -44,7 +44,8 @@ const schema = z
       .min(1)
       .max(COMMUNICATION_OPTIONS.length),
     churchFellowship: z.enum(["Yes", "No", ""]).optional().default(""),
-    declarationName: z.string().trim().min(2).max(150),
+    declarationAccepted: z.literal(true),
+    declarationName: z.string().trim().max(150).optional().default(""),
     sopAgreed: z.literal(true),
     website: z.string().max(200).optional().default(""),
   })
@@ -88,14 +89,23 @@ export async function POST(req: NextRequest) {
       const categoriesIssue = parsed.error.issues.some((issue) =>
         issue.path.includes("staffCategories"),
       );
-      return NextResponse.json(
-        {
-          error: categoriesIssue
-            ? "Please select at least one staff category or describe the staff you require."
-            : "Please check your details and try again. Ensure the SOP acknowledgement box is ticked.",
-        },
-        { status: 400 },
+      const declarationIssue = parsed.error.issues.some((issue) =>
+        issue.path.includes("declarationAccepted"),
       );
+      const sopIssue = parsed.error.issues.some((issue) =>
+        issue.path.includes("sopAgreed"),
+      );
+      let message = "Please check your details and try again.";
+      if (categoriesIssue) {
+        message = "Please select at least one staff category or describe the staff you require.";
+      } else if (declarationIssue && sopIssue) {
+        message = "Please tick the SOP acknowledgement and declaration boxes before submitting.";
+      } else if (declarationIssue) {
+        message = "Please tick the declaration box before submitting your registration.";
+      } else if (sopIssue) {
+        message = "Please read and agree to the Client SOP before submitting your registration.";
+      }
+      return NextResponse.json({ error: message }, { status: 400 });
     }
 
     const data = parsed.data;

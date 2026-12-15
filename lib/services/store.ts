@@ -36,7 +36,8 @@ export type ClientRegistrationInput = {
   scopeOfJob: string[];
   preferredCommunication: string[];
   churchFellowship?: string;
-  declarationName: string;
+  declarationName?: string;
+  declarationAccepted: boolean;
   sopAgreed: boolean;
 };
 
@@ -180,6 +181,8 @@ export async function createStaffingRequest(input: StaffingRequestInput) {
 export async function createClientRegistration(input: ClientRegistrationInput) {
   const reference = makeRef("BCR");
   const declarationDate = todayIso();
+  const declarationName =
+    input.declarationName?.trim() || `${input.title} ${input.fullName}`.trim();
   const admin = await getAdmin();
   if (admin) {
     const orgId = await getOrgId(admin);
@@ -206,8 +209,9 @@ export async function createClientRegistration(input: ClientRegistrationInput) {
       scope_of_job: input.scopeOfJob,
       preferred_communication: input.preferredCommunication,
       church_fellowship: input.churchFellowship || null,
-      declaration_name: input.declarationName,
+      declaration_name: declarationName,
       declaration_date: declarationDate,
+      declaration_accepted: input.declarationAccepted,
       sop_agreed: input.sopAgreed,
       sop_reference: CLIENT_SOP_REFERENCE,
       status: "submitted",
@@ -248,8 +252,9 @@ export async function createClientRegistration(input: ClientRegistrationInput) {
     scopeOfJob: input.scopeOfJob,
     preferredCommunication: input.preferredCommunication,
     churchFellowship: input.churchFellowship || "",
-    declarationName: input.declarationName,
+    declarationName,
     declarationDate,
+    declarationAccepted: input.declarationAccepted,
     sopAgreed: input.sopAgreed,
     sopReference: CLIENT_SOP_REFERENCE,
     createdAt: now(),
@@ -274,6 +279,8 @@ function escapeHtml(value: string) {
 
 async function notifyClientRegistration(input: ClientRegistrationInput, reference: string) {
   const esc = escapeHtml;
+  const declarationName =
+    input.declarationName?.trim() || `${input.title} ${input.fullName}`.trim();
   const services = input.services.map(esc).join(", ");
   const categories = [...input.staffCategories, input.otherStaffCategory || ""]
     .map((item) => item.trim())
@@ -286,10 +293,10 @@ async function notifyClientRegistration(input: ClientRegistrationInput, referenc
   await notifySubmission({
     staffSubject: `New client registration ${reference}`,
     staffTitle: "New client registration",
-    staffBody: `<p><strong>${esc(input.title)} ${esc(input.fullName)}</strong> submitted the Client Registration Form.</p><p>Reference: ${reference}<br/>Phone: ${esc(input.phone)}${input.alternatePhone ? ` / ${esc(input.alternatePhone)}` : ""}<br/>Email: ${esc(input.email)}</p><p><strong>Service(s):</strong> ${services}<br/><strong>Staff required:</strong> ${categories || "—"}<br/><strong>Preferred communication:</strong> ${input.preferredCommunication.map(esc).join(", ")}</p>${scope ? `<p><strong>Scope of job:</strong><br/>${scope}</p>` : ""}<p>SOP acknowledged (${CLIENT_SOP_REFERENCE}).</p>`,
+    staffBody: `<p><strong>${esc(input.title)} ${esc(input.fullName)}</strong> submitted the Client Registration Form.</p><p>Reference: ${reference}<br/>Phone: ${esc(input.phone)}${input.alternatePhone ? ` / ${esc(input.alternatePhone)}` : ""}<br/>Email: ${esc(input.email)}</p><p><strong>Service(s):</strong> ${services}<br/><strong>Staff required:</strong> ${categories || "—"}<br/><strong>Preferred communication:</strong> ${input.preferredCommunication.map(esc).join(", ")}</p>${scope ? `<p><strong>Scope of job:</strong><br/>${scope}</p>` : ""}<p>Declaration signed as ${esc(declarationName)}; SOP acknowledged (${CLIENT_SOP_REFERENCE}).</p>`,
     ackSubject: `We received your client registration (${reference})`,
     ackTitle: "Your client registration is with Beryl",
-    ackBody: `<p>Dear ${esc(input.title)} ${esc(input.fullName)},</p><p>Thank you for registering with Beryl Technology Ltd. We have received your Client Registration Form and your acknowledgement of the Client Standard Operating Procedure (${CLIENT_SOP_REFERENCE}).</p><p>Your reference is <strong>${reference}</strong>. A coordinator will review your requirements and contact you using the details you provided.</p><p>Warm regards,<br/>Beryl Technology Ltd.</p>`,
+    ackBody: `<p>Dear ${esc(input.title)} ${esc(input.fullName)},</p><p>Thank you for registering with Beryl Technology Ltd. We have received your Client Registration Form, including your signed declaration and your acknowledgement of the Client Standard Operating Procedure (${CLIENT_SOP_REFERENCE}).</p><p>Your reference is <strong>${reference}</strong>. A coordinator will review your requirements and contact you using the details you provided.</p><p>Warm regards,<br/>Beryl Technology Ltd.</p>`,
     applicantEmail: input.email,
   });
 }

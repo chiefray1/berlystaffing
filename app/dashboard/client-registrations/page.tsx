@@ -34,6 +34,12 @@ function list(row: Row, snake: string, camel?: string) {
   return Array.isArray(value) ? value.map(String).filter(Boolean) : [];
 }
 
+function flag(row: Row, snake: string) {
+  const camelKey = snake.replace(/_([a-z0-9])/g, (_, c: string) => c.toUpperCase());
+  const value = row[snake] ?? row[camelKey];
+  return value === true || value === "true";
+}
+
 function staffNeeded(row: Row) {
   return [...list(row, "staff_categories"), text(row, "other_staff_category")].filter(Boolean);
 }
@@ -333,8 +339,9 @@ export default function ClientRegistrationsPage() {
                   that the information provided is accurate and true. I accept full responsibility for any false
                   information according to Nigerian law.
                   <div className="mt-2 text-xs text-[#7a8683]">
-                    Declaration date: {text(selected, "declaration_date") || "—"} · SOP agreed:{" "}
-                    {selected.sop_agreed === false ? "No" : "Yes"}
+                    Declaration date: {text(selected, "declaration_date") || "—"} · Declaration signed:{" "}
+                    {flag(selected, "declaration_accepted") ? "Yes" : "No"} · SOP agreed:{" "}
+                    {flag(selected, "sop_agreed") ? "Yes" : "No"}
                   </div>
                 </div>
               </section>
