@@ -35,6 +35,8 @@ export const TABLE_BY_COLLECTION: Record<string, string> = {
   recruitment: "job_applications",
   job_applications: "job_applications",
   contact_enquiries: "contact_enquiries",
+  document_library: "document_library",
+  document_dispatches: "document_dispatches",
   audit_logs: "audit_logs",
   activities: "activities",
   candidates_documents: "candidate_documents",
@@ -167,6 +169,16 @@ export const COLUMNS: Record<string, string[]> = {
     "id", "organization_id", "reference", "name", "email", "phone", "subject", "message",
     "status", "assigned_to", "notes", "created_at", "updated_at",
   ],
+  document_library: [
+    "id", "organization_id", "audience", "name", "description", "file_name", "storage_bucket",
+    "storage_path", "mime_type", "size_bytes", "is_active", "created_at", "updated_at",
+  ],
+  document_dispatches: [
+    "id", "organization_id", "reference", "audience", "engagement_type", "recipient_name",
+    "recipient_email", "recipient_phone", "subject", "message", "letter_body", "documents",
+    "channels", "channel_results", "status", "access_token", "expires_at", "sent_at",
+    "related_type", "related_id", "created_by", "created_at", "updated_at",
+  ],
   attendance_records: [
     "id", "organization_id", "employee_id", "employee_name", "work_date", "clock_in",
     "clock_out", "status", "notes", "created_at", "updated_at",
@@ -267,7 +279,7 @@ export const NUMERIC_COLUMNS = new Set([
   "expected_salary", "salary", "salary_min", "salary_max", "gross_pay", "deductions",
   "net_pay", "overall_score", "quantity", "days", "vacancies", "rating", "allowances",
   "score", "progress", "years_experience", "start_year", "end_year", "number_of_wards",
-  "household_size",
+  "household_size", "size_bytes",
 ]);
 
 export function tableFor(collection: string) {

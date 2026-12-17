@@ -28,6 +28,7 @@ export function AdminCollectionPage({
   defaultValues,
   statusOptions,
   columns,
+  actions,
 }: {
   title: string;
   description?: string;
@@ -36,6 +37,7 @@ export function AdminCollectionPage({
   defaultValues?: Record<string, unknown>;
   statusOptions?: { value: string; label: string }[];
   columns: { key: string; label: string; render?: (v: unknown, row: AnyRecord) => React.ReactNode }[];
+  actions?: React.ReactNode;
 }) {
   const [items, setItems] = useState<AnyRecord[]>([]);
   const [loading, setLoading] = useState(true);
@@ -124,7 +126,12 @@ export function AdminCollectionPage({
     <DashboardShell
       title={title}
       description={description}
-      actions={<Button onClick={startCreate}><Plus className="h-4 w-4" /> Add new</Button>}
+      actions={
+        <div className="flex flex-wrap items-center gap-2">
+          {actions}
+          <Button onClick={startCreate}><Plus className="h-4 w-4" /> Add new</Button>
+        </div>
+      }
     >
       <div className="space-y-5">
         <div className="flex flex-col gap-3 rounded-2xl border border-[#e6e0d8] bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
@@ -220,10 +227,10 @@ export function AdminCollectionPage({
 export function StatusPill({ value }: { value: unknown }) {
   const v = String(value || "").toLowerCase();
   const tone =
-    ["hired", "active", "approved", "completed", "signed", "resolved", "active_placement", "placement_confirmed", "placed", "responded"].includes(v) ? "bg-[#e7f2ec] text-[#356a56]" :
-    ["rejected", "withdrawn", "cancelled", "failed", "overdue", "expired", "terminated", "declined"].includes(v) ? "bg-[#f9ecec] text-[#a44f4f]" :
-    ["pending", "new_application", "submitted", "draft", "review", "screening", "under_review", "in_progress", "onboarding", "new"].includes(v) ? "bg-[#f5efe3] text-[#8a6530]" :
-    ["shortlisted", "interview_scheduled", "interview_completed", "selected", "sent", "scheduled", "contacted"].includes(v) ? "bg-[#eaf0f6] text-[#4f6d8a]" :
+    ["hired", "active", "approved", "completed", "signed", "resolved", "active_placement", "placement_confirmed", "placed", "responded", "sent"].includes(v) ? "bg-[#e7f2ec] text-[#356a56]" :
+    ["rejected", "withdrawn", "cancelled", "failed", "overdue", "expired", "terminated", "declined", "expired_link"].includes(v) ? "bg-[#f9ecec] text-[#a44f4f]" :
+    ["pending", "new_application", "submitted", "draft", "review", "screening", "under_review", "in_progress", "onboarding", "new", "ready", "partial", "queued"].includes(v) ? "bg-[#f5efe3] text-[#8a6530]" :
+    ["shortlisted", "interview_scheduled", "interview_completed", "selected", "scheduled", "contacted"].includes(v) ? "bg-[#eaf0f6] text-[#4f6d8a]" :
     "bg-[#f1eeea] text-[#5f6d6a]";
   const label = String(value || "—").replace(/_/g, " ");
   return <span className={`inline-flex rounded-full px-2.5 py-1 text-[11px] font-semibold capitalize ${tone}`}>{label}</span>;

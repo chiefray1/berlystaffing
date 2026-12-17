@@ -1,4 +1,6 @@
 "use client";
+import Link from "next/link";
+import { Send } from "lucide-react";
 import { AdminCollectionPage, StatusPill } from "@/components/dashboard/admin-collection-page";
 export default function Page() {
   return (
@@ -6,6 +8,14 @@ export default function Page() {
       title="Clients"
       description="Manage household and corporate client relationships, contacts, and account status."
       collection="clients"
+      actions={
+        <Link
+          href="/dashboard/deployment-letters?audience=client"
+          className="inline-flex items-center gap-2 rounded-full border border-[#d6d0c8] bg-white px-4 py-2 text-sm font-medium text-[#3f5f59] hover:bg-[#f8f6f2]"
+        >
+          <Send className="h-4 w-4" /> Send engagement pack
+        </Link>
+      }
       defaultValues={{ status: "new_enquiry", clientType: "household" }}
       statusOptions={[{value:"new_enquiry",label:"New enquiry"},{value:"contacted",label:"Contacted"},{value:"active",label:"Active client"},{value:"inactive",label:"Inactive"}]}
       columns={[

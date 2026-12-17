@@ -17,6 +17,7 @@ import {
   FileSignature,
   FileStack,
   FileText,
+  FolderOpen,
   Globe,
   GraduationCap,
   Inbox,
@@ -24,6 +25,7 @@ import {
   MapPin,
   MessageSquare,
   ScrollText,
+  Send,
   Settings,
   Shield,
   Star,
@@ -71,6 +73,8 @@ const moduleGroups: { label: string; blurb: string; modules: ModuleItem[] }[] = 
       { title: "Staffing Requests", href: "/dashboard/staffing-requests", description: "Track client requests from enquiry through candidate search to placement.", icon: FileText },
       { title: "Clients", href: "/dashboard/clients", description: "Manage household and corporate client accounts and contacts.", icon: Building2 },
       { title: "Deployments", href: "/dashboard/deployments", description: "Monitor active placements and deployments across client sites.", icon: MapPin },
+      { title: "Deployment Letters", href: "/dashboard/deployment-letters", description: "Send deployment letters and engagement packs with related documents via email, WhatsApp and SMS.", icon: Send },
+      { title: "Document Library", href: "/dashboard/document-library", description: "Manage the private client and staff document packs attached to dispatches.", icon: FolderOpen },
     ],
   },
   {
@@ -234,6 +238,12 @@ export default async function AdminPage() {
                 Staff registrations <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
+                href="/dashboard/deployment-letters"
+                className="inline-flex items-center gap-2 rounded-full bg-[#2f5d57] px-4 py-2 text-sm font-medium text-white hover:bg-[#254b46]"
+              >
+                Deployment letters <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
                 href="/dashboard/contact-enquiries"
                 className="inline-flex items-center gap-2 rounded-full border border-[#d6d0c8] bg-white px-4 py-2 text-sm font-medium text-[#3f5f59] hover:bg-[#f8f6f2]"
               >
@@ -268,6 +278,7 @@ export default async function AdminPage() {
             <Kpi label="New client registrations" value={stats ? (t.newClientRegistrations ?? 0) : "—"} hint={`${t.clientRegistrations ?? 0} total client registrations`} href="/dashboard/client-registrations" tone="attention" />
             <Kpi label="New staff registrations" value={stats ? (t.newStaffRegistrations ?? 0) : "—"} hint={`${t.staffRegistrations ?? 0} total staff registrations`} href="/dashboard/staff-registrations" tone="attention" />
             <Kpi label="New contact enquiries" value={stats ? (t.newEnquiries ?? 0) : "—"} hint={`${t.enquiries ?? 0} total enquiries`} href="/dashboard/contact-enquiries" tone="attention" />
+            <Kpi label="Deployment letters sent" value={stats ? (t.deploymentLettersSent ?? 0) : "—"} hint={`${t.deploymentLetters ?? 0} total packs · ${t.deploymentLettersPending ?? 0} draft/ready`} href="/dashboard/deployment-letters" tone="good" />
             <Kpi label="Unread notifications" value={stats ? (t.notificationsUnread ?? 0) : "—"} hint="Across all activity types" href="/dashboard/notifications" tone="attention" />
             <Kpi label="New applications" value={stats ? (t.newApplications ?? 0) : "—"} hint={`${t.applications ?? 0} applications total`} href="/dashboard/recruitment" />
             <Kpi label="Candidates" value={stats ? (t.candidates ?? 0) : "—"} hint={`${t.shortlisted ?? 0} shortlisted applications`} href="/dashboard/candidates" />

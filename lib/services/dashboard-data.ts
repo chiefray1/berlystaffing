@@ -3,7 +3,7 @@ import { listRecords } from "./store";
 export type AnyRecord = Record<string, unknown>;
 
 export async function getDashboardStats() {
-  const [apps, candidates, requests, employees, clients, interviews, tasks, enquiries, placements, documents, payroll, leave, contracts, notifications, clientRegistrations, staffRegistrations] = await Promise.all([
+  const [apps, candidates, requests, employees, clients, interviews, tasks, enquiries, placements, documents, payroll, leave, contracts, notifications, clientRegistrations, staffRegistrations, dispatches] = await Promise.all([
     listRecords("job_applications"),
     listRecords("candidates"),
     listRecords("staffing_requests"),
@@ -20,6 +20,7 @@ export async function getDashboardStats() {
     listRecords("notifications"),
     listRecords("client_registrations"),
     listRecords("staff_registrations"),
+    listRecords("document_dispatches"),
   ]);
 
   const byStatus = (items: AnyRecord[], status: string) => items.filter((i) => String(i.status || "") === status).length;
@@ -73,12 +74,16 @@ export async function getDashboardStats() {
       staffRegistrations: staffRegistrations.length,
       newStaffRegistrations: byStatus(staffRegistrations, "submitted"),
       newEnquiries: byStatus(enquiries, "new"),
+      deploymentLetters: dispatches.length,
+      deploymentLettersSent: dispatches.filter((d) => ["sent", "partial"].includes(String(d.status || ""))).length,
+      deploymentLettersPending: dispatches.filter((d) => ["draft", "ready"].includes(String(d.status || ""))).length,
     },
     recentApplications: apps.slice(-8).reverse(),
     recentRequests: requests.slice(-6).reverse(),
     recentEnquiries: enquiries.slice(-6).reverse(),
     recentClientRegistrations: latest(clientRegistrations, 6),
     recentStaffRegistrations: latest(staffRegistrations, 6),
+    recentDispatches: latest(dispatches, 6),
     recentNotifications: notifications.slice(-6).reverse(),
     upcomingInterviews: interviews.filter((i) => String(i.status || "") === "scheduled").slice(0, 6),
     recentTasks: tasks.slice(-6).reverse(),

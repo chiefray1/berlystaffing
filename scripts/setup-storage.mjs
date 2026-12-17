@@ -22,6 +22,7 @@ const buckets = [
   { name: "cvs", public: false, limit: 10 * 1024 * 1024, types: ["application/pdf", "application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"] },
   { name: "employee-documents", public: false, limit: 10 * 1024 * 1024, types: ["application/pdf", "image/jpeg", "image/png", "application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"] },
   { name: "company-assets", public: true, limit: 5 * 1024 * 1024, types: ["image/jpeg", "image/png", "image/webp", "image/svg+xml"] },
+  { name: "company-documents", public: false, limit: 10 * 1024 * 1024, types: ["application/pdf", "application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "image/jpeg", "image/png"] },
 ];
 
 const { data: existing } = await admin.storage.listBuckets();

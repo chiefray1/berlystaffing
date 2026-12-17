@@ -5,12 +5,20 @@
  * platform keeps working in demo mode.
  */
 
+export type EmailAttachment = {
+  filename: string;
+  /** Base64-encoded file contents. */
+  content: string;
+  contentType?: string;
+};
+
 export type EmailMessage = {
   to: string | string[];
   subject: string;
   html?: string;
   text?: string;
   replyTo?: string;
+  attachments?: EmailAttachment[];
 };
 
 export function isEmailConfigured() {
@@ -37,6 +45,13 @@ export async function sendEmail(message: EmailMessage): Promise<{ ok: boolean; p
         html: message.html,
         text: message.text,
         reply_to: message.replyTo || process.env.EMAIL_REPLY_TO || undefined,
+        attachments: message.attachments?.length
+          ? message.attachments.map((attachment) => ({
+              filename: attachment.filename,
+              content: attachment.content,
+              ...(attachment.contentType ? { content_type: attachment.contentType } : {}),
+            }))
+          : undefined,
       }),
     });
 
