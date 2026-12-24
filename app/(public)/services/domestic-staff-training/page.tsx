@@ -5,6 +5,7 @@ import { Award, CheckCircle2, GraduationCap, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { clientsStatutoryFees } from "@/lib/content/client-sop";
 import {
+  estateTrainingProgramme,
   trainingPathways,
   trainingProgrammePillars,
   trainingSteps,
@@ -55,17 +56,16 @@ export default function DomesticStaffTrainingPage() {
               </Button>
             </div>
           </div>
-          <div className="relative overflow-hidden rounded-[24px] border border-[#d8dfe7]">
-            <div className="relative aspect-[4/4.2]">
-              <Image
-                src="/images/hero-home-staffing.jpg"
-                alt="Trained Beryl domestic staff at work in a home"
-                fill
-                className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                priority
-              />
-            </div>
+          <div className="relative mx-auto w-full max-w-[430px] overflow-hidden rounded-[24px] border border-[#d8dfe7] bg-white shadow-[0_1px_2px_rgba(10,22,40,0.04)]">
+            <Image
+              src="/images/posters/beryl-staff-academy-training.jpg"
+              alt="Beryl Domestic Staff Academy poster: group domestic staff training hosted in your estate, two-day intensive with certificate awarded."
+              width={719}
+              height={1080}
+              className="h-auto w-full"
+              sizes="(max-width: 1024px) 100vw, 40vw"
+              priority
+            />
           </div>
         </div>
       </section>
@@ -176,6 +176,44 @@ export default function DomesticStaffTrainingPage() {
                 </Link>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-pad border-t border-[#d8dfe7] bg-[#e7effb]">
+        <div className="container-shell grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+          <div>
+            <p className="section-kicker">Beryl Domestic Staff Academy</p>
+            <h2 className="section-title max-w-[600px]">{estateTrainingProgramme.title}</h2>
+            <p className="section-lead mt-5">{estateTrainingProgramme.summary}</p>
+            <dl className="mt-8 grid gap-4 sm:grid-cols-2">
+              {estateTrainingProgramme.details.map((detail) => (
+                <div key={detail.label} className="surface p-5">
+                  <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-[#556175]">
+                    {detail.label}
+                  </dt>
+                  <dd className="mt-2 text-[15px] leading-7 text-[#0a1628]">{detail.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button asChild>
+                <Link href="/contact">Host training in your estate</Link>
+              </Button>
+              <Button asChild variant="outline">
+                <Link href="/staff/register">Register as staff</Link>
+              </Button>
+            </div>
+          </div>
+          <div className="relative mx-auto w-full max-w-[400px] overflow-hidden rounded-[24px] border border-[#d8dfe7] bg-white shadow-[0_1px_2px_rgba(10,22,40,0.04)]">
+            <Image
+              src="/images/posters/beryl-staff-academy-training.jpg"
+              alt="Group domestic staff training hosted in your estate by Beryl Domestic Staff Academy."
+              width={719}
+              height={1080}
+              className="h-auto w-full"
+              sizes="(max-width: 1024px) 100vw, 36vw"
+            />
           </div>
         </div>
       </section>

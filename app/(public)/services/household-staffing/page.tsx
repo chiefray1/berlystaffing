@@ -7,10 +7,19 @@ import { CheckCircle2 } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Household Staffing",
-  description: "Beryl connects households with dependable people for home-focused support, including personal assistants, house supervisors, and domestic support pers",
+  description:
+    "Beryl connects households with trained, verified and certified domestic staff, including maids, nannies, cooks, chefs, butlers, gardeners, drivers, housekeepers, caregivers and home managers.",
 };
 
-const roles = ["Personal assistants","House supervisors","Domestic support personnel","Nannies and child-care support (as required)","Home cooks and kitchen support","Other household roles tailored to your needs"];
+const roles = [
+  "Maids and housekeepers",
+  "Nannies and child-care support",
+  "Cooks, chefs and kitchen support",
+  "Butlers, drivers and gardeners",
+  "Cleaners and home support staff (HSS)",
+  "Caregivers and home managers",
+  "Personal assistants and house supervisors",
+];
 const whoFor = [{"title":"Busy households","text":"Families and individuals who need reliable, trustworthy day-to-day support at home."},{"title":"Homes needing supervision","text":"Households looking for an experienced house supervisor to coordinate home operations."},{"title":"Private clients","text":"Clients who value discretion, professionalism, and a good personal fit."}];
 
 export default function Page() {
@@ -21,7 +30,11 @@ export default function Page() {
           <div>
             <p className="section-kicker">For homes</p>
             <h1 className="section-title max-w-[620px]">Support for the everyday.</h1>
-            <p className="section-lead mt-6">Beryl connects households with dependable people for home-focused support, including personal assistants, house supervisors, and domestic support personnel.</p>
+            <p className="section-lead mt-6">
+              Beryl connects households with trained, verified and certified domestic staff for
+              home-focused support &mdash; from housekeepers, maids and nannies to cooks, drivers,
+              gardeners and home managers.
+            </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild size="lg"><Link href="/staff/register">Register as staff</Link></Button>
               <Button asChild variant="outline" size="lg"><Link href="/staffing-request">Ask about home staffing</Link></Button>
@@ -65,6 +78,70 @@ export default function Page() {
               <p className="text-[15px] leading-7 text-[#556175]">Need something specific? Beryl can discuss role requirements and tailor the search to your needs.</p>
               <Button asChild className="mt-5"><Link href="/contact">Talk to Beryl</Link></Button>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-pad border-t border-[#d8dfe7] bg-white">
+        <div className="container-shell">
+          <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-end">
+            <div>
+              <p className="section-kicker">Beryl Domestic Services</p>
+              <h2 className="section-title max-w-[620px]">Help for every room, every routine.</h2>
+            </div>
+            <p className="section-lead lg:justify-self-end">
+              Carefully screened, professionally trained and reliably placed. Beryl Domestic
+              Services supports homes with staffing, cleaning, laundry and training.
+            </p>
+          </div>
+
+          <div className="mt-12 grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              {
+                src: "/images/posters/beryl-domestic-services-team.jpg",
+                alt: "Beryl Domestic Services team poster listing housekeepers, nannies, cooks, security, drivers and home managers.",
+                width: 900,
+                height: 1080,
+              },
+              {
+                src: "/images/posters/beryl-nanny-childcare.jpg",
+                alt: "Beryl nanny and child-care poster: carefully screened, professionally trained, trusted people.",
+                width: 900,
+                height: 1080,
+              },
+              {
+                src: "/images/posters/beryl-domestic-staff-poster.jpg",
+                alt: "Beryl Domestic Services poster: do you need a domestic staff? Maids, nannies, cooks, chefs, butlers, gardeners, housekeepers, cleaners, drivers and home managers.",
+                width: 720,
+                height: 1020,
+              },
+            ].map((poster) => (
+              <div
+                key={poster.src}
+                className="overflow-hidden rounded-[18px] border border-[#d8dfe7] bg-[#f9fbfe] shadow-[0_1px_2px_rgba(10,22,40,0.04)]"
+              >
+                <Image
+                  src={poster.src}
+                  alt={poster.alt}
+                  width={poster.width}
+                  height={poster.height}
+                  className="h-auto w-full"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                />
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button asChild>
+              <Link href="/services#cleaning">Cleaning &amp; fumigation</Link>
+            </Button>
+            <Button asChild variant="outline">
+              <Link href="/services#laundry">Laundry services</Link>
+            </Button>
+            <Button asChild variant="outline">
+              <Link href="/services/domestic-staff-training">Staff training in your estate</Link>
+            </Button>
           </div>
         </div>
       </section>

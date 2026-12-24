@@ -5,6 +5,7 @@ import {
   clientSopScopeNotes,
   clientSopServices,
   clientsStatutoryFees,
+  staffConversionPolicy,
   staffSalaryStructure,
 } from "@/lib/content/client-sop";
 import { trainingProgrammePillars } from "@/lib/content/domestic-staff-training";
@@ -265,13 +266,17 @@ export function ClientSopDocument() {
               <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#556175]">
                 Authorized Conversion Fee
               </p>
-              <p className="mt-1 font-display text-2xl text-[#0a1628]">₦250,000</p>
+              <p className="mt-1 font-display text-2xl text-[#0a1628]">
+                {staffConversionPolicy.authorizedFee}
+              </p>
             </div>
             <div className="rounded-lg border border-[#d8dfe7] bg-[#e7effc] p-4">
               <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#556175]">
                 Unauthorized Conversion Penalty
               </p>
-              <p className="mt-1 font-display text-2xl text-[#0a1628]">₦350,000</p>
+              <p className="mt-1 font-display text-2xl text-[#0a1628]">
+                {staffConversionPolicy.unauthorizedPenalty}
+              </p>
             </div>
           </div>
           <p>

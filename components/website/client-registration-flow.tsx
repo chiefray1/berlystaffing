@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ClientSopDocument } from "@/components/website/client-sop";
+import { UploadField, type UploadedFile } from "@/components/website/upload-field";
 import { CLIENT_SOP_REFERENCE } from "@/lib/content/client-sop";
 import {
   COMMUNICATION_OPTIONS,
@@ -34,6 +35,7 @@ type FormFields = {
   fullName: string;
   workAddress: string;
   houseAddress: string;
+  nin: string;
   stateOfOrigin: string;
   lga: string;
   phone: string;
@@ -53,6 +55,7 @@ const emptyForm: FormFields = {
   fullName: "",
   workAddress: "",
   houseAddress: "",
+  nin: "",
   stateOfOrigin: "",
   lga: "",
   phone: "",
@@ -174,6 +177,7 @@ export function ClientRegistrationFlow({ today }: { today: string }) {
     Array<string>(SCOPE_LABELS.length).fill(""),
   );
   const [form, setForm] = useState<FormFields>(emptyForm);
+  const [passport, setPassport] = useState<UploadedFile | null>(null);
   const [declarationAccepted, setDeclarationAccepted] = useState(false);
   const [honeypot, setHoneypot] = useState("");
   const [error, setError] = useState("");
@@ -228,6 +232,11 @@ export function ClientRegistrationFlow({ today }: { today: string }) {
     }
 
     const missing: string[] = [];
+    const ninDigits = form.nin.replace(/\D/g, "");
+    if (!form.workAddress.trim()) missing.push("office/work address");
+    if (!form.houseAddress.trim()) missing.push("house address");
+    if (!ninDigits) missing.push("National Identification Number (NIN)");
+    if (!passport) missing.push("passport photograph");
     if (services.length === 0) missing.push("type of service required");
     if (staffCategories.length === 0 && !form.otherStaffCategory.trim()) {
       missing.push("categories of staff required");
@@ -238,6 +247,10 @@ export function ClientRegistrationFlow({ today }: { today: string }) {
       setError(`Please complete: ${missing.join(", ")}.`);
       return;
     }
+    if (ninDigits.length !== 11) {
+      setError("Please enter a valid 11-digit National Identification Number (NIN).");
+      return;
+    }
 
     setSubmitting(true);
     try {
@@ -246,6 +259,8 @@ export function ClientRegistrationFlow({ today }: { today: string }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...form,
+          nin: ninDigits,
+          passportUrl: passport?.url || "",
           numberOfWards: form.numberOfWards === "" ? undefined : Number(form.numberOfWards),
           householdSize: form.householdSize === "" ? undefined : Number(form.householdSize),
           services,
@@ -414,17 +429,29 @@ export function ClientRegistrationFlow({ today }: { today: string }) {
                       required
                     />
                   </Field>
-                  <Field label="Work place address" htmlFor="workAddress" className="sm:col-span-2">
+                  <Field
+                    label="Office / work address"
+                    htmlFor="workAddress"
+                    required
+                    className="sm:col-span-2"
+                  >
                     <Input
                       id="workAddress"
                       value={form.workAddress}
                       onChange={(e) => setField("workAddress", e.target.value)}
-                      placeholder="Office or workplace address"
+                      placeholder="Office, organisation or workplace address"
                       autoComplete="organization"
                       maxLength={300}
+                      required
                     />
                   </Field>
-                  <Field label="House address" htmlFor="houseAddress" className="sm:col-span-2">
+                  <Field
+                    label="House address"
+                    htmlFor="houseAddress"
+                    required
+                    hint="Your home address, or the residence where staff will be working."
+                    className="sm:col-span-2"
+                  >
                     <Input
                       id="houseAddress"
                       value={form.houseAddress}
@@ -432,6 +459,26 @@ export function ClientRegistrationFlow({ today }: { today: string }) {
                       placeholder="House address"
                       autoComplete="street-address"
                       maxLength={300}
+                      required
+                    />
+                  </Field>
+                  <Field
+                    label="National Identification Number (NIN)"
+                    htmlFor="nin"
+                    required
+                    hint="Enter your 11-digit NIN."
+                    className="sm:col-span-2"
+                  >
+                    <Input
+                      id="nin"
+                      inputMode="numeric"
+                      value={form.nin}
+                      onChange={(e) =>
+                        setField("nin", e.target.value.replace(/\D/g, "").slice(0, 11))
+                      }
+                      placeholder="e.g. 12345678901"
+                      maxLength={11}
+                      required
                     />
                   </Field>
                   <Field label="State of origin" htmlFor="stateOfOrigin">
@@ -486,6 +533,19 @@ export function ClientRegistrationFlow({ today }: { today: string }) {
                       required
                     />
                   </Field>
+                  <UploadField
+                    id="passport"
+                    label="Passport photograph"
+                    required
+                    kind="image"
+                    folder="client-passports"
+                    accept=".jpg,.jpeg,.png"
+                    preview
+                    value={passport}
+                    onChange={setPassport}
+                    className="sm:col-span-2"
+                    hint="Upload a clear passport photograph for identity verification (JPEG or PNG, up to 5MB)."
+                  />
                 </div>
               </div>
 

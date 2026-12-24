@@ -6,6 +6,7 @@ import {
   STAFF_ROLE_OPTIONS,
   TITLE_OPTIONS,
   WORK_ARRANGEMENT_OPTIONS,
+  isProfessionalRole,
 } from "@/lib/content/staff-registration";
 
 export const dynamic = "force-dynamic";
@@ -38,6 +39,8 @@ const schema = z
     refereeName: z.string().trim().max(150).optional().default(""),
     refereePhone: z.string().trim().max(40).optional().default(""),
     refereeRelationship: z.string().trim().max(120).optional().default(""),
+    photoUrl: z.string().trim().min(1, "Upload a passport photograph.").max(2000),
+    resumeUrl: z.string().trim().max(2000).optional().default(""),
     declarationAccepted: z.literal(true),
     website: z.string().max(200).optional().default(""),
   })
@@ -46,6 +49,14 @@ const schema = z
     {
       message: "Select at least one staff role or describe the role you are looking for.",
       path: ["staffCategories"],
+    },
+  )
+  .refine(
+    (value) =>
+      !value.staffCategories.some(isProfessionalRole) || value.resumeUrl.length > 0,
+    {
+      message: "Upload a resume/CV for professional roles.",
+      path: ["resumeUrl"],
     },
   );
 
@@ -78,17 +89,24 @@ export async function POST(req: NextRequest) {
     const body = await req.json().catch(() => null);
     const parsed = schema.safeParse(body);
     if (!parsed.success) {
-      const categoriesIssue = parsed.error.issues.some((issue) =>
+      const issues = parsed.error.issues;
+      const categoriesIssue = issues.some((issue) =>
         issue.path.includes("staffCategories"),
       );
-      const declarationIssue = parsed.error.issues.some((issue) =>
+      const declarationIssue = issues.some((issue) =>
         issue.path.includes("declarationAccepted"),
       );
+      const photoIssue = issues.some((issue) => issue.path.includes("photoUrl"));
+      const resumeIssue = issues.some((issue) => issue.path.includes("resumeUrl"));
       let message = "Please check your details and try again.";
       if (categoriesIssue) {
         message = "Please select at least one staff role or describe the role you are looking for.";
       } else if (declarationIssue) {
         message = "Please tick the declaration box before submitting your registration.";
+      } else if (photoIssue) {
+        message = "Please upload your passport photograph before submitting your registration.";
+      } else if (resumeIssue) {
+        message = "Please upload your resume/CV for the professional role you selected.";
       }
       return NextResponse.json({ error: message }, { status: 400 });
     }

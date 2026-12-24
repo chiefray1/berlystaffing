@@ -7,18 +7,29 @@ export const TITLE_OPTIONS = ["Mr.", "Mrs.", "Ms.", "Miss"] as const;
 
 export const SERVICE_OPTIONS = [
   "Domestic Staff Outsourcing",
+  "Domestic & Industrial Cleaning Services",
+  "Laundry Services",
+  "Fumigation Services",
   "Training",
   "Hotel Management/Consulting",
+  "HR Consulting",
+  "Security Consultancy",
 ] as const;
 
 export const STAFF_CATEGORY_OPTIONS = [
+  "Maid",
   "Nanny",
   "HSS",
   "Chef",
   "Cook",
   "Housekeeper",
+  "Butler",
   "Driver",
+  "Gardener",
+  "Cleaner",
+  "Caregiver",
   "House Manager",
+  "Security Guard",
 ] as const;
 
 export const COMMUNICATION_OPTIONS = [
@@ -49,6 +60,8 @@ export type ClientRegistrationPayload = {
   fullName: string;
   workAddress: string;
   houseAddress: string;
+  nin: string;
+  passportUrl?: string;
   stateOfOrigin: string;
   lga: string;
   phone: string;

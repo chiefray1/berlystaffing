@@ -77,3 +77,19 @@ export const trainingSteps = [
     text: "Certified staff are matched to a household or role, deployed with a clear scope, and supported after placement.",
   },
 ] as const;
+
+export const estateTrainingProgramme = {
+  title: "Group Domestic Staff Training hosted in your estate",
+  summary:
+    "Practical training for a more skilled, reliable and professional household team, brought directly to your estate.",
+  details: [
+    { label: "Training coverage", value: "Housekeepers, Maids, Nannies" },
+    {
+      label: "Modules",
+      value: "Etiquette, Hygiene, Safety, Role Responsibility, Communication",
+    },
+    { label: "Duration", value: "Two-day intensive training" },
+    { label: "Certificate", value: "Certificate awarded" },
+    { label: "Venue", value: "House 46, First Avenue, EFAB Estate Dakwa, Deidei Abuja" },
+  ],
+} as const;

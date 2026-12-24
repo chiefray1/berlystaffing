@@ -133,21 +133,33 @@ export default function ClientsPage() {
         </div>
 
         <div className="container-shell mt-10">
-          <div className="flex flex-col gap-5 rounded-md border border-[#d8dfe7] bg-[#e7effc] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#0c2a6c]">
-                Ready when you are
-              </p>
-              <p className="mt-2 max-w-2xl text-[15px] leading-7 text-[#556175]">
-                The registration flow opens with the Client SOP (Ref: {CLIENT_SOP_REFERENCE}). Read it
-                through, tick the box, and the Client Registration Form will come up.
-              </p>
+          <div className="grid gap-6 lg:grid-cols-[1fr_320px] lg:items-center">
+            <div className="flex flex-col gap-5 rounded-md border border-[#d8dfe7] bg-[#e7effc] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#0c2a6c]">
+                  Ready when you are
+                </p>
+                <p className="mt-2 max-w-2xl text-[15px] leading-7 text-[#556175]">
+                  The registration flow opens with the Client SOP (Ref: {CLIENT_SOP_REFERENCE}). Read it
+                  through, tick the box, and the Client Registration Form will come up.
+                </p>
+              </div>
+              <Button asChild size="lg" className="shrink-0">
+                <Link href="/clients/register">
+                  Register as a client <ArrowRight className="h-4 w-4" />
+                </Link>
+              </Button>
             </div>
-            <Button asChild size="lg" className="shrink-0">
-              <Link href="/clients/register">
-                Register as a client <ArrowRight className="h-4 w-4" />
-              </Link>
-            </Button>
+            <div className="overflow-hidden rounded-[18px] border border-[#d8dfe7] bg-white shadow-[0_1px_2px_rgba(10,22,40,0.04)]">
+              <Image
+                src="/images/posters/beryl-domestic-staff-poster.jpg"
+                alt="Beryl Domestic Services poster: do you need a domestic staff? We can help you hire the right candidate."
+                width={720}
+                height={1020}
+                className="h-auto w-full"
+                sizes="(max-width: 1024px) 100vw, 320px"
+              />
+            </div>
           </div>
         </div>
       </section>

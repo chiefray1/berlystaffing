@@ -73,6 +73,77 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <section className="section-pad border-t border-[#d8dfe7] bg-[#e7effb]">
+        <div className="container-shell grid gap-12 lg:grid-cols-[1fr_1fr] lg:items-center">
+          <div>
+            <p className="section-kicker">Beryl Domestic Services</p>
+            <h2 className="section-title max-w-[560px]">
+              More than staffing &mdash; a full domestic service.
+            </h2>
+            <p className="section-lead mt-5">
+              Alongside trained, verified and certified domestic staff, Beryl Domestic Services
+              provides professional cleaning and fumigation, residential, commercial and industrial
+              laundry, and group staff training hosted in your estate.
+            </p>
+            <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+              {[
+                "Household staffing & outsourcing",
+                "Deep, post-construction & upholstery cleaning",
+                "Industrial & janitorial cleaning",
+                "Fumigation & pest control",
+                "Residential, commercial & industrial laundry",
+                "Group domestic staff training & certification",
+              ].map((item) => (
+                <li key={item} className="flex gap-2.5 text-[15px] leading-7 text-[#556175]">
+                  <CheckCircle2 className="mt-1 h-4 w-4 flex-none text-[#0c2a6c]" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button asChild>
+                <Link href="/services">Explore all services</Link>
+              </Button>
+              <Button asChild variant="outline">
+                <Link href="/contact">Contact Beryl</Link>
+              </Button>
+            </div>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:items-start">
+            <div className="overflow-hidden rounded-[18px] border border-[#d8dfe7] bg-white shadow-[0_1px_2px_rgba(10,22,40,0.04)] sm:col-span-2">
+              <Image
+                src="/images/posters/beryl-professional-care.jpg"
+                alt="Beryl professional care poster: home support staff, nannies, cooks and chefs, drivers, caregivers, cleaning and housekeeping."
+                width={1080}
+                height={720}
+                className="h-auto w-full"
+                sizes="(max-width: 1024px) 100vw, 45vw"
+              />
+            </div>
+            <div className="overflow-hidden rounded-[18px] border border-[#d8dfe7] bg-white shadow-[0_1px_2px_rgba(10,22,40,0.04)]">
+              <Image
+                src="/images/posters/beryl-domestic-services-team.jpg"
+                alt="Beryl Domestic Services team poster: carefully screened, professionally trained, reliable placement."
+                width={900}
+                height={1080}
+                className="h-auto w-full"
+                sizes="(max-width: 640px) 100vw, 25vw"
+              />
+            </div>
+            <div className="overflow-hidden rounded-[18px] border border-[#d8dfe7] bg-white shadow-[0_1px_2px_rgba(10,22,40,0.04)]">
+              <Image
+                src="/images/posters/beryl-brand-overview.jpg"
+                alt="Beryl brand poster: trust, training, placement and support — because people matter."
+                width={1080}
+                height={900}
+                className="h-auto w-full"
+                sizes="(max-width: 640px) 100vw, 25vw"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="section-pad border-y border-[#d8dfe7] bg-white">
         <div className="container-shell max-w-[900px]">
           <p className="section-kicker">Our values</p>

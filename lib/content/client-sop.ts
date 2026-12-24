@@ -18,7 +18,7 @@ export const clientsStatutoryFees = [
   {
     number: "I",
     item: "Registration Fee",
-    amount: "₦20,000 private / ₦100,000 for Corporate",
+    amount: "₦50,000 private / ₦100,000 for Corporate",
     note: "Mandatory · non-refundable",
   },
   {
@@ -58,6 +58,11 @@ export const staffSalaryStructure = [
   { role: "Driver", basic: "₦250,000", experienced: "₦350,000" },
   { role: "Chef", basic: "₦380,000", experienced: "₦470,000" },
 ] as const;
+
+export const staffConversionPolicy = {
+  authorizedFee: "₦400,000",
+  unauthorizedPenalty: "₦1,000,000",
+} as const;
 
 export const clientSopPaymentDetails = {
   accountName: "BERYL TECHNOLOGY LTD",

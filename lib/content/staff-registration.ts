@@ -7,6 +7,7 @@ import { TITLE_OPTIONS } from "./client-registration";
 export { TITLE_OPTIONS };
 
 export const STAFF_ROLE_OPTIONS = [
+  "Maid",
   "Nanny",
   "House Support Staff (HSS)",
   "Housekeeper",
@@ -17,6 +18,9 @@ export const STAFF_ROLE_OPTIONS = [
   "Cook",
   "Chef",
   "Driver",
+  "Gardener",
+  "Cleaner",
+  "Security Guard",
   "Spa Coordinator",
   "Salon Coordinator",
   "Lash & Brow Technician",
@@ -25,6 +29,23 @@ export const STAFF_ROLE_OPTIONS = [
   "Videographer",
   "Administrative Professional",
 ] as const;
+
+/** Beauty & wellness and corporate roles that require a resume/CV. */
+export const PROFESSIONAL_ROLE_OPTIONS = [
+  "Spa Coordinator",
+  "Salon Coordinator",
+  "Lash & Brow Technician",
+  "Professional Braider",
+  "Digital Marketing Manager",
+  "Videographer",
+  "Administrative Professional",
+] as const;
+
+const PROFESSIONAL_ROLES = new Set<string>(PROFESSIONAL_ROLE_OPTIONS);
+
+export function isProfessionalRole(role: string) {
+  return PROFESSIONAL_ROLES.has(role);
+}
 
 export const WORK_ARRANGEMENT_OPTIONS = ["Live-in", "Live-out", "Either"] as const;
 
@@ -68,5 +89,7 @@ export type StaffRegistrationPayload = {
   refereeName?: string;
   refereePhone?: string;
   refereeRelationship?: string;
+  photoUrl?: string;
+  resumeUrl?: string;
   declarationAccepted: true;
 };

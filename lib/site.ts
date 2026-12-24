@@ -3,7 +3,7 @@ export const siteConfig = {
   shortName: "BTL",
   tagline: "Human capital development",
   description:
-    "Beryl Technology Ltd. connects homes and corporate communities with domestic, beauty, and professional staffing opportunities.",
+    "Beryl Technology Ltd. connects homes and corporate communities with trained, verified and certified domestic staff, plus cleaning, laundry, training, and beauty, wellness and professional staffing.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://beryl-home-and-careers.lovable.app",
   phone: "0903 390 5066",
   phoneHref: "tel:09033905066",
@@ -26,6 +26,8 @@ export const navItems = [
 
 export const serviceNav = [
   { label: "Household support", href: "/services/household-staffing" },
+  { label: "Cleaning & fumigation", href: "/services#cleaning" },
+  { label: "Laundry services", href: "/services#laundry" },
   { label: "Beauty & wellness", href: "/services/beauty-wellness-staffing" },
   { label: "Professional roles", href: "/services/corporate-staffing" },
   { label: "Training & certification", href: "/services/domestic-staff-training" },
@@ -38,15 +40,17 @@ export const serviceAreas = [
     title: "Household Support",
     short: "Support for the everyday.",
     description:
-      "Explore personal assistant and house supervisor opportunities for home-focused support.",
+      "Trained, verified and certified domestic staff for the home — maids, nannies, cooks, housekeepers, drivers, gardeners and more.",
     roles: [
-      "Personal assistants",
-      "House supervisors",
-      "Domestic support personnel",
-      "Other household roles configurable by administrators",
+      "Maids and housekeepers",
+      "Nannies and caregivers",
+      "Cooks and chefs",
+      "Butlers, drivers, gardeners and cleaners",
+      "House managers and personal assistants",
+      "Security guards and home support staff",
     ],
     image: "/images/hero-home-staffing.jpg",
-    cta: { label: "For homes", href: "/services" },
+    cta: { label: "For homes", href: "/services#domestic-staff" },
   },
   {
     slug: "beauty-wellness-staffing",
@@ -77,6 +81,6 @@ export const serviceAreas = [
       "Other corporate and creative roles",
     ],
     image: "/images/corporate-team.jpg",
-    cta: { label: "For organisations", href: "/services" },
+    cta: { label: "For organisations", href: "/services#corporate-staffing" },
   },
 ] as const;

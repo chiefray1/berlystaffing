@@ -87,6 +87,16 @@ export default async function StaffingRequestPage() {
                 ))}
               </ol>
             </div>
+            <div className="surface overflow-hidden">
+              <Image
+                src="/images/posters/beryl-domestic-support-poster.jpg"
+                alt="Beryl Domestic Services poster: professional domestic support for the home you love — housekeepers and maids, cooks and chefs, nannies, and more."
+                width={719}
+                height={1080}
+                className="h-auto w-full"
+                sizes="(max-width: 1024px) 100vw, 340px"
+              />
+            </div>
             <div className="surface bg-[#e7effc] p-6">
               <h2 className="text-lg font-semibold text-[#0a1628]">Prefer to talk it through?</h2>
               <p className="mt-2 text-sm leading-6 text-[#556175]">

@@ -18,8 +18,10 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 export type ClientRegistrationInput = {
   title: string;
   fullName: string;
-  workAddress?: string;
-  houseAddress?: string;
+  workAddress: string;
+  houseAddress: string;
+  nin: string;
+  passportUrl: string;
   stateOfOrigin?: string;
   lga?: string;
   phone: string;
@@ -64,6 +66,8 @@ export type StaffRegistrationInput = {
   refereeName?: string;
   refereePhone?: string;
   refereeRelationship?: string;
+  photoUrl?: string;
+  resumeUrl?: string;
   declarationName?: string;
   declarationAccepted: boolean;
 };
@@ -220,6 +224,8 @@ export async function createClientRegistration(input: ClientRegistrationInput) {
       full_name: input.fullName,
       work_address: input.workAddress || null,
       house_address: input.houseAddress || null,
+      nin: input.nin || null,
+      passport_url: input.passportUrl || null,
       state_of_origin: input.stateOfOrigin || null,
       lga: input.lga || null,
       phone: input.phone,
@@ -263,6 +269,8 @@ export async function createClientRegistration(input: ClientRegistrationInput) {
     fullName: input.fullName,
     workAddress: input.workAddress || "",
     houseAddress: input.houseAddress || "",
+    nin: input.nin || "",
+    passportUrl: input.passportUrl || "",
     stateOfOrigin: input.stateOfOrigin || "",
     lga: input.lga || "",
     phone: input.phone,
@@ -320,7 +328,7 @@ async function notifyClientRegistration(input: ClientRegistrationInput, referenc
   await notifySubmission({
     staffSubject: `New client registration ${reference}`,
     staffTitle: "New client registration",
-    staffBody: `<p><strong>${esc(input.title)} ${esc(input.fullName)}</strong> submitted the Client Registration Form.</p><p>Reference: ${reference}<br/>Phone: ${esc(input.phone)}${input.alternatePhone ? ` / ${esc(input.alternatePhone)}` : ""}<br/>Email: ${esc(input.email)}</p><p><strong>Service(s):</strong> ${services}<br/><strong>Staff required:</strong> ${categories || "—"}<br/><strong>Preferred communication:</strong> ${input.preferredCommunication.map(esc).join(", ")}</p>${scope ? `<p><strong>Scope of job:</strong><br/>${scope}</p>` : ""}<p>Declaration signed as ${esc(declarationName)}; SOP acknowledged (${CLIENT_SOP_REFERENCE}).</p>`,
+    staffBody: `<p><strong>${esc(input.title)} ${esc(input.fullName)}</strong> submitted the Client Registration Form.</p><p>Reference: ${reference}<br/>Phone: ${esc(input.phone)}${input.alternatePhone ? ` / ${esc(input.alternatePhone)}` : ""}<br/>Email: ${esc(input.email)}<br/>NIN: ${esc(input.nin || "—")}<br/>Passport photograph: ${input.passportUrl ? `<a href="${esc(input.passportUrl)}">View passport</a>` : "—"}</p><p><strong>Service(s):</strong> ${services}<br/><strong>Staff required:</strong> ${categories || "—"}<br/><strong>Preferred communication:</strong> ${input.preferredCommunication.map(esc).join(", ")}</p>${scope ? `<p><strong>Scope of job:</strong><br/>${scope}</p>` : ""}<p>Declaration signed as ${esc(declarationName)}; SOP acknowledged (${CLIENT_SOP_REFERENCE}).</p>`,
     ackSubject: `We received your client registration (${reference})`,
     ackTitle: "Your client registration is with Beryl",
     ackBody: `<p>Dear ${esc(input.title)} ${esc(input.fullName)},</p><p>Thank you for registering with Beryl Technology Ltd. We have received your Client Registration Form, including your signed declaration and your acknowledgement of the Client Standard Operating Procedure (${CLIENT_SOP_REFERENCE}).</p><p>Your reference is <strong>${reference}</strong>. A coordinator will review your requirements and contact you using the details you provided.</p><p>Warm regards,<br/>Beryl Technology Ltd.</p>`,
@@ -361,6 +369,8 @@ export async function createStaffRegistration(input: StaffRegistrationInput) {
       referee_name: input.refereeName || null,
       referee_phone: input.refereePhone || null,
       referee_relationship: input.refereeRelationship || null,
+      photo_url: input.photoUrl || null,
+      resume_url: input.resumeUrl || null,
       declaration_name: declarationName,
       declaration_date: declarationDate,
       declaration_accepted: input.declarationAccepted,
@@ -404,6 +414,8 @@ export async function createStaffRegistration(input: StaffRegistrationInput) {
     refereeName: input.refereeName || "",
     refereePhone: input.refereePhone || "",
     refereeRelationship: input.refereeRelationship || "",
+    photoUrl: input.photoUrl || "",
+    resumeUrl: input.resumeUrl || "",
     declarationName,
     declarationDate,
     declarationAccepted: input.declarationAccepted,
@@ -426,7 +438,7 @@ async function notifyStaffRegistration(input: StaffRegistrationInput, reference:
   await notifySubmission({
     staffSubject: `New staff registration ${reference}`,
     staffTitle: "New staff registration",
-    staffBody: `<p><strong>${esc(input.title)} ${esc(input.fullName)}</strong> submitted the Staff Registration Form.</p><p>Reference: ${reference}<br/>Phone: ${esc(input.phone)}${input.alternatePhone ? ` / ${esc(input.alternatePhone)}` : ""}<br/>Email: ${esc(input.email)}</p><p><strong>Roles:</strong> ${roles || "—"}<br/><strong>Work arrangement:</strong> ${esc(input.workArrangement || "—")}<br/><strong>Availability:</strong> ${esc(input.availability || "—")}<br/><strong>Location:</strong> ${esc([input.city, input.stateOfResidence].filter(Boolean).join(", ") || "—")}</p><p>Declaration signed as ${esc(declarationName)}.</p>`,
+    staffBody: `<p><strong>${esc(input.title)} ${esc(input.fullName)}</strong> submitted the Staff Registration Form.</p><p>Reference: ${reference}<br/>Phone: ${esc(input.phone)}${input.alternatePhone ? ` / ${esc(input.alternatePhone)}` : ""}<br/>Email: ${esc(input.email)}</p><p><strong>Roles:</strong> ${roles || "—"}<br/><strong>Work arrangement:</strong> ${esc(input.workArrangement || "—")}<br/><strong>Availability:</strong> ${esc(input.availability || "—")}<br/><strong>Location:</strong> ${esc([input.city, input.stateOfResidence].filter(Boolean).join(", ") || "—")}<br/><strong>Passport photograph:</strong> ${input.photoUrl ? `<a href="${esc(input.photoUrl)}">View photo</a>` : "—"}<br/><strong>Resume/CV:</strong> ${input.resumeUrl ? `<a href="${esc(input.resumeUrl)}">View resume</a>` : "—"}</p><p>Declaration signed as ${esc(declarationName)}.</p>`,
     ackSubject: `We received your staff registration (${reference})`,
     ackTitle: "Your staff registration is with Beryl",
     ackBody: `<p>Dear ${esc(input.title)} ${esc(input.fullName)},</p><p>Thank you for registering with Beryl Technology Ltd. We have received your Staff Registration Form, including your signed declaration.</p><p>Your reference is <strong>${reference}</strong>. A recruiter will review your details and contact you using the information you provided when a suitable opportunity comes up.</p><p>Warm regards,<br/>Beryl Technology Ltd.</p>`,

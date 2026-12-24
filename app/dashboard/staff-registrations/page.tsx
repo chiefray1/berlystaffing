@@ -64,6 +64,28 @@ function DetailItem({ label, value }: { label: string; value: string }) {
   );
 }
 
+function DocumentLink({ label, url }: { label: string; url: string }) {
+  return (
+    <div>
+      <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#8a9592]">{label}</dt>
+      <dd className="mt-1 text-sm text-[#2f3a38]">
+        {url ? (
+          <a
+            href={url}
+            target="_blank"
+            rel="noreferrer"
+            className="font-medium text-[#0c2a6c] underline underline-offset-4 hover:text-[#0a1628]"
+          >
+            Open file
+          </a>
+        ) : (
+          "—"
+        )}
+      </dd>
+    </div>
+  );
+}
+
 export default function StaffRegistrationsPage() {
   const [items, setItems] = useState<Row[]>([]);
   const [loading, setLoading] = useState(true);
@@ -408,6 +430,7 @@ export default function StaffRegistrationsPage() {
                   <DetailItem label="City / LGA" value={text(selected, "city")} />
                   <DetailItem label="State of residence" value={text(selected, "state_of_residence")} />
                   <DetailItem label="State of origin" value={text(selected, "state_of_origin")} />
+                  <DocumentLink label="Passport photograph" url={text(selected, "photo_url")} />
                 </dl>
               </section>
 
@@ -438,6 +461,7 @@ export default function StaffRegistrationsPage() {
                 <dl className="mt-3 grid gap-4 rounded-xl border border-[#eee8e0] bg-[#fcfaf7] p-4 sm:grid-cols-2">
                   <DetailItem label="Skills" value={text(selected, "skills")} />
                   <DetailItem label="Qualifications / education" value={text(selected, "qualifications")} />
+                  <DocumentLink label="Resume / CV" url={text(selected, "resume_url")} />
                   <div className="sm:col-span-2">
                     <DetailItem
                       label="Work experience summary"

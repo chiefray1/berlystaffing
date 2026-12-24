@@ -7,11 +7,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { UploadField, type UploadedFile } from "@/components/website/upload-field";
 import {
   AVAILABILITY_OPTIONS,
   STAFF_ROLE_OPTIONS,
   TITLE_OPTIONS,
   WORK_ARRANGEMENT_OPTIONS,
+  isProfessionalRole,
 } from "@/lib/content/staff-registration";
 import { siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -114,6 +116,8 @@ export function StaffRegistrationFlow({ today }: { today: string }) {
   const [workArrangement, setWorkArrangement] = useState("");
   const [availability, setAvailability] = useState("");
   const [form, setForm] = useState<FormFields>(emptyForm);
+  const [photo, setPhoto] = useState<UploadedFile | null>(null);
+  const [resume, setResume] = useState<UploadedFile | null>(null);
   const [declarationAccepted, setDeclarationAccepted] = useState(false);
   const [honeypot, setHoneypot] = useState("");
   const [error, setError] = useState("");
@@ -123,6 +127,7 @@ export function StaffRegistrationFlow({ today }: { today: string }) {
   const flowRef = useRef<HTMLDivElement>(null);
 
   const declarationName = [form.title, form.fullName.trim()].filter(Boolean).join(" ");
+  const professionalRoleSelected = roles.some(isProfessionalRole);
 
   function setField(key: keyof FormFields, value: string) {
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -156,6 +161,10 @@ export function StaffRegistrationFlow({ today }: { today: string }) {
     }
     if (!workArrangement) missing.push("work arrangement");
     if (!availability) missing.push("availability");
+    if (!photo) missing.push("passport photograph");
+    if (professionalRoleSelected && !resume) {
+      missing.push("resume/CV for the professional role selected");
+    }
     if (!declarationAccepted) missing.push("declaration acknowledgement");
     if (missing.length > 0) {
       setError(`Please complete: ${missing.join(", ")}.`);
@@ -185,6 +194,8 @@ export function StaffRegistrationFlow({ today }: { today: string }) {
             yearsExperience !== undefined && Number.isFinite(yearsExperience)
               ? Math.round(yearsExperience)
               : undefined,
+          photoUrl: photo?.url || "",
+          resumeUrl: resume?.url || "",
           declarationAccepted: true,
           website: honeypot,
         }),
@@ -298,6 +309,19 @@ export function StaffRegistrationFlow({ today }: { today: string }) {
                       required
                     />
                   </Field>
+                  <UploadField
+                    id="staff-photo"
+                    label="Passport photograph"
+                    required
+                    kind="image"
+                    folder="staff-photos"
+                    accept=".jpg,.jpeg,.png"
+                    preview
+                    value={photo}
+                    onChange={setPhoto}
+                    className="sm:col-span-2"
+                    hint="Upload a clear, recent passport-style photograph of yourself (JPEG or PNG, up to 5MB)."
+                  />
                   <Field label="Phone number" htmlFor="staff-phone" required>
                     <Input
                       id="staff-phone"
@@ -506,6 +530,21 @@ export function StaffRegistrationFlow({ today }: { today: string }) {
                 <legend className="text-xs font-semibold uppercase tracking-[0.14em] text-[#556175]">
                   Experience &amp; skills
                 </legend>
+                <UploadField
+                  id="staff-resume"
+                  label="Resume / CV"
+                  required={professionalRoleSelected}
+                  kind="document"
+                  folder="staff-resumes"
+                  accept=".pdf,.doc,.docx"
+                  value={resume}
+                  onChange={setResume}
+                  hint={
+                    professionalRoleSelected
+                      ? "Required for the professional role(s) you selected. Upload a PDF or Word document, up to 5MB."
+                      : "Required for beauty & wellness and corporate professional roles; optional for other roles. PDF or Word document, up to 5MB."
+                  }
+                />
                 <Field
                   label="Skills"
                   htmlFor="staff-skills"

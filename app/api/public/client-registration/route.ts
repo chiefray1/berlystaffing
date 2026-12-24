@@ -15,8 +15,10 @@ const schema = z
   .object({
     title: z.enum(TITLE_OPTIONS),
     fullName: z.string().trim().min(2).max(150),
-    workAddress: z.string().trim().max(300).optional().default(""),
-    houseAddress: z.string().trim().max(300).optional().default(""),
+    workAddress: z.string().trim().min(2).max(300),
+    houseAddress: z.string().trim().min(2).max(300),
+    nin: z.string().trim().regex(/^\d{11}$/),
+    passportUrl: z.string().trim().min(1).max(2000),
     stateOfOrigin: z.string().trim().max(100).optional().default(""),
     lga: z.string().trim().max(100).optional().default(""),
     phone: z.string().trim().min(7).max(40),
@@ -86,15 +88,15 @@ export async function POST(req: NextRequest) {
     const body = await req.json().catch(() => null);
     const parsed = schema.safeParse(body);
     if (!parsed.success) {
-      const categoriesIssue = parsed.error.issues.some((issue) =>
-        issue.path.includes("staffCategories"),
-      );
-      const declarationIssue = parsed.error.issues.some((issue) =>
-        issue.path.includes("declarationAccepted"),
-      );
-      const sopIssue = parsed.error.issues.some((issue) =>
-        issue.path.includes("sopAgreed"),
-      );
+      const issues = parsed.error.issues;
+      const hasIssue = (field: string) =>
+        issues.some((issue) => issue.path.includes(field));
+      const categoriesIssue = hasIssue("staffCategories");
+      const declarationIssue = hasIssue("declarationAccepted");
+      const sopIssue = hasIssue("sopAgreed");
+      const passportIssue = hasIssue("passportUrl");
+      const ninIssue = hasIssue("nin");
+      const addressIssue = hasIssue("workAddress") || hasIssue("houseAddress");
       let message = "Please check your details and try again.";
       if (categoriesIssue) {
         message = "Please select at least one staff category or describe the staff you require.";
@@ -104,6 +106,12 @@ export async function POST(req: NextRequest) {
         message = "Please tick the declaration box before submitting your registration.";
       } else if (sopIssue) {
         message = "Please read and agree to the Client SOP before submitting your registration.";
+      } else if (passportIssue) {
+        message = "Please upload your passport photograph before submitting your registration.";
+      } else if (ninIssue) {
+        message = "Please enter a valid 11-digit National Identification Number (NIN).";
+      } else if (addressIssue) {
+        message = "Please provide your office/work address and house address.";
       }
       return NextResponse.json({ error: message }, { status: 400 });
     }

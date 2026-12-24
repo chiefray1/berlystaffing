@@ -53,6 +53,28 @@ function DetailItem({ label, value }: { label: string; value: string }) {
   );
 }
 
+function DocumentLink({ label, url }: { label: string; url: string }) {
+  return (
+    <div>
+      <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#8a9592]">{label}</dt>
+      <dd className="mt-1 text-sm text-[#2f3a38]">
+        {url ? (
+          <a
+            href={url}
+            target="_blank"
+            rel="noreferrer"
+            className="font-medium text-[#0c2a6c] underline underline-offset-4 hover:text-[#0a1628]"
+          >
+            Open file
+          </a>
+        ) : (
+          "—"
+        )}
+      </dd>
+    </div>
+  );
+}
+
 export default function ClientRegistrationsPage() {
   const [items, setItems] = useState<Row[]>([]);
   const [loading, setLoading] = useState(true);
@@ -287,8 +309,10 @@ export default function ClientRegistrationsPage() {
                   <DetailItem label="Email" value={text(selected, "email")} />
                   <DetailItem label="State of origin" value={text(selected, "state_of_origin")} />
                   <DetailItem label="LGA" value={text(selected, "lga")} />
-                  <DetailItem label="Work place address" value={text(selected, "work_address")} />
+                  <DetailItem label="Office / work address" value={text(selected, "work_address")} />
                   <DetailItem label="House address" value={text(selected, "house_address")} />
+                  <DetailItem label="NIN" value={text(selected, "nin")} />
+                  <DocumentLink label="Passport photograph" url={text(selected, "passport_url")} />
                 </dl>
               </section>
 
