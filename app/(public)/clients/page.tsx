@@ -40,6 +40,7 @@ const steps = [
 
 const sopCovers = [
   "Clients statutory fees",
+  "Domestic staff training, verification and certification",
   "Staff salary structure and payment details",
   "Terms and conditions of deployment",
   "Staff replacement policy",

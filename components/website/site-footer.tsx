@@ -22,6 +22,7 @@ export function SiteFooter() {
           <h2 className="text-sm font-bold text-[#0a1628]">Explore</h2>
           <nav aria-label="Footer navigation" className="mt-3 flex flex-col items-start gap-2.5">
             <Link className="text-sm text-[#556175] transition-colors hover:text-[#0a1628]" href="/services">Staffing services</Link>
+            <Link className="text-sm text-[#556175] transition-colors hover:text-[#0a1628]" href="/services/domestic-staff-training">Training &amp; certification</Link>
             <Link className="text-sm text-[#556175] transition-colors hover:text-[#0a1628]" href="/clients">Clients</Link>
             <Link className="text-sm text-[#556175] transition-colors hover:text-[#0a1628]" href="/clients/register">Client registration</Link>
             <Link className="text-sm text-[#556175] transition-colors hover:text-[#0a1628]" href="/staff/register">Staff registration</Link>

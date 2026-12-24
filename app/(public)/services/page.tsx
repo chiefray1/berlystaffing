@@ -1,9 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
+import {
+  ArrowRight,
+  Award,
+  GraduationCap,
+  ShieldCheck,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { SkillsGallery } from "@/components/website/skills-gallery";
+import { trainingProgrammePillars } from "@/lib/content/domestic-staff-training";
 import { serviceAreas, siteConfig } from "@/lib/site";
-import { ArrowRight } from "lucide-react";
+
+const trainingIcons = [GraduationCap, ShieldCheck, Award] as const;
 
 export const metadata: Metadata = {
   title: "Domestic Staffing Services",
@@ -107,6 +116,63 @@ export default function ServicesPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="section-pad border-t border-[#d8dfe7] bg-[#e7effb]">
+        <div className="container-shell">
+          <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-end">
+            <div>
+              <p className="section-kicker">Training, verification &amp; certification</p>
+              <h2 className="section-title max-w-[620px]">
+                Trained, verified, and certified before deployment.
+              </h2>
+            </div>
+            <p className="section-lead lg:justify-self-end">
+              Beryl trains domestic staff for professional home service, verifies their background
+              and medical fitness, and certifies them before they join a household.
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {trainingProgrammePillars.map((pillar, index) => {
+              const Icon = trainingIcons[index];
+              return (
+                <article key={pillar.slug} className="surface p-6">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-md bg-[#e7effb] text-[#0c2a6c]">
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <h3 className="mt-5 font-display text-[1.5rem] leading-snug text-[#0a1628]">
+                    {pillar.title}
+                  </h3>
+                  <p className="mt-2 text-[15px] leading-7 text-[#556175]">{pillar.summary}</p>
+                </article>
+              );
+            })}
+          </div>
+
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button asChild>
+              <Link href="/services/domestic-staff-training">
+                Explore training &amp; certification <ArrowRight className="h-4 w-4" />
+              </Link>
+            </Button>
+            <Button asChild variant="outline">
+              <Link href="/staff/register">Register as staff</Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-pad border-t border-[#d8dfe7] bg-[#f9fbfe]">
+        <div className="container-shell">
+          <p className="section-kicker">Skills we place</p>
+          <h2 className="section-title max-w-[640px]">People for every corner of the home.</h2>
+          <p className="section-lead mt-5 max-w-[760px]">
+            From cleaners and housekeepers to chefs, drivers, caregivers, and house managers, Beryl
+            places skilled staff across household and support roles.
+          </p>
+          <SkillsGallery className="mt-12" />
         </div>
       </section>
 

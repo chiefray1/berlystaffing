@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Button } from "@/components/ui/button";
+import { SkillsGallery } from "@/components/website/skills-gallery";
 import { CheckCircle2 } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -64,6 +65,30 @@ export default function Page() {
               <p className="text-[15px] leading-7 text-[#556175]">Need something specific? Beryl can discuss role requirements and tailor the search to your needs.</p>
               <Button asChild className="mt-5"><Link href="/contact">Talk to Beryl</Link></Button>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-pad border-t border-[#d8dfe7] bg-[#e7effb]">
+        <div className="container-shell">
+          <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-end">
+            <div>
+              <p className="section-kicker">Household skills we place</p>
+              <h2 className="section-title max-w-[620px]">People for every corner of the home.</h2>
+            </div>
+            <p className="section-lead lg:justify-self-end">
+              Cleaners, housekeepers, nannies, caregivers, chefs, drivers, gardeners, security
+              guards, butlers, personal assistants, and house managers&mdash;each role is matched
+              with care and supported by Beryl&rsquo;s training, verification, and certification.
+            </p>
+          </div>
+          <SkillsGallery className="mt-12" />
+          <div className="mt-8">
+            <Button asChild variant="outline">
+              <Link href="/services/domestic-staff-training">
+                Training, verification &amp; certification
+              </Link>
+            </Button>
           </div>
         </div>
       </section>

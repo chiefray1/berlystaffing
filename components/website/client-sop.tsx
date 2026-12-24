@@ -7,6 +7,7 @@ import {
   clientsStatutoryFees,
   staffSalaryStructure,
 } from "@/lib/content/client-sop";
+import { trainingProgrammePillars } from "@/lib/content/domestic-staff-training";
 
 // The original document names the sample client. The public SOP shows the
 // sample format without publishing that client's identity or location.
@@ -131,6 +132,22 @@ export function ClientSopDocument() {
             the domestic staff as they work with our clients. Salaries and entitlements are paid into
             the Beryl Technology account provided.
           </p>
+        </SopSection>
+
+        <SopSection title="Domestic Staff Training, Verification and Certification">
+          <p>
+            Domestic staff are trained, verified, and certified before deployment. The programme
+            prepares staff for professional home service, confirms their background and medical
+            fitness, and issues certification so clients can engage them with confidence.
+          </p>
+          <div className="grid gap-3 sm:grid-cols-3">
+            {trainingProgrammePillars.map((pillar) => (
+              <div key={pillar.slug} className="rounded-lg border border-[#d8dfe7] bg-[#f9fbfe] p-4">
+                <p className="text-sm font-semibold text-[#0a1628]">{pillar.title}</p>
+                <p className="mt-1.5 text-sm leading-6 text-[#556175]">{pillar.summary}</p>
+              </div>
+            ))}
+          </div>
         </SopSection>
 
         <SopSection title="Staff Salary Structure">

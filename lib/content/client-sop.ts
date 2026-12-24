@@ -10,7 +10,7 @@ export const clientSopServices = [
   "Domestic Staff Outsourcing",
   "Industrial/Domestic Cleaning Services",
   "Hotel/Hospitality Management",
-  "Training Services",
+  "Domestic Staff Training, Verification & Certification",
   "Security Consultancy Services",
 ] as const;
 
@@ -24,13 +24,13 @@ export const clientsStatutoryFees = [
   {
     number: "II",
     item: "Medical Tests for Staff",
-    amount: "₦32,500",
+    amount: "₦48,500",
     note: "Mandatory, either by BTL or client",
   },
   {
     number: "III",
     item: "Law Enforcement Background Checks",
-    amount: "₦55,000",
+    amount: "₦65,000",
     note: "Optional by client",
   },
   {

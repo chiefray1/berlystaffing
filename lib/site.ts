@@ -28,6 +28,7 @@ export const serviceNav = [
   { label: "Household support", href: "/services/household-staffing" },
   { label: "Beauty & wellness", href: "/services/beauty-wellness-staffing" },
   { label: "Professional roles", href: "/services/corporate-staffing" },
+  { label: "Training & certification", href: "/services/domestic-staff-training" },
   { label: "All staffing services", href: "/services" },
 ] as const;
 
