@@ -11,6 +11,7 @@ import {
   Building2,
   CalendarClock,
   CheckSquare,
+  ClipboardCheck,
   ClipboardList,
   Clock3,
   DoorOpen,
@@ -33,6 +34,7 @@ import {
   UserCheck,
   UserCog,
   UserPlus,
+  UserRoundCog,
   Users,
   Wallet,
 } from "lucide-react";
@@ -75,6 +77,14 @@ const moduleGroups: { label: string; blurb: string; modules: ModuleItem[] }[] = 
       { title: "Deployments", href: "/dashboard/deployments", description: "Monitor active placements and deployments across client sites.", icon: MapPin },
       { title: "Deployment Letters", href: "/dashboard/deployment-letters", description: "Send deployment letters and engagement packs with related documents via email, WhatsApp and SMS.", icon: Send },
       { title: "Document Library", href: "/dashboard/document-library", description: "Manage the private client and staff document packs attached to dispatches.", icon: FolderOpen },
+    ],
+  },
+  {
+    label: "Field operations",
+    blurb: "Manager accounts, staff assignments, location tracking, and manager reports.",
+    modules: [
+      { title: "Managers & Assignments", href: "/dashboard/managers", description: "Create manager accounts, assign staff with assigned locations, and monitor current locations.", icon: UserRoundCog },
+      { title: "Manager Reports", href: "/dashboard/manager-reports", description: "Review and acknowledge reports submitted by field managers.", icon: ClipboardCheck },
     ],
   },
   {
@@ -175,6 +185,7 @@ export default async function AdminPage() {
   if (configured) {
     if (!profile) redirect("/login?next=/admin");
     if (!isAdminRole(profile.roles)) {
+      if (profile.roles.includes("manager")) redirect("/managers");
       if (profile.roles.includes("client")) redirect("/client-portal");
       if (profile.roles.includes("employee")) redirect("/employee-portal");
       redirect("/");

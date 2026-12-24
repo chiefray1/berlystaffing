@@ -4,6 +4,7 @@ export const APP_ROLES = [
   "recruitment_manager",
   "hr_manager",
   "recruitment_officer",
+  "manager",
   "client",
   "employee",
 ] as const;
@@ -16,6 +17,7 @@ export const ROLE_LABELS: Record<AppRole, string> = {
   recruitment_manager: "Recruitment Manager",
   hr_manager: "HR Manager",
   recruitment_officer: "Recruitment Officer",
+  manager: "Manager (Field Operations)",
   client: "Client / Organisation",
   employee: "Employee",
 };

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { isSupabaseConfigured } from "@/lib/supabase/admin";
+import { isSupabaseAdminConfigured, isSupabaseConfigured } from "@/lib/supabase/admin";
 import { getSessionProfile, isAdminRole } from "./session";
 import type { AppRole } from "./roles";
 import { hasRole } from "./roles";
@@ -19,4 +19,40 @@ export async function requireAdminApi(allowed?: AppRole[]) {
     return { ok: false as const, response: NextResponse.json({ error: "Forbidden" }, { status: 403 }) };
   }
   return { ok: true as const, profile, demo: false as const };
+}
+
+/**
+ * Manager portal APIs. Requires a signed-in user with the `manager` role
+ * (managers are separate from the admin/staff roles and only see their own
+ * assigned staff, locations and reports).
+ */
+export async function requireManagerApi() {
+  if (!isSupabaseConfigured()) {
+    return {
+      ok: false as const,
+      response: NextResponse.json(
+        { error: "Sign-in is required for the manager portal." },
+        { status: 401 },
+      ),
+    };
+  }
+  const profile = await getSessionProfile();
+  if (!profile) {
+    return {
+      ok: false as const,
+      response: NextResponse.json({ error: "Unauthorized" }, { status: 401 }),
+    };
+  }
+  if (!profile.roles.includes("manager")) {
+    return {
+      ok: false as const,
+      response: NextResponse.json({ error: "Forbidden" }, { status: 403 }),
+    };
+  }
+  return { ok: true as const, profile, demo: false as const };
+}
+
+/** True when the service-role Supabase client needed by manager/admin APIs exists. */
+export function adminApiUnavailable() {
+  return !isSupabaseAdminConfigured();
 }

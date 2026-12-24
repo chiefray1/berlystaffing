@@ -45,3 +45,7 @@ export async function getSessionProfile(): Promise<SessionProfile | null> {
 export function isAdminRole(roles: AppRole[]) {
   return roles.some((r) => ["super_admin", "admin", "recruitment_manager", "hr_manager", "recruitment_officer"].includes(r));
 }
+
+export function isManagerRole(roles: string[]) {
+  return roles.includes("manager");
+}

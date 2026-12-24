@@ -62,6 +62,9 @@ export const TABLE_BY_COLLECTION: Record<string, string> = {
   role_permissions: "role_permissions",
   system_settings: "system_settings",
   employee_onboarding: "employee_onboarding",
+  manager_staff_assignments: "manager_staff_assignments",
+  manager_staff_locations: "manager_staff_locations",
+  manager_reports: "manager_reports",
 };
 
 export const COLUMNS: Record<string, string[]> = {
@@ -266,6 +269,20 @@ export const COLUMNS: Record<string, string[]> = {
     "created_at", "updated_at",
   ],
   user_roles: ["id", "user_id", "organization_id", "role", "created_at"],
+  manager_staff_assignments: [
+    "id", "organization_id", "manager_id", "staff_id", "assigned_location", "assigned_lat",
+    "assigned_lng", "current_location", "current_lat", "current_lng", "location_updated_at",
+    "status", "notes", "assigned_by", "created_at", "updated_at",
+  ],
+  manager_staff_locations: [
+    "id", "organization_id", "assignment_id", "staff_id", "manager_id", "location_label",
+    "latitude", "longitude", "accuracy_m", "recorded_at", "created_at",
+  ],
+  manager_reports: [
+    "id", "organization_id", "reference", "manager_id", "staff_id", "report_type", "title",
+    "content", "location", "report_date", "status", "review_note", "reviewed_by",
+    "reviewed_at", "created_at", "updated_at",
+  ],
 };
 
 export const ARRAY_COLUMNS = new Set([
@@ -280,7 +297,8 @@ export const NUMERIC_COLUMNS = new Set([
   "expected_salary", "salary", "salary_min", "salary_max", "gross_pay", "deductions",
   "net_pay", "overall_score", "quantity", "days", "vacancies", "rating", "allowances",
   "score", "progress", "years_experience", "start_year", "end_year", "number_of_wards",
-  "household_size", "size_bytes",
+  "household_size", "size_bytes", "assigned_lat", "assigned_lng", "current_lat",
+  "current_lng", "latitude", "longitude", "accuracy_m",
 ]);
 
 export function tableFor(collection: string) {

@@ -24,6 +24,7 @@ const ROLE_OPTIONS = [
   { key: "recruitment_manager", name: "Recruitment Manager" },
   { key: "hr_manager", name: "HR Manager" },
   { key: "recruitment_officer", name: "Recruitment Officer" },
+  { key: "manager", name: "Manager (Field Operations)" },
   { key: "client", name: "Client / Organisation" },
   { key: "employee", name: "Employee / Candidate" },
 ];

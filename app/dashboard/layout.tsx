@@ -11,6 +11,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
   if (isSupabaseConfigured()) {
     if (!profile) redirect("/login?next=/dashboard");
     if (!isAdminRole(profile.roles)) {
+      if (profile.roles.includes("manager")) redirect("/managers");
       if (profile.roles.includes("client")) redirect("/client-portal");
       if (profile.roles.includes("employee")) redirect("/employee-portal");
       redirect("/");

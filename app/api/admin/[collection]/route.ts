@@ -15,7 +15,8 @@ const ALLOWED = new Set([
   "task_comments", "candidate_matches", "candidate_skills", "candidate_experience",
   "candidate_education", "candidate_references", "client_contacts",
   "staffing_request_requirements", "notification_preferences", "role_permissions",
-  "system_settings", "employee_onboarding",
+  "system_settings", "employee_onboarding", "manager_staff_assignments",
+  "manager_staff_locations", "manager_reports",
 ]);
 
 function ok(collection: string) { return ALLOWED.has(collection); }
