@@ -252,6 +252,18 @@ export default function Page() {
       }
     >
       <div className="space-y-6">
+        {!loading && !data.configured && (
+          <div className="flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-7 text-amber-900">
+            <AlertCircle className="mt-1 h-4 w-4 flex-none" />
+            <span>
+              Supabase is not configured on this deployment, so creating manager accounts and assigning staff are
+              disabled. Add <code className="font-mono text-xs">NEXT_PUBLIC_SUPABASE_URL</code>,{" "}
+              <code className="font-mono text-xs">NEXT_PUBLIC_SUPABASE_ANON_KEY</code> and{" "}
+              <code className="font-mono text-xs">SUPABASE_SERVICE_ROLE_KEY</code> to the deployment environment
+              variables, then redeploy.
+            </span>
+          </div>
+        )}
         {error && (
           <div className="flex items-start gap-3 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
             <AlertCircle className="mt-0.5 h-4 w-4 flex-none" /><span>{error}</span>
