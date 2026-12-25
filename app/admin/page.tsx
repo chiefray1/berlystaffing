@@ -24,6 +24,7 @@ import {
   Inbox,
   LayoutDashboard,
   MapPin,
+  MapPinned,
   MessageSquare,
   ScrollText,
   Send,
@@ -84,6 +85,7 @@ const moduleGroups: { label: string; blurb: string; modules: ModuleItem[] }[] = 
     blurb: "Manager accounts, staff assignments, location tracking, and manager reports.",
     modules: [
       { title: "Managers & Assignments", href: "/dashboard/managers", description: "Create manager accounts, assign staff with assigned locations, and monitor current locations.", icon: UserRoundCog },
+      { title: "Staff Location Map", href: "/dashboard/staff-map", description: "Live map of every staff member's assigned deployment location and the current location recorded by their manager.", icon: MapPinned },
       { title: "Manager Reports", href: "/dashboard/manager-reports", description: "Review and acknowledge reports submitted by field managers.", icon: ClipboardCheck },
     ],
   },

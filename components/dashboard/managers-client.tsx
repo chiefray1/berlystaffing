@@ -10,7 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { StatusPill } from "@/components/dashboard/admin-collection-page";
 import {
   AlertCircle, CheckCircle2, ClipboardCheck, ExternalLink, FileText, Loader2, MapPin,
-  Navigation, Pencil, Plus, RefreshCw, Trash2, UserPlus, UserRoundCog, Users, X,
+  MapPinned, Navigation, Pencil, Plus, RefreshCw, Trash2, UserPlus, UserRoundCog, Users, X,
 } from "lucide-react";
 
 type Manager = {
@@ -240,6 +240,9 @@ export default function Page() {
       actions={
         <div className="flex flex-wrap items-center gap-2">
           <Button asChild variant="outline" size="sm">
+            <Link href="/dashboard/staff-map"><MapPinned className="h-4 w-4" /> Staff map</Link>
+          </Button>
+          <Button asChild variant="outline" size="sm">
             <Link href="/dashboard/manager-reports"><ClipboardCheck className="h-4 w-4" /> Manager reports {data.pendingReports > 0 && <span className="rounded-full bg-[#ffe5e1] px-2 text-xs text-[#b3261e]">{data.pendingReports}</span>}</Link>
           </Button>
           <Button variant="outline" size="sm" onClick={() => void load(true)} disabled={refreshing || loading}>
@@ -390,6 +393,9 @@ export default function Page() {
                   <div className="flex flex-wrap items-center gap-2">
                     <Button asChild size="sm" variant="outline">
                       <Link href={`/dashboard/manager-reports?manager=${encodeURIComponent(m.id)}`}><FileText className="h-3.5 w-3.5" /> Reports</Link>
+                    </Button>
+                    <Button asChild size="sm" variant="outline">
+                      <Link href={`/dashboard/staff-map?manager=${encodeURIComponent(m.id)}`}><MapPinned className="h-3.5 w-3.5" /> Map</Link>
                     </Button>
                     <Button type="button" size="sm" variant={m.isActive ? "outline" : "default"} disabled={saving} onClick={() => void toggleManager(m)}>
                       {m.isActive ? "Deactivate" : "Reactivate"}

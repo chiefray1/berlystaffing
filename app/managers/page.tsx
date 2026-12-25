@@ -49,7 +49,7 @@ export default async function Page() {
         <p className="text-sm font-semibold uppercase tracking-[0.12em] text-[#70817d]">Field operations</p>
         <h1 className="mt-3 font-display text-4xl text-[#223332]">Manager dashboard</h1>
         <p className="mt-3 max-w-2xl text-[16px] leading-8 text-[#667472]">
-          Manage the staff assigned to you, keep their assigned and current locations up to date, and send reports directly to the superadmin.
+          Manage the staff assigned to you, keep their assigned and current locations up to date, view them on the live map, and send reports directly to the superadmin.
         </p>
 
         {profile && (

@@ -6,9 +6,15 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { StatusPill } from "@/components/dashboard/admin-collection-page";
+import { StaffLocationMap } from "@/components/maps/staff-location-map";
+import {
+  normalizeManagerAssignments,
+  staffHasAssignedCoords,
+  staffHasCurrentCoords,
+} from "@/lib/maps/staff-locations";
 import {
   AlertCircle, CheckCircle2, ChevronDown, ChevronUp, Clock3, Crosshair, ExternalLink,
-  FileText, Loader2, MapPin, Navigation, RefreshCw, Send, UserRound, Users,
+  FileText, Loader2, Map as MapIcon, MapPin, Navigation, RefreshCw, Send, UserRound, Users,
 } from "lucide-react";
 
 type StaffInfo = {
@@ -117,7 +123,7 @@ export function ManagerPortalClient() {
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
-  const [tab, setTab] = useState<"staff" | "reports">("staff");
+  const [tab, setTab] = useState<"staff" | "map" | "reports">("staff");
   const [statusFilter, setStatusFilter] = useState("all");
   const [reportForm, setReportForm] = useState({
     reportType: "daily",
@@ -157,6 +163,21 @@ export function ManagerPortalClient() {
       await load();
     })();
   }, [load]);
+
+  // Keep the map fresh while a manager is viewing the Map tab.
+  useEffect(() => {
+    if (tab !== "map") return;
+    const timer = window.setInterval(() => {
+      void load(true);
+    }, 45000);
+    return () => window.clearInterval(timer);
+  }, [tab, load]);
+
+  const mapStaff = useMemo(() => normalizeManagerAssignments(assignments), [assignments]);
+  const mappedStaffCount = useMemo(
+    () => mapStaff.filter((s) => staffHasAssignedCoords(s) || staffHasCurrentCoords(s)).length,
+    [mapStaff],
+  );
 
   const flash = useCallback((message: string) => {
     setNotice(message);
@@ -238,7 +259,7 @@ export function ManagerPortalClient() {
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex rounded-xl border border-[#e6e0d8] bg-white p-1">
+        <div className="inline-flex flex-wrap rounded-xl border border-[#e6e0d8] bg-white p-1">
           <button
             type="button"
             onClick={() => setTab("staff")}
@@ -246,6 +267,14 @@ export function ManagerPortalClient() {
           >
             <Users className="h-4 w-4" /> My staff
             <span className="rounded-full bg-white/80 px-2 text-xs">{assignments.length}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setTab("map")}
+            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors ${tab === "map" ? "bg-[#e7efed] text-[#23413d]" : "text-[#5f6d6a] hover:text-[#23413d]"}`}
+          >
+            <MapIcon className="h-4 w-4" /> Map
+            <span className="rounded-full bg-white/80 px-2 text-xs">{mappedStaffCount}</span>
           </button>
           <button
             type="button"
@@ -319,6 +348,15 @@ export function ManagerPortalClient() {
             </div>
           )}
         </div>
+      ) : tab === "map" ? (
+        <StaffLocationMap
+          staff={mapStaff}
+          title="Staff location map"
+          subtitle="See where each of your assigned staff is deployed and where they were last recorded, all on one map."
+          height={560}
+          showManager={false}
+          emptyMessage="No staff are assigned to you yet. When the superadmin assigns staff with map coordinates, they will appear here."
+        />
       ) : (
         <div className="grid gap-6 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)]">
           <form onSubmit={submitReport} className="h-fit rounded-2xl border border-[#e6e0d8] bg-white p-6">
