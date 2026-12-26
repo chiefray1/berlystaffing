@@ -18,7 +18,7 @@ export default async function Page() {
     if (!profile.roles.includes("manager")) {
       if (isAdminRole(profile.roles)) redirect("/dashboard");
       if (profile.roles.includes("client")) redirect("/client-portal");
-      if (profile.roles.includes("employee")) redirect("/employee-portal");
+      if (profile.roles.includes("employee")) redirect("/staff-portal");
       redirect("/");
     }
   }

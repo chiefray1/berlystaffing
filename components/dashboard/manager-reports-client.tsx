@@ -19,6 +19,8 @@ type Report = {
   content?: string | null;
   location?: string | null;
   reportDate?: string | null;
+  periodStart?: string | null;
+  periodEnd?: string | null;
   status?: string | null;
   reviewNote?: string | null;
   reviewedAt?: string | null;
@@ -32,6 +34,7 @@ type Report = {
 const REPORT_TYPES: Record<string, string> = {
   daily: "Daily report",
   weekly: "Weekly report",
+  monthly: "Monthly report",
   attendance: "Attendance",
   location: "Location update",
   incident: "Incident report",
@@ -237,6 +240,11 @@ export function ManagerReportsClient({ initialManagerId = "" }: { initialManager
 
                   <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#7a8683]">
                     {r.reportDate && <span>Report date: {r.reportDate}</span>}
+                    {r.periodStart && r.periodEnd && (
+                      <span className="rounded-full bg-[#f1eeea] px-2.5 py-0.5 font-medium text-[#5f6d6a]">
+                        Period: {r.periodStart} to {r.periodEnd}
+                      </span>
+                    )}
                     {r.location && <span className="inline-flex items-center gap-1.5"><MapPin className="h-3.5 w-3.5" /> {r.location}</span>}
                     {r.staffName && <span className="inline-flex items-center gap-1.5"><UserRound className="h-3.5 w-3.5" /> {r.staffName}</span>}
                     {r.reviewedAt && <span>Last reviewed: {fmtDateTime(r.reviewedAt)}</span>}

@@ -65,6 +65,8 @@ type Report = {
   content?: string | null;
   location?: string | null;
   reportDate?: string | null;
+  periodStart?: string | null;
+  periodEnd?: string | null;
   status?: string | null;
   reviewNote?: string | null;
   reviewedAt?: string | null;
@@ -82,6 +84,7 @@ const STATUS_OPTIONS = [
 const REPORT_TYPE_OPTIONS = [
   { value: "daily", label: "Daily report" },
   { value: "weekly", label: "Weekly report" },
+  { value: "monthly", label: "Monthly report" },
   { value: "attendance", label: "Attendance" },
   { value: "location", label: "Location update" },
   { value: "incident", label: "Incident report" },
@@ -130,6 +133,8 @@ export function ManagerPortalClient() {
     staffId: "",
     title: "",
     reportDate: new Date().toISOString().slice(0, 10),
+    periodStart: "",
+    periodEnd: "",
     location: "",
     content: "",
   });
@@ -224,6 +229,8 @@ export function ManagerPortalClient() {
         staffId: "",
         title: "",
         reportDate: new Date().toISOString().slice(0, 10),
+        periodStart: "",
+        periodEnd: "",
         location: "",
         content: "",
       });
@@ -379,6 +386,26 @@ export function ManagerPortalClient() {
                   <Input id="reportDate" type="date" value={reportForm.reportDate} onChange={(e) => setReportForm({ ...reportForm, reportDate: e.target.value })} />
                 </div>
               </div>
+              {(reportForm.reportType === "weekly" || reportForm.reportType === "monthly") && (
+                <div className="rounded-xl border border-[#e6e0d8] bg-[#faf8f5] p-4">
+                  <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#7a8683]">
+                    {reportForm.reportType === "weekly" ? "Week covered" : "Month covered"}
+                  </p>
+                  <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                    <div className="space-y-1.5">
+                      <Label htmlFor="periodStart">Period start</Label>
+                      <Input id="periodStart" type="date" value={reportForm.periodStart} onChange={(e) => setReportForm({ ...reportForm, periodStart: e.target.value })} />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label htmlFor="periodEnd">Period end</Label>
+                      <Input id="periodEnd" type="date" value={reportForm.periodEnd} onChange={(e) => setReportForm({ ...reportForm, periodEnd: e.target.value })} />
+                    </div>
+                  </div>
+                  <p className="mt-2 text-xs leading-5 text-[#7a8683]">
+                    Leave both blank to use {reportForm.reportType === "weekly" ? "this week (Monday–Sunday)" : "this month (1st–last day)"}.
+                  </p>
+                </div>
+              )}
               <div className="space-y-2">
                 <Label htmlFor="reportStaff">Related staff (optional)</Label>
                 <select id="reportStaff" className={selectClass} value={reportForm.staffId} onChange={(e) => setReportForm({ ...reportForm, staffId: e.target.value })}>
@@ -415,7 +442,7 @@ export function ManagerPortalClient() {
               <div className="rounded-2xl border border-dashed border-[#d9d3ca] bg-white p-10 text-center">
                 <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#f1eeea] text-[#5f6d6a]"><FileText className="h-5 w-5" /></div>
                 <h3 className="mt-4 text-lg font-semibold text-[#243332]">No reports sent yet</h3>
-                <p className="mx-auto mt-2 max-w-sm text-sm leading-7 text-[#6a7a77]">Use the form to send your first daily, attendance, location or incident report to the superadmin.</p>
+                <p className="mx-auto mt-2 max-w-sm text-sm leading-7 text-[#6a7a77]">Use the form to send your first daily, weekly, monthly, attendance, location or incident report to the superadmin.</p>
               </div>
             ) : (
               reports.map((r) => (
@@ -434,6 +461,7 @@ export function ManagerPortalClient() {
                   <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#7a8683]">
                     <span className="inline-flex items-center gap-1.5"><Clock3 className="h-3.5 w-3.5" /> {fmtDateTime(r.createdAt)}</span>
                     {r.reportDate && <span>Report date: {r.reportDate}</span>}
+                    {r.periodStart && r.periodEnd && <span>Period: {r.periodStart} to {r.periodEnd}</span>}
                     {r.location && <span className="inline-flex items-center gap-1.5"><MapPin className="h-3.5 w-3.5" /> {r.location}</span>}
                     {r.staffId && (
                       <span className="inline-flex items-center gap-1.5">

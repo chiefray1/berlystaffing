@@ -426,7 +426,12 @@ export default function StaffRegistrationsPage() {
                   <DetailItem label="Phone" value={text(selected, "phone")} />
                   <DetailItem label="Alternate phone" value={text(selected, "alternate_phone")} />
                   <DetailItem label="Email" value={text(selected, "email")} />
-                  <DetailItem label="Address" value={text(selected, "address")} />
+                  <DetailItem
+                    label="House address"
+                    value={text(selected, "house_address") || text(selected, "address")}
+                  />
+                  <DetailItem label="BVN" value={text(selected, "bvn")} />
+                  <DetailItem label="NIN" value={text(selected, "nin")} />
                   <DetailItem label="City / LGA" value={text(selected, "city")} />
                   <DetailItem label="State of residence" value={text(selected, "state_of_residence")} />
                   <DetailItem label="State of origin" value={text(selected, "state_of_origin")} />

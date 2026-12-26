@@ -65,6 +65,8 @@ export const TABLE_BY_COLLECTION: Record<string, string> = {
   manager_staff_assignments: "manager_staff_assignments",
   manager_staff_locations: "manager_staff_locations",
   manager_reports: "manager_reports",
+  client_staff_allocations: "client_staff_allocations",
+  client_feedback: "client_feedback",
 };
 
 export const COLUMNS: Record<string, string[]> = {
@@ -156,7 +158,8 @@ export const COLUMNS: Record<string, string[]> = {
   ],
   staff_registrations: [
     "id", "organization_id", "reference", "title", "full_name", "phone", "alternate_phone",
-    "email", "address", "city", "state_of_residence", "state_of_origin", "staff_categories",
+    "email", "address", "house_address", "bvn", "nin", "city", "state_of_residence",
+    "state_of_origin", "staff_categories",
     "other_staff_category", "work_arrangement", "preferred_location", "availability",
     "expected_salary", "years_experience", "skills", "experience_summary", "qualifications",
     "referee_name", "referee_phone", "referee_relationship", "photo_url", "resume_url",
@@ -185,7 +188,8 @@ export const COLUMNS: Record<string, string[]> = {
   ],
   attendance_records: [
     "id", "organization_id", "employee_id", "employee_name", "work_date", "clock_in",
-    "clock_out", "status", "notes", "created_at", "updated_at",
+    "clock_out", "clock_in_at", "clock_out_at", "worked_minutes", "status", "notes",
+    "created_at", "updated_at",
   ],
   audit_logs: [
     "id", "organization_id", "actor_id", "actor_email", "action", "entity_type", "entity_id",
@@ -280,8 +284,17 @@ export const COLUMNS: Record<string, string[]> = {
   ],
   manager_reports: [
     "id", "organization_id", "reference", "manager_id", "staff_id", "report_type", "title",
-    "content", "location", "report_date", "status", "review_note", "reviewed_by",
-    "reviewed_at", "created_at", "updated_at",
+    "content", "location", "report_date", "period_start", "period_end", "status",
+    "review_note", "reviewed_by", "reviewed_at", "created_at", "updated_at",
+  ],
+  client_staff_allocations: [
+    "id", "organization_id", "client_user_id", "employee_id", "position", "work_location",
+    "start_date", "end_date", "status", "notes", "allocated_by", "created_at", "updated_at",
+  ],
+  client_feedback: [
+    "id", "organization_id", "client_user_id", "staff_id", "reference", "feedback_type",
+    "subject", "message", "status", "review_note", "reviewed_by", "reviewed_at",
+    "created_at", "updated_at",
   ],
 };
 
@@ -298,7 +311,7 @@ export const NUMERIC_COLUMNS = new Set([
   "net_pay", "overall_score", "quantity", "days", "vacancies", "rating", "allowances",
   "score", "progress", "years_experience", "start_year", "end_year", "number_of_wards",
   "household_size", "size_bytes", "assigned_lat", "assigned_lng", "current_lat",
-  "current_lng", "latitude", "longitude", "accuracy_m",
+  "current_lng", "latitude", "longitude", "accuracy_m", "worked_minutes",
 ]);
 
 export function tableFor(collection: string) {

@@ -7,7 +7,39 @@ import { logAudit } from "@/lib/services/audit";
 
 export const dynamic = "force-dynamic";
 
-const REPORT_TYPES = ["daily", "weekly", "incident", "attendance", "location", "general"] as const;
+const REPORT_TYPES = ["daily", "weekly", "monthly", "incident", "attendance", "location", "general"] as const;
+
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+function parseIsoDate(value: string): Date | null {
+  if (!DATE_RE.test(value)) return null;
+  const date = new Date(`${value}T00:00:00Z`);
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+
+function isoDate(date: Date) {
+  return date.toISOString().slice(0, 10);
+}
+
+/** Monday–Sunday of the week containing `today` (YYYY-MM-DD). */
+function currentWeekRange(today: string) {
+  const date = parseIsoDate(today) ?? new Date();
+  const day = date.getUTCDay();
+  const offsetToMonday = (day + 6) % 7;
+  const start = new Date(date);
+  start.setUTCDate(date.getUTCDate() - offsetToMonday);
+  const end = new Date(start);
+  end.setUTCDate(start.getUTCDate() + 6);
+  return { start: isoDate(start), end: isoDate(end) };
+}
+
+/** First–last day of the month containing `today` (YYYY-MM-DD). */
+function currentMonthRange(today: string) {
+  const date = parseIsoDate(today) ?? new Date();
+  const start = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), 1));
+  const end = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + 1, 0));
+  return { start: isoDate(start), end: isoDate(end) };
+}
 
 export async function GET() {
   const auth = await requireManagerApi();
@@ -71,6 +103,32 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Choose a valid report type." }, { status: 400 });
     }
 
+    const periodStartRaw = String(body.periodStart ?? "").trim();
+    const periodEndRaw = String(body.periodEnd ?? "").trim();
+    let periodStart: string | null = null;
+    let periodEnd: string | null = null;
+    if (periodStartRaw || periodEndRaw) {
+      if (!parseIsoDate(periodStartRaw) || !parseIsoDate(periodEndRaw)) {
+        return NextResponse.json(
+          { error: "Provide both a valid period start and period end date." },
+          { status: 400 },
+        );
+      }
+      if (periodEndRaw < periodStartRaw) {
+        return NextResponse.json(
+          { error: "The period end date must be on or after the period start date." },
+          { status: 400 },
+        );
+      }
+      periodStart = periodStartRaw;
+      periodEnd = periodEndRaw;
+    } else if (reportType === "weekly" || reportType === "monthly") {
+      const today = new Date().toISOString().slice(0, 10);
+      const range = reportType === "weekly" ? currentWeekRange(today) : currentMonthRange(today);
+      periodStart = range.start;
+      periodEnd = range.end;
+    }
+
     const admin = createAdminClient();
     const orgId = await getOrgId(admin);
     if (!orgId) return NextResponse.json({ error: "Organisation not found." }, { status: 500 });
@@ -108,6 +166,8 @@ export async function POST(req: NextRequest) {
         content,
         location: location || null,
         report_date: reportDate,
+        period_start: periodStart,
+        period_end: periodEnd,
         status: "submitted",
       })
       .select("*")
@@ -133,7 +193,7 @@ export async function POST(req: NextRequest) {
       entityId: String(created.id),
       actorId: auth.profile.id,
       actorEmail: auth.profile.email,
-      details: { reference, reportType, staffId: linkedStaffId },
+      details: { reference, reportType, staffId: linkedStaffId, periodStart, periodEnd },
     });
 
     return NextResponse.json({ ok: true, report: camelRow(created) }, { status: 201 });

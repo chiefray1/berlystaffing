@@ -50,6 +50,9 @@ export type StaffRegistrationInput = {
   alternatePhone?: string;
   email: string;
   address?: string;
+  houseAddress?: string;
+  bvn?: string;
+  nin?: string;
   city?: string;
   stateOfResidence?: string;
   stateOfOrigin?: string;
@@ -352,7 +355,10 @@ export async function createStaffRegistration(input: StaffRegistrationInput) {
       phone: input.phone,
       alternate_phone: input.alternatePhone || null,
       email: input.email,
-      address: input.address || null,
+      address: input.address || input.houseAddress || null,
+      house_address: input.houseAddress || null,
+      bvn: input.bvn || null,
+      nin: input.nin || null,
       city: input.city || null,
       state_of_residence: input.stateOfResidence || null,
       state_of_origin: input.stateOfOrigin || null,
@@ -397,7 +403,10 @@ export async function createStaffRegistration(input: StaffRegistrationInput) {
     phone: input.phone,
     alternatePhone: input.alternatePhone || "",
     email: input.email,
-    address: input.address || "",
+    address: input.address || input.houseAddress || "",
+    houseAddress: input.houseAddress || "",
+    bvn: input.bvn || "",
+    nin: input.nin || "",
     city: input.city || "",
     stateOfResidence: input.stateOfResidence || "",
     stateOfOrigin: input.stateOfOrigin || "",
@@ -438,7 +447,7 @@ async function notifyStaffRegistration(input: StaffRegistrationInput, reference:
   await notifySubmission({
     staffSubject: `New staff registration ${reference}`,
     staffTitle: "New staff registration",
-    staffBody: `<p><strong>${esc(input.title)} ${esc(input.fullName)}</strong> submitted the Staff Registration Form.</p><p>Reference: ${reference}<br/>Phone: ${esc(input.phone)}${input.alternatePhone ? ` / ${esc(input.alternatePhone)}` : ""}<br/>Email: ${esc(input.email)}</p><p><strong>Roles:</strong> ${roles || "—"}<br/><strong>Work arrangement:</strong> ${esc(input.workArrangement || "—")}<br/><strong>Availability:</strong> ${esc(input.availability || "—")}<br/><strong>Location:</strong> ${esc([input.city, input.stateOfResidence].filter(Boolean).join(", ") || "—")}<br/><strong>Passport photograph:</strong> ${input.photoUrl ? `<a href="${esc(input.photoUrl)}">View photo</a>` : "—"}<br/><strong>Resume/CV:</strong> ${input.resumeUrl ? `<a href="${esc(input.resumeUrl)}">View resume</a>` : "—"}</p><p>Declaration signed as ${esc(declarationName)}.</p>`,
+    staffBody: `<p><strong>${esc(input.title)} ${esc(input.fullName)}</strong> submitted the Staff Registration Form.</p><p>Reference: ${reference}<br/>Phone: ${esc(input.phone)}${input.alternatePhone ? ` / ${esc(input.alternatePhone)}` : ""}<br/>Email: ${esc(input.email)}<br/>House address: ${esc(input.houseAddress || input.address || "—")}<br/>BVN: ${esc(input.bvn || "—")}<br/>NIN: ${esc(input.nin || "—")}</p><p><strong>Roles:</strong> ${roles || "—"}<br/><strong>Work arrangement:</strong> ${esc(input.workArrangement || "—")}<br/><strong>Availability:</strong> ${esc(input.availability || "—")}<br/><strong>Location:</strong> ${esc([input.city, input.stateOfResidence].filter(Boolean).join(", ") || "—")}<br/><strong>Passport photograph:</strong> ${input.photoUrl ? `<a href="${esc(input.photoUrl)}">View photo</a>` : "—"}<br/><strong>Resume/CV:</strong> ${input.resumeUrl ? `<a href="${esc(input.resumeUrl)}">View resume</a>` : "—"}</p><p>Declaration signed as ${esc(declarationName)}.</p>`,
     ackSubject: `We received your staff registration (${reference})`,
     ackTitle: "Your staff registration is with Beryl",
     ackBody: `<p>Dear ${esc(input.title)} ${esc(input.fullName)},</p><p>Thank you for registering with Beryl Technology Ltd. We have received your Staff Registration Form, including your signed declaration.</p><p>Your reference is <strong>${reference}</strong>. A recruiter will review your details and contact you using the information you provided when a suitable opportunity comes up.</p><p>Warm regards,<br/>Beryl Technology Ltd.</p>`,

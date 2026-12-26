@@ -35,6 +35,7 @@ const navGroups = [
     label: "Clients & placements",
     items: [
       { label: "Clients", href: "/dashboard/clients", icon: Building2 },
+      { label: "Client Allocations", href: "/dashboard/client-allocations", icon: Users },
       { label: "Client Registrations", href: "/dashboard/client-registrations", icon: FileSignature },
       { label: "Staff Registrations", href: "/dashboard/staff-registrations", icon: UserPlus },
       { label: "Staffing Requests", href: "/dashboard/staffing-requests", icon: FileText },
@@ -50,6 +51,7 @@ const navGroups = [
       { label: "Onboarding", href: "/dashboard/onboarding", icon: ClipboardList },
       { label: "Documents", href: "/dashboard/documents", icon: FileStack },
       { label: "Attendance & Leave", href: "/dashboard/attendance", icon: Clock3 },
+      { label: "Staff Clock Records", href: "/dashboard/staff-attendance", icon: CalendarClock },
       { label: "Performance", href: "/dashboard/performance", icon: Star },
       { label: "Training", href: "/dashboard/training", icon: GraduationCap },
       { label: "Exits & Clearance", href: "/dashboard/exits", icon: DoorOpen },
@@ -66,6 +68,7 @@ const navGroups = [
     label: "Communication",
     items: [
       { label: "Communications", href: "/dashboard/communications", icon: MessageSquare },
+      { label: "Client Feedback", href: "/dashboard/client-feedback", icon: MessageSquare },
       { label: "Contact Enquiries", href: "/dashboard/contact-enquiries", icon: Inbox },
     ],
   },

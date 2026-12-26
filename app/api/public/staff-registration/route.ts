@@ -19,6 +19,19 @@ const schema = z
     alternatePhone: z.string().trim().max(40).optional().default(""),
     email: z.string().trim().email().max(200),
     address: z.string().trim().max(300).optional().default(""),
+    houseAddress: z
+      .string()
+      .trim()
+      .min(5, "Enter your house address.")
+      .max(300, "House address must be 300 characters or fewer."),
+    bvn: z
+      .string()
+      .trim()
+      .regex(/^\d{11}$/, "Enter a valid 11-digit BVN."),
+    nin: z
+      .string()
+      .trim()
+      .regex(/^\d{11}$/, "Enter a valid 11-digit NIN."),
     city: z.string().trim().max(100).optional().default(""),
     stateOfResidence: z.string().trim().max(100).optional().default(""),
     stateOfOrigin: z.string().trim().max(100).optional().default(""),
@@ -98,6 +111,9 @@ export async function POST(req: NextRequest) {
       );
       const photoIssue = issues.some((issue) => issue.path.includes("photoUrl"));
       const resumeIssue = issues.some((issue) => issue.path.includes("resumeUrl"));
+      const houseAddressIssue = issues.some((issue) => issue.path.includes("houseAddress"));
+      const bvnIssue = issues.some((issue) => issue.path.includes("bvn"));
+      const ninIssue = issues.some((issue) => issue.path.includes("nin"));
       let message = "Please check your details and try again.";
       if (categoriesIssue) {
         message = "Please select at least one staff role or describe the role you are looking for.";
@@ -107,6 +123,12 @@ export async function POST(req: NextRequest) {
         message = "Please upload your passport photograph before submitting your registration.";
       } else if (resumeIssue) {
         message = "Please upload your resume/CV for the professional role you selected.";
+      } else if (houseAddressIssue) {
+        message = "Please enter your house address.";
+      } else if (bvnIssue) {
+        message = "Enter a valid 11-digit BVN.";
+      } else if (ninIssue) {
+        message = "Enter a valid 11-digit NIN.";
       }
       return NextResponse.json({ error: message }, { status: 400 });
     }

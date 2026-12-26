@@ -227,9 +227,9 @@ export function AdminCollectionPage({
 export function StatusPill({ value }: { value: unknown }) {
   const v = String(value || "").toLowerCase();
   const tone =
-    ["hired", "active", "approved", "completed", "signed", "resolved", "active_placement", "placement_confirmed", "placed", "responded", "sent"].includes(v) ? "bg-[#e7f2ec] text-[#356a56]" :
-    ["rejected", "withdrawn", "cancelled", "failed", "overdue", "expired", "terminated", "declined", "expired_link"].includes(v) ? "bg-[#f9ecec] text-[#a44f4f]" :
-    ["pending", "new_application", "submitted", "draft", "review", "screening", "under_review", "in_progress", "onboarding", "new", "ready", "partial", "queued"].includes(v) ? "bg-[#f5efe3] text-[#8a6530]" :
+    ["hired", "active", "present", "resolved", "approved", "completed", "signed", "active_placement", "placement_confirmed", "placed", "responded", "sent"].includes(v) ? "bg-[#e7f2ec] text-[#356a56]" :
+    ["rejected", "withdrawn", "cancelled", "absent", "failed", "overdue", "expired", "terminated", "declined", "expired_link"].includes(v) ? "bg-[#f9ecec] text-[#a44f4f]" :
+    ["pending", "new_application", "submitted", "draft", "review", "under_review", "reopened", "in_progress", "onboarding", "new", "ready", "partial", "queued"].includes(v) ? "bg-[#f5efe3] text-[#8a6530]" :
     ["shortlisted", "interview_scheduled", "interview_completed", "selected", "scheduled", "contacted"].includes(v) ? "bg-[#eaf0f6] text-[#4f6d8a]" :
     "bg-[#f1eeea] text-[#5f6d6a]";
   const label = String(value || "—").replace(/_/g, " ");

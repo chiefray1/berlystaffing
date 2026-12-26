@@ -20,6 +20,7 @@ export default async function Page() {
             <span className="font-display text-xl text-[#243332]">{siteConfig.name}</span>
           </Link>
           <div className="flex items-center gap-4 text-sm">
+            <Link href="/staff-portal" className="text-[#5f6d6a] hover:text-[#23413d]">Staff dashboard</Link>
             <Link href="/candidate-portal" className="text-[#5f6d6a] hover:text-[#23413d]">Candidate portal</Link>
             <Link href="/" className="text-[#5f6d6a] hover:text-[#23413d]">Home</Link>
           </div>

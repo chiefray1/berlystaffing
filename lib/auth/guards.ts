@@ -52,6 +52,37 @@ export async function requireManagerApi() {
   return { ok: true as const, profile, demo: false as const };
 }
 
+/**
+ * Signed-in portal APIs (client portal, staff portal). There is no demo
+ * bypass: the caller must be signed in and hold at least one of the allowed
+ * roles.
+ */
+export async function requirePortalRoleApi(allowed: AppRole[]) {
+  if (!isSupabaseConfigured()) {
+    return {
+      ok: false as const,
+      response: NextResponse.json(
+        { error: "Sign-in is not configured on this deployment." },
+        { status: 503 },
+      ),
+    };
+  }
+  const profile = await getSessionProfile();
+  if (!profile) {
+    return {
+      ok: false as const,
+      response: NextResponse.json({ error: "Unauthorized" }, { status: 401 }),
+    };
+  }
+  if (!allowed.some((role) => profile.roles.includes(role))) {
+    return {
+      ok: false as const,
+      response: NextResponse.json({ error: "Forbidden" }, { status: 403 }),
+    };
+  }
+  return { ok: true as const, profile };
+}
+
 /** True when the service-role Supabase client needed by manager/admin APIs exists. */
 export function adminApiUnavailable() {
   return !isSupabaseAdminConfigured();

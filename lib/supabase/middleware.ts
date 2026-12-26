@@ -30,7 +30,7 @@ export async function updateSession(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   const path = request.nextUrl.pathname;
-  const protectedPrefixes = ["/dashboard", "/admin", "/managers", "/maangers", "/candidate-portal", "/employee-portal", "/client-portal"];
+  const protectedPrefixes = ["/dashboard", "/admin", "/managers", "/maangers", "/candidate-portal", "/employee-portal", "/staff-portal", "/client-portal"];
   const isProtected = protectedPrefixes.some((p) => path === p || path.startsWith(p + "/"));
 
   if (isProtected && !user) {
@@ -64,25 +64,32 @@ export async function updateSession(request: NextRequest) {
 
     const isManagerPortal = path === "/managers" || path.startsWith("/managers/") || path === "/maangers" || path.startsWith("/maangers/");
     if (isManagerPortal && !isManager) {
-      return redirectTo(isStaff ? "/dashboard/managers" : isClient ? "/client-portal" : isEmployee ? "/employee-portal" : "/");
+      return redirectTo(isStaff ? "/dashboard/managers" : isClient ? "/client-portal" : isEmployee ? "/staff-portal" : "/");
     }
 
     if (path === "/dashboard" || path.startsWith("/dashboard/")) {
       if (isManager && !isStaff) return redirectTo("/managers");
-      if (!isStaff) return redirectTo(isClient ? "/client-portal" : isEmployee ? "/employee-portal" : "/");
+      if (!isStaff) return redirectTo(isClient ? "/client-portal" : isEmployee ? "/staff-portal" : "/");
     }
 
     if (path === "/admin" || path.startsWith("/admin/")) {
       if (isManager && !isStaff) return redirectTo("/managers");
-      if (!isStaff) return redirectTo(isClient ? "/client-portal" : isEmployee ? "/employee-portal" : "/");
+      if (!isStaff) return redirectTo(isClient ? "/client-portal" : isEmployee ? "/staff-portal" : "/");
     }
 
     if (path === "/client-portal" && !isClient && !isStaff) {
-      return redirectTo(isEmployee ? "/employee-portal" : isManager ? "/managers" : "/");
+      return redirectTo(isEmployee ? "/staff-portal" : isManager ? "/managers" : "/");
     }
 
     if (path === "/employee-portal" && !isEmployee && !isStaff) {
       return redirectTo(isClient ? "/client-portal" : isManager ? "/managers" : "/");
+    }
+
+    if (path === "/staff-portal" && !isEmployee) {
+      if (isStaff) return redirectTo("/dashboard");
+      if (isClient) return redirectTo("/client-portal");
+      if (isManager) return redirectTo("/managers");
+      return redirectTo("/");
     }
   }
 

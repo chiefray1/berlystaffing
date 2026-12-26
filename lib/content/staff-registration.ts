@@ -73,6 +73,9 @@ export type StaffRegistrationPayload = {
   alternatePhone?: string;
   email: string;
   address?: string;
+  houseAddress: string;
+  bvn: string;
+  nin: string;
   city?: string;
   stateOfResidence?: string;
   stateOfOrigin?: string;

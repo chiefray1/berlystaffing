@@ -27,9 +27,12 @@ type FormFields = {
   phone: string;
   alternatePhone: string;
   email: string;
-  address: string;
+  houseAddress: string;
+  bvn: string;
+  nin: string;
   city: string;
   stateOfResidence: string;
+  address: string;
   stateOfOrigin: string;
   otherStaffCategory: string;
   preferredLocation: string;
@@ -49,9 +52,12 @@ const emptyForm: FormFields = {
   phone: "",
   alternatePhone: "",
   email: "",
-  address: "",
+  houseAddress: "",
+  bvn: "",
+  nin: "",
   city: "",
   stateOfResidence: "",
+  address: "",
   stateOfOrigin: "",
   otherStaffCategory: "",
   preferredLocation: "",
@@ -151,11 +157,16 @@ export function StaffRegistrationFlow({ today }: { today: string }) {
     e.preventDefault();
     setError("");
 
+    const bvnDigits = form.bvn.replace(/\D/g, "");
+    const ninDigits = form.nin.replace(/\D/g, "");
     const missing: string[] = [];
     if (!form.title) missing.push("title");
     if (!form.fullName.trim()) missing.push("full name");
     if (!form.phone.trim()) missing.push("phone number");
     if (!form.email.trim()) missing.push("email address");
+    if (form.houseAddress.trim().length < 5) missing.push("house address");
+    if (!bvnDigits) missing.push("BVN");
+    if (!ninDigits) missing.push("NIN");
     if (roles.length === 0 && !form.otherStaffCategory.trim()) {
       missing.push("the role(s) you are interested in");
     }
@@ -168,6 +179,14 @@ export function StaffRegistrationFlow({ today }: { today: string }) {
     if (!declarationAccepted) missing.push("declaration acknowledgement");
     if (missing.length > 0) {
       setError(`Please complete: ${missing.join(", ")}.`);
+      return;
+    }
+    if (bvnDigits.length !== 11) {
+      setError("Enter a valid 11-digit BVN.");
+      return;
+    }
+    if (ninDigits.length !== 11) {
+      setError("Enter a valid 11-digit NIN.");
       return;
     }
 
@@ -183,6 +202,9 @@ export function StaffRegistrationFlow({ today }: { today: string }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...form,
+          houseAddress: form.houseAddress.trim(),
+          bvn: bvnDigits,
+          nin: ninDigits,
           staffCategories: roles,
           workArrangement,
           availability,
@@ -356,14 +378,60 @@ export function StaffRegistrationFlow({ today }: { today: string }) {
                       required
                     />
                   </Field>
-                  <Field label="Residential address" htmlFor="staff-address" className="sm:col-span-2">
+                  <Field
+                    label="House address"
+                    htmlFor="staff-houseAddress"
+                    required
+                    className="sm:col-span-2"
+                    hint="Enter the full house address where you currently live."
+                  >
                     <Input
-                      id="staff-address"
-                      value={form.address}
-                      onChange={(e) => setField("address", e.target.value)}
-                      placeholder="House address"
+                      id="staff-houseAddress"
+                      value={form.houseAddress}
+                      onChange={(e) => setField("houseAddress", e.target.value)}
+                      placeholder="House number, street, area, town"
                       autoComplete="street-address"
+                      minLength={5}
                       maxLength={300}
+                      required
+                    />
+                  </Field>
+                  <Field
+                    label="Bank Verification Number (BVN)"
+                    htmlFor="staff-bvn"
+                    required
+                    hint="Your 11-digit BVN."
+                  >
+                    <Input
+                      id="staff-bvn"
+                      type="text"
+                      inputMode="numeric"
+                      value={form.bvn}
+                      onChange={(e) => setField("bvn", e.target.value.replace(/\D/g, "").slice(0, 11))}
+                      placeholder="11-digit BVN"
+                      pattern="\d{11}"
+                      maxLength={11}
+                      autoComplete="off"
+                      required
+                    />
+                  </Field>
+                  <Field
+                    label="National Identification Number (NIN)"
+                    htmlFor="staff-nin"
+                    required
+                    hint="Your 11-digit NIN."
+                  >
+                    <Input
+                      id="staff-nin"
+                      type="text"
+                      inputMode="numeric"
+                      value={form.nin}
+                      onChange={(e) => setField("nin", e.target.value.replace(/\D/g, "").slice(0, 11))}
+                      placeholder="11-digit NIN"
+                      pattern="\d{11}"
+                      maxLength={11}
+                      autoComplete="off"
+                      required
                     />
                   </Field>
                   <Field label="City / LGA" htmlFor="staff-city">
