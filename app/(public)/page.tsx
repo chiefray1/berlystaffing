@@ -11,6 +11,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { EntryModal } from "@/components/website/entry-modal";
 import { SkillsGallery } from "@/components/website/skills-gallery";
 import { serviceAreas, siteConfig } from "@/lib/site";
 import {
@@ -57,6 +58,7 @@ const moreServices = [
 export default function HomePage() {
   return (
     <>
+      <EntryModal />
       {/* Hero */}
       <section className="relative isolate flex min-h-[510px] items-center overflow-hidden border-b border-[#d8dfe7] bg-[#0c2a6c] sm:min-h-[590px]">
         <Image

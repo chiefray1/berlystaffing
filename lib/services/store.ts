@@ -13,6 +13,7 @@ import { COLUMNS, camelRow, tableFor, toDbPayload, toSnake } from "./schema";
 import { isEmailConfigured, sendEmail, wrapEmailHtml } from "@/lib/integrations/email";
 import { CLIENT_SOP_REFERENCE } from "@/lib/content/client-sop";
 import { todayIso } from "@/lib/content/client-registration";
+import { cleaningServiceLabel } from "@/lib/content/cleaning";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 export type ClientRegistrationInput = {
@@ -91,6 +92,19 @@ export type JobApplicationInput = {
 
 export type ContactInput = {
   name: string; email: string; phone?: string; subject?: string; message: string;
+};
+
+export type CleaningBookingInput = {
+  fullName: string;
+  phone: string;
+  email: string;
+  service: string;
+  propertyLocation: string;
+  propertyType: string;
+  bedrooms?: number | null;
+  bathrooms?: number | null;
+  preferredDate: string;
+  instructions?: string;
 };
 
 const DEFAULT_ORG_SLUG = process.env.DEFAULT_ORGANIZATION_SLUG || "beryl";
@@ -750,6 +764,65 @@ export async function createContactEnquiry(input: ContactInput) {
     ackBody: `<p>Dear ${input.name},</p><p>Thank you for contacting Beryl Technology Ltd. We have received your message and will reply within one business day.</p><p>Your reference is <strong>${reference}</strong>.</p><p>Warm regards,<br/>Beryl Technology Ltd.</p>`,
     applicantEmail: input.email,
   });
+  return { reference, stored: "local" as const };
+}
+
+export async function createCleaningBooking(input: CleaningBookingInput) {
+  const reference = makeRef("BCB");
+  const serviceLabel = cleaningServiceLabel(input.service);
+  const mail = {
+    staffSubject: `New cleaning booking ${reference}`,
+    staffTitle: "New cleaning booking request",
+    staffBody: `<p><strong>${input.fullName}</strong> requested <strong>${serviceLabel}</strong> in ${input.propertyLocation} (${input.propertyType}).</p><p>Reference: ${reference}<br/>Phone: ${input.phone}<br/>Email: ${input.email}<br/>Preferred date: ${input.preferredDate}<br/>Bedrooms: ${input.bedrooms ?? "—"}<br/>Bathrooms: ${input.bathrooms ?? "—"}</p><p>${input.instructions || ""}</p>`,
+    ackSubject: `We received your cleaning booking (${reference})`,
+    ackTitle: "Your cleaning booking request is in",
+    ackBody: `<p>Dear ${input.fullName},</p><p>Thank you for choosing Beryl Cleaning &amp; Fumigation. We have received your request for <strong>${serviceLabel}</strong> at your ${input.propertyType.toLowerCase()} in ${input.propertyLocation}, preferred for ${input.preferredDate}.</p><p>Our team will call or WhatsApp you to confirm the scope, price and time.</p><p>Your reference is <strong>${reference}</strong>.</p><p>Warm regards,<br/>Beryl Cleaning &amp; Fumigation<br/>+234 810 915 2090</p>`,
+    applicantEmail: input.email,
+  };
+
+  const admin = await getAdmin();
+  if (admin) {
+    const orgId = await getOrgId(admin);
+    const { error } = await admin.from("cleaning_bookings").insert({
+      organization_id: orgId,
+      reference,
+      full_name: input.fullName,
+      phone: input.phone,
+      email: input.email,
+      service: input.service,
+      property_location: input.propertyLocation,
+      property_type: input.propertyType,
+      bedrooms: input.bedrooms ?? null,
+      bathrooms: input.bathrooms ?? null,
+      preferred_date: input.preferredDate || null,
+      instructions: input.instructions || null,
+      status: "new",
+    });
+    if (error) throw new Error(error.message);
+    await notifyStaff(admin, orgId, {
+      title: "New cleaning booking request",
+      message: `${input.fullName} requested ${serviceLabel} in ${input.propertyLocation} (${reference}).`,
+      type: "cleaning_booking",
+      link: "/dashboard/cleaning-bookings",
+    });
+    await notifySubmission(mail);
+    return { reference, stored: "supabase" as const };
+  }
+
+  await appendRecord("cleaning_bookings", {
+    id: crypto.randomUUID(),
+    reference,
+    kind: "cleaning_booking",
+    status: "new",
+    ...input,
+    bedrooms: input.bedrooms ?? null,
+    bathrooms: input.bathrooms ?? null,
+    preferredDate: input.preferredDate || "",
+    instructions: input.instructions || "",
+    createdAt: now(),
+    updatedAt: now(),
+  });
+  await notifySubmission(mail);
   return { reference, stored: "local" as const };
 }
 

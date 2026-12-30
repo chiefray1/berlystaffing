@@ -67,6 +67,7 @@ export const TABLE_BY_COLLECTION: Record<string, string> = {
   manager_reports: "manager_reports",
   client_staff_allocations: "client_staff_allocations",
   client_feedback: "client_feedback",
+  cleaning_bookings: "cleaning_bookings",
 };
 
 export const COLUMNS: Record<string, string[]> = {
@@ -296,6 +297,11 @@ export const COLUMNS: Record<string, string[]> = {
     "subject", "message", "status", "review_note", "reviewed_by", "reviewed_at",
     "created_at", "updated_at",
   ],
+  cleaning_bookings: [
+    "id", "organization_id", "reference", "full_name", "phone", "email", "service",
+    "property_location", "property_type", "bedrooms", "bathrooms", "preferred_date",
+    "instructions", "status", "assigned_to", "notes", "created_at", "updated_at",
+  ],
 };
 
 export const ARRAY_COLUMNS = new Set([
@@ -312,6 +318,7 @@ export const NUMERIC_COLUMNS = new Set([
   "score", "progress", "years_experience", "start_year", "end_year", "number_of_wards",
   "household_size", "size_bytes", "assigned_lat", "assigned_lng", "current_lat",
   "current_lng", "latitude", "longitude", "accuracy_m", "worked_minutes",
+  "bedrooms", "bathrooms",
 ]);
 
 export function tableFor(collection: string) {

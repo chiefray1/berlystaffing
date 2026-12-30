@@ -8,7 +8,7 @@ import { siteConfig } from "@/lib/site";
 import {
   LayoutDashboard, Briefcase, Users, UserCheck, CalendarClock, Building2, FileText,
   ClipboardList, UserCog, FileStack, Clock3, Star, MapPin, Wallet, BadgeCheck,
-  MessageSquare, CheckSquare, BarChart3, Bell, Settings, Shield, ScrollText, Menu, X, LogOut, ChevronRight, UserCircle2, Target, GraduationCap, DoorOpen, FileSignature, UserPlus, Inbox, LayoutGrid, Send, FolderOpen, UserRoundCog, ClipboardCheck, MapPinned
+  MessageSquare, CheckSquare, BarChart3, Bell, Settings, Shield, ScrollText, Menu, X, LogOut, ChevronRight, UserCircle2, Target, GraduationCap, DoorOpen, FileSignature, UserPlus, Inbox, LayoutGrid, Send, FolderOpen, UserRoundCog, ClipboardCheck, MapPinned, Sparkles
 } from "lucide-react";
 import { useDashboardUser } from "./session-provider";
 
@@ -70,6 +70,7 @@ const navGroups = [
       { label: "Communications", href: "/dashboard/communications", icon: MessageSquare },
       { label: "Client Feedback", href: "/dashboard/client-feedback", icon: MessageSquare },
       { label: "Contact Enquiries", href: "/dashboard/contact-enquiries", icon: Inbox },
+      { label: "Cleaning Bookings", href: "/dashboard/cleaning-bookings", icon: Sparkles },
     ],
   },
   {
